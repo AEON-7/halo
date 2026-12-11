@@ -1,0 +1,84 @@
+{
+ "tag": "ours_math",
+ "url_host": "gb10-02.taild83ae3.ts.net",
+ "max_tokens": 8192,
+ "samples": 3,
+ "temperature": 0.6,
+ "reasoning_effort": 0.9,
+ "errors_timeouts": 0,
+ "all": {
+  "n": 600,
+  "acc": 0.9083,
+  "loop_rate": 0.0133,
+  "trunc_rate": 0.0133,
+  "timeout_rate": 0.0,
+  "no_final_rate": 0.0117,
+  "mean_ctoks": 741.5
+ },
+ "gsm8k": {
+  "n": 300,
+  "acc": 0.8967,
+  "loop_rate": 0.0033,
+  "trunc_rate": 0.0033,
+  "timeout_rate": 0.0,
+  "no_final_rate": 0.0033,
+  "mean_ctoks": 484.3
+ },
+ "math500": {
+  "n": 300,
+  "acc": 0.92,
+  "loop_rate": 0.0233,
+  "trunc_rate": 0.0233,
+  "timeout_rate": 0.0,
+  "no_final_rate": 0.02,
+  "mean_ctoks": 998.6
+ },
+ "math500_by_level": {
+  "1": {
+   "n": 60,
+   "acc": 0.9833,
+   "loop_rate": 0.0,
+   "trunc_rate": 0.0,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0,
+   "mean_ctoks": 487.9
+  },
+  "2": {
+   "n": 60,
+   "acc": 0.9667,
+   "loop_rate": 0.0,
+   "trunc_rate": 0.0,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0,
+   "mean_ctoks": 331.6
+  },
+  "3": {
+   "n": 60,
+   "acc": 0.9667,
+   "loop_rate": 0.0333,
+   "trunc_rate": 0.0333,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0333,
+   "mean_ctoks": 941.3
+  },
+  "4": {
+   "n": 60,
+   "acc": 0.9333,
+   "loop_rate": 0.0167,
+   "trunc_rate": 0.0167,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0167,
+   "mean_ctoks": 1329.9
+  },
+  "5": {
+   "n": 60,
+   "acc": 0.75,
+   "loop_rate": 0.0667,
+   "trunc_rate": 0.0667,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.05,
+   "mean_ctoks": 1902.5
+  }
+ },
+ "wall_s": 593
+}

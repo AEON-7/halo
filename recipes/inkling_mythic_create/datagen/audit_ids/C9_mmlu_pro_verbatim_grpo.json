@@ -1,0 +1,21 @@
+{
+"name": "C9_mmlu_pro_verbatim_grpo",
+"action": "drop",
+"desc": "same, GRPO prompts",
+"n": 13,
+"ids": [
+"math:math_train_1217",
+"math:math_train_1341",
+"math:math_train_1565",
+"math:math_train_1656",
+"math:math_train_1692",
+"math:math_train_1845",
+"math:math_train_2221",
+"math:math_train_223",
+"math:math_train_2263",
+"math:math_train_2292",
+"math:math_train_2361",
+"math:math_train_5413",
+"math:math_train_630"
+]
+}

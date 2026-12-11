@@ -1,0 +1,27 @@
+# Clean-room molecular expansion (ChEMBL → open DBs)
+# Status: STAGED — not run
+name: cleanroom_molecular
+priority: 1
+license_policy: >
+  Re-source ONLY non-copyrightable facts (SMILES, Ki/IC50, target IDs, PDB IDs)
+  from PubChem (PD), BindingDB staff-curated CC BY 4.0, RCSB PDB. Never lift
+  ChEMBL text (CC BY-SA) or DrugBank (ToS-restricted). Answers regenerated +
+  RDKit/docking verified locally.
+sources:
+  - PubChem PUG REST (SMILES, CIDs)
+  - BindingDB BindingDB_Articles TSV (already on disk at /tmp/research_grade/bindingdb/)
+  - RCSB PDB receptors already cached under /tmp/halo_mix_v2/gen/rec_*.pdbqt
+task_families:
+  - MOL_RDKIT_ext: RDKit descriptors / Lipinski / InChIKey on new PubChem+BDB ligands
+  - MOL_PKI_ext: pKi/pIC50 arithmetic + SMILES validate
+  - MOL_DOCK_ext: vina dock into cached receptors (6HUJ/5C1M/6CM4/7EOS/7WC4) — gold+vina
+entrypoint: /tmp/research_grade/gen/build_cleanroom_molecular.py  # to be written on go
+generator: gold+rdkit / gold+vina (preferred, $0) ; DeepSeek V4.1 Flash only if prose needed
+estimated_verified_rows: 1500-2500
+estimated_or_cost_usd: 0.00-3.00   # mostly gold; OR only if we add judged prose wrappers
+estimated_wall_time: 1-3h on this box
+vram_note: docking uses CPU vina in molvenv; keep GPU free
+depends_on: []
+go_command: >
+  /tmp/halo_verifiers/molvenv/bin/python /tmp/research_grade/gen/build_cleanroom_molecular.py
+  --target-rows 2000 --or-budget-usd 3 --decon --integrate-final-v2

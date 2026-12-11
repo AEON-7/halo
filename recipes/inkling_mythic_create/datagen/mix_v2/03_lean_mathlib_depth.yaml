@@ -1,0 +1,23 @@
+# More Lean 4 / mathlib depth
+# Status: STAGED — ready (toolchain cached)
+name: lean_mathlib_depth
+priority: 3
+license_policy: Apache-2.0 mathlib4 / Lean 4. Answers must `lake env lean` exit 0.
+toolchain:
+  lean: /tmp/lean_stack/elan/bin/lean  # v4.37.0-rc2
+  project: /tmp/research_grade/lean/RGLean
+  mathlib: /tmp/lean_stack/lean_work/mathlib4
+task_families:
+  - LEAN_NAT / LEAN_INT / LEAN_LIST / LEAN_FINSET / LEAN_PROP / LEAN_RAT (expand)
+  - LEAN_ALGEBRA_LIGHT: ring/group identities via mathlib tactics
+  - LEAN_INDUCTION: simple Nat induction templates
+entrypoint: /tmp/research_grade/gen/build_lean_gold_scale.py  # exists; extend TARGET
+generator: gold+lean4-mathlib ($0) — no OR needed
+estimated_verified_rows: 800-1500 additional (current lean set = 977)
+estimated_or_cost_usd: 0.00
+estimated_wall_time: 3-6h (compile-bound; ~1.5s/task serial)
+vram_note: CPU-only lean; keep GPU free
+go_command: >
+  PATH=/tmp/lean_stack/elan/bin:$PATH
+  /tmp/halo_verifiers/molvenv/bin/python /tmp/research_grade/gen/build_lean_gold_scale.py
+  # then bump TARGET_NEW to 1500 and re-run; integrate via decon_and_integrate.py

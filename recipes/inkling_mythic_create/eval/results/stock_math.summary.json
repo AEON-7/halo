@@ -1,0 +1,84 @@
+{
+ "tag": "stock_math",
+ "url_host": "gb10-02.taild83ae3.ts.net",
+ "max_tokens": 8192,
+ "samples": 3,
+ "temperature": 0.6,
+ "reasoning_effort": 0.9,
+ "errors_timeouts": 32,
+ "all": {
+  "n": 600,
+  "acc": 0.845,
+  "loop_rate": 0.0583,
+  "trunc_rate": 0.005,
+  "timeout_rate": 0.0533,
+  "no_final_rate": 0.0583,
+  "mean_ctoks": 968.6
+ },
+ "gsm8k": {
+  "n": 300,
+  "acc": 0.84,
+  "loop_rate": 0.0333,
+  "trunc_rate": 0.0,
+  "timeout_rate": 0.0333,
+  "no_final_rate": 0.0333,
+  "mean_ctoks": 612.5
+ },
+ "math500": {
+  "n": 300,
+  "acc": 0.85,
+  "loop_rate": 0.0833,
+  "trunc_rate": 0.01,
+  "timeout_rate": 0.0733,
+  "no_final_rate": 0.0833,
+  "mean_ctoks": 1324.7
+ },
+ "math500_by_level": {
+  "1": {
+   "n": 60,
+   "acc": 0.9167,
+   "loop_rate": 0.05,
+   "trunc_rate": 0.0,
+   "timeout_rate": 0.05,
+   "no_final_rate": 0.05,
+   "mean_ctoks": 743.9
+  },
+  "2": {
+   "n": 60,
+   "acc": 0.9333,
+   "loop_rate": 0.0,
+   "trunc_rate": 0.0,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0,
+   "mean_ctoks": 387.9
+  },
+  "3": {
+   "n": 60,
+   "acc": 0.9667,
+   "loop_rate": 0.0333,
+   "trunc_rate": 0.0,
+   "timeout_rate": 0.0333,
+   "no_final_rate": 0.0333,
+   "mean_ctoks": 981.2
+  },
+  "4": {
+   "n": 60,
+   "acc": 0.8333,
+   "loop_rate": 0.1167,
+   "trunc_rate": 0.0167,
+   "timeout_rate": 0.1,
+   "no_final_rate": 0.1167,
+   "mean_ctoks": 1794.2
+  },
+  "5": {
+   "n": 60,
+   "acc": 0.6,
+   "loop_rate": 0.2167,
+   "trunc_rate": 0.0333,
+   "timeout_rate": 0.1833,
+   "no_final_rate": 0.2167,
+   "mean_ctoks": 2716.3
+  }
+ },
+ "wall_s": 7624
+}

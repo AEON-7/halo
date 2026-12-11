@@ -1,0 +1,76 @@
+{
+ "sets": {
+  "mol_rdkit_v4": {
+   "n": 150,
+   "families": [
+    "MOL_RDKIT"
+   ],
+   "sha256": "daa1811c78e1823ab967179ada6d6092e2447d9f0eb3f4f4fca595460c3a5db8"
+  },
+  "mol_dock_v4": {
+   "n": 20,
+   "families": [
+    "MOL_DOCK"
+   ],
+   "sha256": "3f3b5fa7c5c6ebb9e312f1441ca8defd8fb1b3a4a7305a2b880c1df506538a2c"
+  },
+  "mol_kinetics_v4": {
+   "n": 50,
+   "families": [
+    "MOL_KINETICS"
+   ],
+   "sha256": "d831f4a59d903ef424d1f4e3ba977336247f9f2f2ca1afc9cdbcf553fe68f1ac"
+  },
+  "mol_render_v4": {
+   "n": 40,
+   "families": [
+    "MOL_RENDER"
+   ],
+   "sha256": "c54385b255c45114468c67d822158db63e8136f107672d314c3d31078f05d665"
+  },
+  "mol_md_v4": {
+   "n": 20,
+   "families": [
+    "MOL_MD"
+   ],
+   "sha256": "b6df014bb0ba79733e619a2d4be4fe84b6219f156504283b37b4abbc52c7c1b5"
+  },
+  "build_sim_v4": {
+   "n": 107,
+   "families": [
+    "CAD_X",
+    "MICRO_GROWTH",
+    "PCB_X",
+    "PHYS_SIM"
+   ],
+   "sha256": "9f83f85652abe5b8d393c31f04803ecc2e0240c69e46184560098f075e76c389"
+  },
+  "code_x_v4": {
+   "n": 50,
+   "families": [
+    "CODE_X"
+   ],
+   "sha256": "dacb3cc524b78e38ea007d80a03fca0cd3eaf2c4569ee0ee3d85ffc402bdc679"
+  }
+ },
+ "seed": 20261210,
+ "total": 437,
+ "grading": {
+  "last_float": "exit 0 AND last stdout float within rtol/atol of gold value",
+  "hidden_tests": "model code + hidden asserts exit 0",
+  "exit_and_negative": "exit 0 AND last float < 0 (vina score)"
+ },
+ "decon": "fresh templates+params; combinatorial SMILES filtered absent from all train text; sim log-spec reworded",
+ "eval_command": "EVAL_PY=<venv_eval python> bash eval_v4/eval.sh <model_url> <tag> <seed>",
+ "notes": [
+  "Stronger than v2 exit-code-only grading.",
+  "Receptor eval_v4/assets/rec_1M17.pdbqt (EGFR 1M17) copied to /tmp by harness; training docking used 6HUJ/5EOS/6CM4/7WC*.",
+  "RC-.meas PCB_X dropped (ngspice transient measurements nondeterministic).",
+  "Public benchmarks (GSM8K/MATH/Polyglot/tool-JSON/PHYBench/cadqueryeval) stay in existing score scripts."
+ ],
+ "gold_sanity": {
+  "overall_n": 437,
+  "overall_pass": 437,
+  "overall_rate": 1.0
+ }
+}

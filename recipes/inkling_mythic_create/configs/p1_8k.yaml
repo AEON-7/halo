@@ -1,0 +1,48 @@
+# mix_v4 phase 1 (<=8k): final_v2 phase1_le8k + mix_v4 math/phys/sim SFT rows (<=8k). (AS RUN on 1x H200; see ../README.md)
+model_name_or_path: thinkingmachines/Inkling-2-Mini
+pad_token: "<|endoftext|>"
+moe_balancing: none
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+assistant_message_template: "<|message_model|>"
+conversation_field: messages
+tools_field: tools
+reasoning_effort_field: reasoning_effort
+dataset:
+- AEON-7/Inkling-Mythic-Create-Data-v4:phase1@train
+test_size: 0.005
+dataset_num_proc: 16
+packing: true
+max_length: 8192
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 30
+num_train_epochs: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+train_on_completions_only: true
+remove_unused_columns: false
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+optim: adamw_torch_fused
+weight_decay: 0.0
+max_grad_norm: 1.0
+seed: 42
+data_seed: 42
+save_strategy: steps
+save_steps: 100
+save_total_limit: 3
+eval_strategy: steps
+eval_steps: 100
+output_dir: checkpoints/if_final_v4_p1
+logging_steps: 1
+logging_first_step: true
+log_decoded_samples: false
+report_to: none
+dataloader_num_workers: 0
+enable_efficiency_metrics: true

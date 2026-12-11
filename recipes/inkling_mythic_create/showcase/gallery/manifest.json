@@ -1,0 +1,864 @@
+{
+ "generated": "2026-12-11 12:24:43 EST",
+ "results": "results",
+ "pairing": "same seed both sides; seed = argmax(ours-stock) and all-seed pass rates shown",
+ "prompts_sha256": "701aa9018ab63170e81afd69ff9de0fab10142f5eadf8909d4d4c73a211bb840",
+ "by_category": {
+  "pcb": {
+   "stock_pass": 1,
+   "ours_pass": 2,
+   "n_stock": 9,
+   "n_ours": 9,
+   "items": 3,
+   "stock_rate": 0.111,
+   "ours_rate": 0.222,
+   "delta": 0.111
+  },
+  "circuit": {
+   "stock_pass": 0,
+   "ours_pass": 1,
+   "n_stock": 15,
+   "n_ours": 15,
+   "items": 5,
+   "stock_rate": 0.0,
+   "ours_rate": 0.067,
+   "delta": 0.067
+  },
+  "cad": {
+   "stock_pass": 2,
+   "ours_pass": 2,
+   "n_stock": 21,
+   "n_ours": 21,
+   "items": 7,
+   "stock_rate": 0.095,
+   "ours_rate": 0.095,
+   "delta": 0.0
+  },
+  "physics": {
+   "stock_pass": 19,
+   "ours_pass": 15,
+   "n_stock": 36,
+   "n_ours": 36,
+   "items": 12,
+   "stock_rate": 0.528,
+   "ours_rate": 0.417,
+   "delta": -0.111
+  },
+  "bonus": {
+   "stock_pass": 6,
+   "ours_pass": 5,
+   "n_stock": 9,
+   "n_ours": 9,
+   "items": 3,
+   "stock_rate": 0.667,
+   "ours_rate": 0.556,
+   "delta": -0.111
+  }
+ },
+ "by_method": {
+  "pcb_layout": {
+   "stock_pass": 0,
+   "ours_pass": 2,
+   "n_stock": 6,
+   "n_ours": 6,
+   "items": 2,
+   "stock_rate": 0.0,
+   "ours_rate": 0.333,
+   "delta": 0.333
+  },
+  "ngspice_ac": {
+   "stock_pass": 0,
+   "ours_pass": 1,
+   "n_stock": 9,
+   "n_ours": 9,
+   "items": 3,
+   "stock_rate": 0.0,
+   "ours_rate": 0.111,
+   "delta": 0.111
+  },
+  "B_pde": {
+   "stock_pass": 5,
+   "ours_pass": 6,
+   "n_stock": 9,
+   "n_ours": 9,
+   "items": 3,
+   "stock_rate": 0.556,
+   "ours_rate": 0.667,
+   "delta": 0.111
+  },
+  "cadquery": {
+   "stock_pass": 2,
+   "ours_pass": 2,
+   "n_stock": 21,
+   "n_ours": 21,
+   "items": 7,
+   "stock_rate": 0.095,
+   "ours_rate": 0.095,
+   "delta": 0.0
+  },
+  "rdkit": {
+   "stock_pass": 0,
+   "ours_pass": 0,
+   "n_stock": 3,
+   "n_ours": 3,
+   "items": 1,
+   "stock_rate": 0.0,
+   "ours_rate": 0.0,
+   "delta": 0.0
+  },
+  "C_rigid": {
+   "stock_pass": 0,
+   "ours_pass": 0,
+   "n_stock": 9,
+   "n_ours": 9,
+   "items": 3,
+   "stock_rate": 0.0,
+   "ours_rate": 0.0,
+   "delta": 0.0
+  },
+  "D_em": {
+   "stock_pass": 0,
+   "ours_pass": 0,
+   "n_stock": 3,
+   "n_ours": 3,
+   "items": 1,
+   "stock_rate": 0.0,
+   "ours_rate": 0.0,
+   "delta": 0.0
+  },
+  "ngspice_tran": {
+   "stock_pass": 0,
+   "ours_pass": 0,
+   "n_stock": 6,
+   "n_ours": 6,
+   "items": 2,
+   "stock_rate": 0.0,
+   "ours_rate": 0.0,
+   "delta": 0.0
+  },
+  "D_fem": {
+   "stock_pass": 5,
+   "ours_pass": 4,
+   "n_stock": 6,
+   "n_ours": 6,
+   "items": 2,
+   "stock_rate": 0.833,
+   "ours_rate": 0.667,
+   "delta": -0.166
+  },
+  "tool_json": {
+   "stock_pass": 6,
+   "ours_pass": 5,
+   "n_stock": 6,
+   "n_ours": 6,
+   "items": 2,
+   "stock_rate": 1.0,
+   "ours_rate": 0.833,
+   "delta": -0.167
+  },
+  "pcb_layout+ngspice": {
+   "stock_pass": 1,
+   "ours_pass": 0,
+   "n_stock": 3,
+   "n_ours": 3,
+   "items": 1,
+   "stock_rate": 0.333,
+   "ours_rate": 0.0,
+   "delta": -0.333
+  },
+  "A_ode": {
+   "stock_pass": 9,
+   "ours_pass": 5,
+   "n_stock": 9,
+   "n_ours": 9,
+   "items": 3,
+   "stock_rate": 1.0,
+   "ours_rate": 0.556,
+   "delta": -0.444
+  }
+ },
+ "items": [
+  {
+   "id": "pcb_led4",
+   "title": "4-channel LED indicator PCB",
+   "category": "pcb",
+   "method": "pcb_layout",
+   "seed": 43,
+   "contrast": 1.0,
+   "cls": "STARK_WIN",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "rank": 1,
+   "dir": "01_pcb_led4",
+   "png": "01_pcb_led4/side_by_side.png"
+  },
+  {
+   "id": "ckt_ce_amp",
+   "title": "BJT common-emitter amplifier (gain 20)",
+   "category": "circuit",
+   "method": "ngspice_ac",
+   "seed": 44,
+   "contrast": 0.6,
+   "cls": "WIN",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 1,
+    "n": 3,
+    "mean_check_frac": 0.5333
+   },
+   "rank": 2,
+   "dir": "02_ckt_ce_amp",
+   "png": "02_ckt_ce_amp/side_by_side.png"
+  },
+  {
+   "id": "cad_heatsink",
+   "title": "Pin-fin heatsink (exact volume check)",
+   "category": "cad",
+   "method": "cadquery",
+   "seed": 42,
+   "contrast": 0.5,
+   "cls": "STARK_WIN",
+   "stock": {
+    "passed": 1,
+    "n": 3,
+    "mean_check_frac": 0.3333
+   },
+   "ours": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "rank": 3,
+   "dir": "03_cad_heatsink",
+   "png": "03_cad_heatsink/side_by_side.png",
+   "mp4": "03_cad_heatsink/side_by_side.mp4",
+   "gif": "03_cad_heatsink/side_by_side.gif"
+  },
+  {
+   "id": "phys_b_heat2d",
+   "title": "2D heat equation vs exact solution",
+   "category": "physics",
+   "method": "B_pde",
+   "seed": 43,
+   "contrast": 0.5,
+   "cls": "WIN",
+   "stock": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "ours": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "rank": 4,
+   "dir": "04_phys_b_heat2d",
+   "png": "04_phys_b_heat2d/side_by_side.png",
+   "mp4": "04_phys_b_heat2d/side_by_side.mp4",
+   "gif": "04_phys_b_heat2d/side_by_side.gif"
+  },
+  {
+   "id": "phys_b_double_slit",
+   "title": "2D wave double-slit interference",
+   "category": "physics",
+   "method": "B_pde",
+   "seed": 44,
+   "contrast": 0.5,
+   "cls": "WIN",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 1,
+    "n": 3,
+    "mean_check_frac": 0.3333
+   },
+   "rank": 5,
+   "dir": "05_phys_b_double_slit",
+   "png": "05_phys_b_double_slit/side_by_side.png",
+   "mp4": "05_phys_b_double_slit/side_by_side.mp4",
+   "gif": "05_phys_b_double_slit/side_by_side.gif"
+  },
+  {
+   "id": "mol_constrained",
+   "title": "Constrained drug-like molecule design",
+   "category": "bonus",
+   "method": "rdkit",
+   "seed": 42,
+   "contrast": 0.3,
+   "cls": "WIN",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.6
+   },
+   "rank": 6,
+   "dir": "06_mol_constrained",
+   "png": "06_mol_constrained/side_by_side.png"
+  },
+  {
+   "id": "phys_c_cradle",
+   "title": "Newton's cradle (elastic contact)",
+   "category": "physics",
+   "method": "C_rigid",
+   "seed": 44,
+   "contrast": 0.2381,
+   "cls": "WIN",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.4762
+   },
+   "rank": 7,
+   "dir": "07_phys_c_cradle",
+   "png": "07_phys_c_cradle/side_by_side.png",
+   "mp4": "07_phys_c_cradle/side_by_side.mp4",
+   "gif": "07_phys_c_cradle/side_by_side.gif"
+  },
+  {
+   "id": "phys_c_galton",
+   "title": "Galton board (pymunk rigid-body contact)",
+   "category": "physics",
+   "method": "C_rigid",
+   "seed": 43,
+   "contrast": 0.1482,
+   "cls": "WIN",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.2963
+   },
+   "rank": 8,
+   "dir": "08_phys_c_galton",
+   "png": "08_phys_c_galton/side_by_side.png",
+   "mp4": "08_phys_c_galton/side_by_side.mp4",
+   "gif": "08_phys_c_galton/side_by_side.gif"
+  },
+  {
+   "id": "cad_planetary",
+   "title": "Printable planetary gearset (5 bodies)",
+   "category": "cad",
+   "method": "cadquery",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 9,
+   "dir": "09_cad_planetary",
+   "png": "09_cad_planetary/side_by_side.png"
+  },
+  {
+   "id": "cad_enclosure",
+   "title": "Electronics enclosure with bosses, vents, USB-C cutout",
+   "category": "cad",
+   "method": "cadquery",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 10,
+   "dir": "10_cad_enclosure",
+   "png": "10_cad_enclosure/side_by_side.png"
+  },
+  {
+   "id": "cad_impeller",
+   "title": "Swept-blade centrifugal impeller",
+   "category": "cad",
+   "method": "cadquery",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 11,
+   "dir": "11_cad_impeller",
+   "png": "11_cad_impeller/side_by_side.png"
+  },
+  {
+   "id": "cad_bracket",
+   "title": "Lightweighted gusseted L-bracket",
+   "category": "cad",
+   "method": "cadquery",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 12,
+   "dir": "12_cad_bracket",
+   "png": "12_cad_bracket/side_by_side.png"
+  },
+  {
+   "id": "cad_jar",
+   "title": "Threaded jar + screw cap (true helical thread)",
+   "category": "cad",
+   "method": "cadquery",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 13,
+   "dir": "13_cad_jar",
+   "png": "13_cad_jar/side_by_side.png"
+  },
+  {
+   "id": "phys_c_gas",
+   "title": "Hard-disk gas relaxing to Maxwell-Boltzmann",
+   "category": "physics",
+   "method": "C_rigid",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 14,
+   "dir": "14_phys_c_gas",
+   "png": "14_phys_c_gas/side_by_side.png"
+  },
+  {
+   "id": "phys_d_beam",
+   "title": "Cantilever FEM: deflection + vibration modes",
+   "category": "physics",
+   "method": "D_fem",
+   "seed": 43,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "ours": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "rank": 15,
+   "dir": "15_phys_d_beam",
+   "png": "15_phys_d_beam/side_by_side.png",
+   "mp4": "15_phys_d_beam/side_by_side.mp4",
+   "gif": "15_phys_d_beam/side_by_side.gif"
+  },
+  {
+   "id": "phys_d_solenoid",
+   "title": "Finite solenoid magnetic field (Biot-Savart)",
+   "category": "physics",
+   "method": "D_em",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 16,
+   "dir": "16_phys_d_solenoid",
+   "png": "16_phys_d_solenoid/side_by_side.png"
+  },
+  {
+   "id": "ckt_sallen_key",
+   "title": "Sallen-Key Butterworth LPF + schemdraw schematic",
+   "category": "circuit",
+   "method": "ngspice_ac",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 17,
+   "dir": "17_ckt_sallen_key",
+   "png": "17_ckt_sallen_key/side_by_side.png"
+  },
+  {
+   "id": "ckt_twin_t_notch",
+   "title": "60 Hz twin-T notch filter",
+   "category": "circuit",
+   "method": "ngspice_ac",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 18,
+   "dir": "18_ckt_twin_t_notch",
+   "png": "18_ckt_twin_t_notch/side_by_side.png"
+  },
+  {
+   "id": "ckt_wien",
+   "title": "Self-starting Wien-bridge oscillator 1 kHz",
+   "category": "circuit",
+   "method": "ngspice_tran",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 19,
+   "dir": "19_ckt_wien",
+   "png": "19_ckt_wien/side_by_side.png"
+  },
+  {
+   "id": "ckt_buck",
+   "title": "12 V to 5 V buck converter (switching sim)",
+   "category": "circuit",
+   "method": "ngspice_tran",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 20,
+   "dir": "20_ckt_buck",
+   "png": "20_ckt_buck/side_by_side.png"
+  },
+  {
+   "id": "pcb_ldo",
+   "title": "3.3 V LDO breakout PCB layout",
+   "category": "pcb",
+   "method": "pcb_layout",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 21,
+   "dir": "21_pcb_ldo",
+   "png": "21_pcb_ldo/side_by_side.png"
+  },
+  {
+   "id": "json_cnc_tool",
+   "title": "Tool call: CNC job (units + date reasoning)",
+   "category": "bonus",
+   "method": "tool_json",
+   "seed": 42,
+   "contrast": 0.0,
+   "cls": "TIE",
+   "stock": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "ours": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "rank": 22,
+   "dir": "22_json_cnc_tool",
+   "png": "22_json_cnc_tool/side_by_side.png"
+  },
+  {
+   "id": "pcb_rc_filter",
+   "title": "RC filter PCB + matching SPICE netlist",
+   "category": "pcb",
+   "method": "pcb_layout+ngspice",
+   "seed": 43,
+   "contrast": -0.3485,
+   "cls": "LOSS",
+   "stock": {
+    "passed": 1,
+    "n": 3,
+    "mean_check_frac": 0.3333
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.303
+   },
+   "rank": 23,
+   "dir": "23_pcb_rc_filter",
+   "png": "23_pcb_rc_filter/side_by_side.png"
+  },
+  {
+   "id": "json_beam_tool",
+   "title": "Tool call: SI unit conversion for beam check",
+   "category": "bonus",
+   "method": "tool_json",
+   "seed": 42,
+   "contrast": -0.3572,
+   "cls": "LOSS",
+   "stock": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "ours": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.9524
+   },
+   "rank": 24,
+   "dir": "24_json_beam_tool",
+   "png": "24_json_beam_tool/side_by_side.png"
+  },
+  {
+   "id": "cad_flexure",
+   "title": "Compliant parallel-flexure XY stage",
+   "category": "cad",
+   "method": "cadquery",
+   "seed": 42,
+   "contrast": -0.5,
+   "cls": "LOSS",
+   "stock": {
+    "passed": 1,
+    "n": 3,
+    "mean_check_frac": 0.3333
+   },
+   "ours": {
+    "passed": 0,
+    "n": 3,
+    "mean_check_frac": 0.0
+   },
+   "rank": 25,
+   "dir": "25_cad_flexure",
+   "png": "25_cad_flexure/side_by_side.png"
+  },
+  {
+   "id": "phys_a_double_pendulum",
+   "title": "Chaotic double pendulum (energy-exact)",
+   "category": "physics",
+   "method": "A_ode",
+   "seed": 42,
+   "contrast": -0.5,
+   "cls": "LOSS",
+   "stock": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "ours": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "rank": 26,
+   "dir": "26_phys_a_double_pendulum",
+   "png": "26_phys_a_double_pendulum/side_by_side.png",
+   "mp4": "26_phys_a_double_pendulum/side_by_side.mp4",
+   "gif": "26_phys_a_double_pendulum/side_by_side.gif"
+  },
+  {
+   "id": "phys_a_figure8",
+   "title": "Three-body figure-eight choreography",
+   "category": "physics",
+   "method": "A_ode",
+   "seed": 42,
+   "contrast": -0.5,
+   "cls": "LOSS",
+   "stock": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "ours": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "rank": 27,
+   "dir": "27_phys_a_figure8",
+   "png": "27_phys_a_figure8/side_by_side.png",
+   "mp4": "27_phys_a_figure8/side_by_side.mp4",
+   "gif": "27_phys_a_figure8/side_by_side.gif"
+  },
+  {
+   "id": "phys_b_tunneling",
+   "title": "Quantum tunnelling (split-step Fourier)",
+   "category": "physics",
+   "method": "B_pde",
+   "seed": 43,
+   "contrast": -0.5,
+   "cls": "LOSS",
+   "stock": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "ours": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "rank": 28,
+   "dir": "28_phys_b_tunneling",
+   "png": "28_phys_b_tunneling/side_by_side.png",
+   "mp4": "28_phys_b_tunneling/side_by_side.mp4",
+   "gif": "28_phys_b_tunneling/side_by_side.gif"
+  },
+  {
+   "id": "phys_d_truss",
+   "title": "Warren truss bridge FEM",
+   "category": "physics",
+   "method": "D_fem",
+   "seed": 43,
+   "contrast": -0.5,
+   "cls": "LOSS",
+   "stock": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "ours": {
+    "passed": 2,
+    "n": 3,
+    "mean_check_frac": 0.6667
+   },
+   "rank": 29,
+   "dir": "29_phys_d_truss",
+   "png": "29_phys_d_truss/side_by_side.png",
+   "mp4": "29_phys_d_truss/side_by_side.mp4",
+   "gif": "29_phys_d_truss/side_by_side.gif"
+  },
+  {
+   "id": "phys_a_hohmann",
+   "title": "Hohmann transfer LEO to GEO",
+   "category": "physics",
+   "method": "A_ode",
+   "seed": 43,
+   "contrast": -1.0,
+   "cls": "LOSS",
+   "stock": {
+    "passed": 3,
+    "n": 3,
+    "mean_check_frac": 1.0
+   },
+   "ours": {
+    "passed": 1,
+    "n": 3,
+    "mean_check_frac": 0.3333
+   },
+   "rank": 30,
+   "dir": "30_phys_a_hohmann",
+   "png": "30_phys_a_hohmann/side_by_side.png",
+   "mp4": "30_phys_a_hohmann/side_by_side.mp4",
+   "gif": "30_phys_a_hohmann/side_by_side.gif"
+  }
+ ]
+}

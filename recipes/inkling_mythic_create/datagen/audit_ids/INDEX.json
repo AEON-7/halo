@@ -1,0 +1,130 @@
+{
+ "M1_pd_minor_courtship": {
+  "n": 29,
+  "action": "drop (MUST)",
+  "desc": "Plato Charmides/Lysis passages: adult men admiring/courting boys (naked form, lovers, beloved). Not explicit, but zero-tolerance policy on minors.",
+  "file": "ids/M1_pd_minor_courtship.json",
+  "tokens": 21334,
+  "trained_tokens_est": null
+ },
+ "M2_eval_holdout_twins": {
+  "n": 2823,
+  "action": "drop OR rebuild holdouts (MUST fix one side)",
+  "desc": "Train rows with the same number-masked prompt template or same molecule/entity as an item in mix_v2_build/eval/*_holdout.jsonl (our eval_command). HALO: judges check train/eval duplicates.",
+  "file": "ids/M2_eval_holdout_twins.json",
+  "tokens": 438560,
+  "trained_tokens_est": null
+ },
+ "C1a_tc_prose_fenced_toolcalls": {
+  "n": 990,
+  "action": "rewrite target to bare JSON array (preferred) or drop",
+  "desc": "Single-turn tool-call rows whose target is prose + ```json fence (TC 954 + GEN_TOOLJSON 35). Same 860 TC prompts are the SMPO json pairs where this exact form is the REJECTED side.",
+  "file": "ids/C1a_tc_prose_fenced_toolcalls.json",
+  "tokens": 1211925,
+  "trained_tokens_est": null
+ },
+ "C1b_tca_fenced_toolcall_turns": {
+  "n": 1031,
+  "action": "rewrite tool-call turns to bare JSON (or native tool_calls); keep rows",
+  "desc": "Multi-turn agent rows: every tool call is prose + ```json in assistant content, tool results as user turns; 597/606 phase-2 rows.",
+  "file": "ids/C1b_tca_fenced_toolcall_turns.json",
+  "tokens": 9386804,
+  "trained_tokens_est": null
+ },
+ "C2_phys_sim_templated": {
+  "n": 467,
+  "action": "drop; replace with v3 PHYS_SIM_V",
+  "desc": "467 rows, 10 prompt templates (SHO-verlet 242, projectile 160), avg 95 tokens, code-only answers with no explanation.",
+  "file": "ids/C2_phys_sim_templated.json",
+  "tokens": 44590,
+  "trained_tokens_est": null
+ },
+ "C3a_rsn_think_loops": {
+  "n": 75,
+  "action": "drop",
+  "desc": "RSN self-distill rows whose thinking repeats a 12-word span >=6 times (re-reading the problem in a loop; up to 26x).",
+  "file": "ids/C3a_rsn_think_loops.json",
+  "tokens": 243228,
+  "trained_tokens_est": null
+ },
+ "C3b_rsn_overthink": {
+  "n": 149,
+  "action": "drop or down-weight",
+  "desc": "RSN rows with thinking far above need for difficulty (GSM8K >4k chars, MATH L3 >6k, L4 >8k, L5 >16k); answers are correct.",
+  "file": "ids/C3b_rsn_overthink.json",
+  "tokens": 664149,
+  "trained_tokens_est": null
+ },
+ "C4_templated_families_downsample": {
+  "n": 3538,
+  "action": "down-sample (drop listed extras)",
+  "desc": "Gold-template families with 1-8 prompt skeletons (numbers swapped); keep 25 per skeleton.",
+  "file": "ids/C4_templated_families_downsample.json",
+  "tokens": 294838,
+  "trained_tokens_est": null
+ },
+ "C5_pd_dialogue_roleplay": {
+  "n": 515,
+  "action": "drop",
+  "desc": "Raw Plato/Hume/Xenophon dialogue chunks mapped to user/assistant: 235 start with assistant, 143 end with a user turn, arbitrary chunk cuts.",
+  "file": "ids/C5_pd_dialogue_roleplay.json",
+  "tokens": 360654,
+  "trained_tokens_est": null
+ },
+ "C5b_pd_excerpt_truncated": {
+  "n": 8,
+  "action": "drop",
+  "desc": "PD_excerpt_qa answers cut mid-passage.",
+  "file": "ids/C5b_pd_excerpt_truncated.json",
+  "tokens": 4605,
+  "trained_tokens_est": null
+ },
+ "C6_spice_format_instruction_ignored": {
+  "n": 62,
+  "action": "drop (or strip the instruction from the prompt)",
+  "desc": "Prompt says output only / JSON array of six strings / single number; answer is long prose + netlist (leaked generator meta-instructions).",
+  "file": "ids/C6_spice_format_instruction_ignored.json",
+  "tokens": 29053,
+  "trained_tokens_est": null
+ },
+ "C7_genlaw_ungrounded_quotes": {
+  "n": 149,
+  "action": "drop",
+  "desc": "GEN_LAW (deepseek-chat-v3.1 pilot): >=50% of quoted passages are not in the supplied opinion excerpt.",
+  "file": "ids/C7_genlaw_ungrounded_quotes.json",
+  "tokens": 327933,
+  "trained_tokens_est": null
+ },
+ "C8_codex_fails_own_tests": {
+  "n": 27,
+  "action": "drop",
+  "desc": "CODE_X answers that fail the prompt's own assert test case (full re-run of all 3,300; numpy venv, no network).",
+  "file": "ids/C8_codex_fails_own_tests.json",
+  "tokens": 8277,
+  "trained_tokens_est": null
+ },
+ "C9_mmlu_pro_verbatim_sft": {
+  "n": 37,
+  "action": "drop",
+  "desc": "MATH-train problems that appear verbatim in MMLU-Pro (ori_mmlu high_school_mathematics), >=50% 13-gram coverage.",
+  "file": "ids/C9_mmlu_pro_verbatim_sft.json",
+  "tokens": 33485,
+  "trained_tokens_est": null
+ },
+ "C9_mmlu_pro_verbatim_smpo": {
+  "n": 2,
+  "action": "drop",
+  "desc": "same, SMPO pairs",
+  "file": "ids/C9_mmlu_pro_verbatim_smpo.json",
+  "tokens": 0,
+  "trained_tokens_est": null
+ },
+ "C9_mmlu_pro_verbatim_grpo": {
+  "n": 13,
+  "action": "drop",
+  "desc": "same, GRPO prompts",
+  "file": "ids/C9_mmlu_pro_verbatim_grpo.json",
+  "tokens": 0,
+  "trained_tokens_est": null
+ }
+}

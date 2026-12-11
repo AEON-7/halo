@@ -1,0 +1,5 @@
+{"platform":"Modal H200 x2 (one per model), vLLM v0.35.0, --max-model-len 16384 --max-num-seqs 160 --gpu-memory-utilization 0.88 --language-model-only",
+ "ours":"Inkling-Mythic-Create main (SFT+SMPO) = /mnt/halo/merged/if_final_v4_smpo, attn overlay on stock; merged shard1 sha256 455f61f2dbda1d74ae248366109cd54212985c76eec2b1d448ce5d2adb269d35",
+ "stock":"thinkingmachines/Inkling-2-Mini; shard sha256 65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1",
+ "decode":"temp 0.6, top_p 0.95, reasoning_effort 0.9, max_tokens 12288, seeds 42/43/44, skip_special_tokens false; eval_v4: seed 1000, max_tokens 8192",
+ "raw":"modal_out/{ours,stock}.json (sha in modal_out/SHA256SUMS); gen script modal_h200_gen.py"}

@@ -1,0 +1,53 @@
+# mix_v3 Stage B: offline GRPO on v2 prompts + mix_v3 math_v/phys_v/physsim prompts (in_sft=False), from merged/if31_post_smpo_v3.
+# max_completion_length 8192 so physsim groups (gen cap 8192) are not truncated; every other family is generated <=4096, so
+# only sim rows get longer (batch 1, no padding). STAGED, NOT RUN.
+# H200 full Stage B (after Stage A merge)
+# IF-31 Stage B: offline GRPO on verifiable rewards (groups sampled from the Stage-A model, scored by rewards.py).
+model_name_or_path: /mnt/halo/merged/if31_post_smpo_v3
+pad_token: "<|endoftext|>"
+moe_balancing: none
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+reasoning_effort_field: reasoning_effort
+dataset:
+- /mnt/halo/data/post_sft_v3/stageB/groups_train_v3.jsonl
+test_size: 0.02
+advantage_method: quantile_norm
+loss_type: dapo
+kl_beta: 0.0
+initial_min_log_prob: -0.5
+drop_degenerate_groups: true      # all-equal groups carry zero advantage; skip their compute
+use_chunked_grpo_logprobs: true
+max_prompt_length: 2048
+max_completion_length: 8192
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 16
+num_train_epochs: 1
+learning_rate: 1.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+weight_decay: 0.0
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+optim: adamw_torch_fused
+max_grad_norm: 1.0
+seed: 42
+data_seed: 42
+remove_unused_columns: false
+dataloader_drop_last: true
+save_strategy: steps
+save_steps: 100
+save_total_limit: 3
+eval_strategy: steps
+eval_steps: 50
+output_dir: /mnt/halo/checkpoints/if31_post_ogrpo_v3
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0
+generate_eval_examples: false   # the HF-generate eval callback cost ~3-6 min per eval in the smoke

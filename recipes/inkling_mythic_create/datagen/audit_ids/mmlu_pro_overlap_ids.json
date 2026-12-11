@@ -1,0 +1,63 @@
+{
+ "v2": [
+  "rsd1-math_train_1116",
+  "rsd1-math_train_1217",
+  "rsd1-math_train_1341",
+  "rsd1-math_train_1565",
+  "rsd1-math_train_1605",
+  "rsd1-math_train_1647",
+  "rsd1-math_train_1656",
+  "rsd1-math_train_1692",
+  "rsd1-math_train_1748",
+  "rsd1-math_train_1823",
+  "rsd1-math_train_1845",
+  "rsd1-math_train_1936",
+  "rsd1-math_train_1976",
+  "rsd1-math_train_2221",
+  "rsd1-math_train_2222",
+  "rsd1-math_train_223",
+  "rsd1-math_train_2263",
+  "rsd1-math_train_2292",
+  "rsd1-math_train_2361",
+  "rsd1-math_train_2414",
+  "rsd1-math_train_2422",
+  "rsd1-math_train_28",
+  "rsd1-math_train_323",
+  "rsd1-math_train_340",
+  "rsd1-math_train_356",
+  "rsd1-math_train_5225",
+  "rsd1-math_train_527",
+  "rsd1-math_train_5398",
+  "rsd1-math_train_5413",
+  "rsd1-math_train_614",
+  "rsd1-math_train_630",
+  "rsd1-math_train_6334",
+  "rsd1-math_train_689",
+  "rsd1-math_train_691",
+  "rsd1-math_train_823",
+  "rsd1-math_train_838",
+  "rsd1-math_train_892"
+ ],
+ "v2p2mix": [
+  "rsd1-math_train_323"
+ ],
+ "smpo": [
+  "concise:padded:rsd1-math_train_1845",
+  "retain:math_wrong:rsd1-math_train_892"
+ ],
+ "grpo": [
+  "math:math_train_1217",
+  "math:math_train_1341",
+  "math:math_train_1565",
+  "math:math_train_1656",
+  "math:math_train_1692",
+  "math:math_train_1845",
+  "math:math_train_2221",
+  "math:math_train_223",
+  "math:math_train_2263",
+  "math:math_train_2292",
+  "math:math_train_2361",
+  "math:math_train_5413",
+  "math:math_train_630"
+ ]
+}

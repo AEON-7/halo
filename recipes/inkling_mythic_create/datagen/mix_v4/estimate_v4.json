@@ -1,0 +1,173 @@
+{
+ "rates": {
+  "H200_$h": 6.39,
+  "H200_192GiB_$h": 6.9,
+  "CPU32_$h": 2.02
+ },
+ "sft": {
+  "P1_8k": {
+   "tokens": 55081713,
+   "packed_rows": 7078,
+   "steps": 443,
+   "expected_h": 6.76,
+   "worst_h": 8.5,
+   "expected_$": 43.2,
+   "worst_$": 54.31
+  },
+  "P2_16k": {
+   "tokens": 9930652,
+   "packed_rows": 674,
+   "steps": 85,
+   "expected_h": 1.26,
+   "worst_h": 1.61,
+   "expected_$": 8.05,
+   "worst_$": 10.29
+  },
+  "P3_32k": {
+   "tokens": 5109095,
+   "packed_rows": 184,
+   "steps": 46,
+   "expected_h": 0.97,
+   "worst_h": 1.52,
+   "expected_$": 6.69,
+   "worst_$": 10.49
+  },
+  "P3_24k_fallback": {
+   "tokens": 4412816,
+   "packed_rows": 212,
+   "steps": 53,
+   "expected_h": 0.83,
+   "worst_h": 1.21,
+   "expected_$": 5.73,
+   "worst_$": 8.35
+  },
+  "TOPUP16": {
+   "tokens": 9609471,
+   "packed_rows": 652,
+   "steps": 82,
+   "expected_h": 1.22,
+   "worst_h": 1.57,
+   "expected_$": 7.8,
+   "worst_$": 10.03
+  },
+  "TOPUP32": {
+   "tokens": 5109095,
+   "packed_rows": 184,
+   "steps": 46,
+   "expected_h": 0.97,
+   "worst_h": 1.52,
+   "expected_$": 6.69,
+   "worst_$": 10.49
+  },
+  "SMOKE32": {
+   "expected_h": 0.45,
+   "worst_h": 0.75,
+   "expected_$": 3.11,
+   "worst_$": 5.18
+  }
+ },
+ "post_now": {
+  "A_smpo": {
+   "expected_h": 1.62,
+   "worst_h": 2.83,
+   "expected_$": 10.35,
+   "worst_$": 18.08
+  },
+  "B1_gen": {
+   "expected_h": 2.13,
+   "worst_h": 4.15,
+   "expected_$": 13.61,
+   "worst_$": 26.52
+  },
+  "B2_score_cpu32": {
+   "expected_h": 1.94,
+   "worst_h": 3.89,
+   "expected_$": 3.91,
+   "worst_$": 7.84
+  },
+  "B3_ogrpo": {
+   "expected_h": 1.69,
+   "worst_h": 3.73,
+   "expected_$": 10.8,
+   "worst_$": 23.83
+  },
+  "total": {
+   "expected_h": 7.38,
+   "worst_h": 14.6,
+   "expected_$": 38.67,
+   "worst_$": 76.27
+  }
+ },
+ "post_projected": {
+  "A_smpo": {
+   "expected_h": 1.62,
+   "worst_h": 2.83,
+   "expected_$": 10.35,
+   "worst_$": 18.08
+  },
+  "B1_gen": {
+   "expected_h": 2.05,
+   "worst_h": 4.0,
+   "expected_$": 13.1,
+   "worst_$": 25.56
+  },
+  "B2_score_cpu32": {
+   "expected_h": 1.73,
+   "worst_h": 3.46,
+   "expected_$": 3.49,
+   "worst_$": 6.98
+  },
+  "B3_ogrpo": {
+   "expected_h": 1.63,
+   "worst_h": 3.6,
+   "expected_$": 10.42,
+   "worst_$": 23.0
+  },
+  "total": {
+   "expected_h": 7.03,
+   "worst_h": 13.89,
+   "expected_$": 37.36,
+   "worst_$": 73.62
+  }
+ },
+ "grpo_8k_sim_cap_delta_vs_4k": {
+  "expected_h": 0.17,
+  "worst_h": 0.36,
+  "expected_$": 1.09,
+  "worst_$": 2.29
+ },
+ "projected_grpo_v3_prompts": {
+  "math_v": 270,
+  "phys_v": 105,
+  "physsim": 590
+ },
+ "RUN_A_topup_recommended": {
+  "stages": "SMOKE32 -> TOPUP16 -> TOPUP32 -> SMPO -> GRPO",
+  "expected_h": 9.67,
+  "worst_h": 17.73,
+  "expected_$": 54.96,
+  "worst_$": 99.32
+ },
+ "RUN_B_full_reproduce": {
+  "stages": "P1 -> P2 -> P3(32k) -> SMPO -> GRPO (judges retrain, from stock)",
+  "expected_h": 16.02,
+  "worst_h": 25.52,
+  "expected_$": 95.3,
+  "worst_$": 148.71
+ },
+ "memory_32k": {
+  "measured_8k_GB": 84.2,
+  "measured_16k_GB": 119.2,
+  "linear_fit": "49.3 GB + 4.27 GB per 1k tokens",
+  "no_offload_32k_GB": 189.0,
+  "with_activation_offloading_32k_GB": "~120-135 (estimate; logits ~13 GB bf16 + ~26 GB fp32 loss path stay on GPU)",
+  "with_offload_24k_GB": "~100-110",
+  "H200_GB": 141,
+  "levers_unavailable": "Ulysses CP (Inkling refused in model_rules.py), Liger fused-linear-CE (Inkling head excluded)"
+ },
+ "modal_budget": {
+  "spent_so_far_$": 51.32,
+  "stop_$": 140,
+  "cap_$": 150
+ }
+}

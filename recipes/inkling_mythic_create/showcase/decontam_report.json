@@ -1,0 +1,173 @@
+{
+ "train_files": [
+  "/workspace/halo/mix_v4/final_v4/meta_v4.jsonl",
+  "/workspace/halo/mix_v4/final_v4/pairs_train_v4.jsonl",
+  "/workspace/halo/mix_v4/final_v4/phase1_le8k_v4.jsonl",
+  "/workspace/halo/mix_v4/final_v4/phase2_mix_v4.jsonl",
+  "/workspace/halo/mix_v4/final_v4/phase3_le24k_v4.jsonl",
+  "/workspace/halo/mix_v4/final_v4/phase3_le32k_v4.jsonl",
+  "/workspace/halo/mix_v4/final_v4/prompts_train_v4.jsonl",
+  "/workspace/halo/mix_v4/final_v4/smoke_p3_longest.jsonl",
+  "/workspace/halo/mix_v4/final_v4/topup16_v4.jsonl",
+  "/workspace/halo/mix_v4/eval_v4/build_sim_v4.jsonl",
+  "/workspace/halo/mix_v4/eval_v4/code_x_v4.jsonl",
+  "/workspace/halo/mix_v4/eval_v4/mol_dock_v4.jsonl",
+  "/workspace/halo/mix_v4/eval_v4/mol_kinetics_v4.jsonl",
+  "/workspace/halo/mix_v4/eval_v4/mol_md_v4.jsonl",
+  "/workspace/halo/mix_v4/eval_v4/mol_rdkit_v4.jsonl",
+  "/workspace/halo/mix_v4/eval_v4/mol_render_v4.jsonl"
+ ],
+ "hits": {
+  "cad_planetary": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "cad_enclosure": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "cad_impeller": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "cad_bracket": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "cad_flexure": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "cad_jar": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "cad_heatsink": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_a_double_pendulum": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_a_figure8": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_a_hohmann": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_b_heat2d": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_b_double_slit": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_b_tunneling": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_c_galton": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_c_cradle": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_c_gas": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_d_truss": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_d_beam": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "phys_d_solenoid": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "ckt_sallen_key": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "ckt_twin_t_notch": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "ckt_ce_amp": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "ckt_wien": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "ckt_buck": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "pcb_ldo": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "pcb_led4": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "pcb_rc_filter": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "mol_constrained": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "json_cnc_tool": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  },
+  "json_beam_tool": {
+   "8": 0,
+   "13": 0,
+   "files13": []
+  }
+ },
+ "flagged_13gram": []
+}

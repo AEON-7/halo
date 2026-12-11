@@ -1,0 +1,26 @@
+name: human_molbio_pharm
+status: integrated
+rows_integrated: 2302
+final_v2_train_all: 57171
+or_cost_usd: 0.0
+families:
+  MOLBIO_FUNGAL: 18
+  MOLBIO_STRUCT: 37
+  PHARM_CANON: 400
+  PHARM_LIPINSKI: 400
+  PHARM_PKI: 870
+  PROTEIN_LOOKUP: 199
+  VENOM_PKI: 294
+  VENOM_PROTEIN: 81
+  VENOM_RDKIT: 3
+sources:
+  - PubChem PD (structures + bioassay)
+  - BindingDB Articles CC BY 4.0
+  - UniProt / Tox-Prot CC BY 4.0
+exclusions:
+  - DrugBank
+  - ChEMBL-as-source
+  - prose health claims
+household_canonical_pairs_present: true
+venom_rows: 378
+report: audit/MOLBIO_BUILD_REPORT.md

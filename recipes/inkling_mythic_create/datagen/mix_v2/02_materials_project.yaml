@@ -1,0 +1,28 @@
+# Materials Project (CC BY 4.0) — GATED on MP_API_KEY
+# Status: BUILT 2026-12-07 — 1200 verified rows integrated
+name: materials_project
+priority: 2
+blocked_reason: MP_API_KEY / PMG_MAPI_KEY unset; pymatgen not yet installed in molvenv
+license_policy: >
+  CC BY 4.0 Materials Project. Use API only (no scrape). Facts = computed
+  properties (band gap, formation energy, formula, material_id). Answers =
+  pymatgen code that retrieves/computes and asserts match.
+env_required:
+  - MP_API_KEY   # preferred
+  # aliases accepted: PMG_MAPI_KEY, MAPI_KEY
+task_families:
+  - MP_BANDGAP: write pymatgen code returning band_gap for material_id; assert ±tol
+  - MP_FORMENERGY: formation_energy_per_atom
+  - MP_STRUCTURE: lattice params / formula from Structure
+entrypoint: /tmp/research_grade/gen/build_materials_project.py  # write on go
+generator: gold+pymatgen ($0) for lookup/assert templates; optional DeepSeek for varied prompts
+estimated_verified_rows: 800-1500
+estimated_or_cost_usd: 0.00-2.00
+estimated_wall_time: 1-2h after key + pymatgen install
+preflight:
+  - pip/uv install pymatgen mp-api into /tmp/halo_verifiers/molvenv
+  - export MP_API_KEY=...
+  - python -c "from mp_api.client import MPRester; MPRester(os.environ['MP_API_KEY']).get_material_ids('Si')"
+go_command: >
+  MP_API_KEY=... /tmp/halo_verifiers/molvenv/bin/python
+  /tmp/research_grade/gen/build_materials_project.py --target-rows 1200 --or-budget-usd 2 --decon --integrate-final-v2

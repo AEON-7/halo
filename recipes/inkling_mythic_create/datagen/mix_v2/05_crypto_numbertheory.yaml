@@ -1,0 +1,28 @@
+# Build A — Crypto & Number-Theory (clean-room, KAT/locally verified)
+# Status: BUILT + INTEGRATED into final_v2 (this config documents provenance; re-run is gated).
+name: crypto_numbertheory
+priority: 5
+license_policy: >
+  Public-domain known-answer vectors only — NIST FIPS-197/180-4/202, NIST SP 800-38A,
+  IETF RFC 2202/4231 (HMAC), RFC 6979 (ECDSA P-256), NIST FIPS-203/204 (ML-KEM/ML-DSA params).
+  Implementations authored in-house; every answer executed and verified locally. $0 OpenRouter.
+task_families:
+  - CRYPTO_KAT   # AES / SHA-2 / SHA-3 / SHAKE / HMAC / ECDSA-P256 / RSA-PKCS1v15 vs official KAT
+  - CRYPTO_PQC   # ML-KEM & ML-DSA NTT round-trip, compress/decompress bound, byte encode/decode
+  - NT_ALGO      # Miller-Rabin, Pollard rho, Tonelli-Shanks, ext-Euclid/modinv, CRT, modexp, BSGS dlog
+  - SHOR_SIM     # classical simulation of quantum order/period-finding core (educational)
+hard_exclusions:
+  - NO Riemann hypothesis / unproven-theorem-as-fact content (0 rows)
+  - NO attacks on deployed cryptosystems / no real key extraction (implement + verify + small-N sim only)
+  - NO banned-gen (OpenAI/Anthropic/Google/xAI/Meta) outputs; no copyrighted textbook prose
+entrypoint: /tmp/research_grade/gen/build_crypto_numbertheory.py   # REFUSES without --i-am-sure
+generator: gold+local-verify ($0)
+rows_integrated: 527
+estimated_or_cost_usd: 0.00
+verification: every row's embedded _verify() must return True; independent re-verify = 0 failures
+reports:
+  - audit/CRYPTO_BUILD_REPORT.md
+  - audit/CRYPTO_BUILD_REPORT.json
+go_command: >
+  /tmp/halo_verifiers/molvenv/bin/python /tmp/research_grade/gen/build_crypto_numbertheory.py --i-am-sure
+  # then: decon_integrate_crypto_lean.py

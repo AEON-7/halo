@@ -1,0 +1,16 @@
+{
+"name": "C5b_pd_excerpt_truncated",
+"action": "drop",
+"desc": "PD_excerpt_qa answers cut mid-passage.",
+"n": 8,
+"ids": [
+"pdh0-003",
+"pdh0-045",
+"pdh0-046",
+"pdr0-002",
+"pdr0-004",
+"pdr0-010",
+"pdr0-012",
+"pdr0-040"
+]
+}

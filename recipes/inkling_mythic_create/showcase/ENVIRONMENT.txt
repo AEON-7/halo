@@ -1,0 +1,4 @@
+python 3.12.16
+ngspice-44.2
+ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers
+Linux 6.12.115+ x86_64

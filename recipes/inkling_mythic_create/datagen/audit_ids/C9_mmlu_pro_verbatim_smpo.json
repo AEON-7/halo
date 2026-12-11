@@ -1,0 +1,10 @@
+{
+"name": "C9_mmlu_pro_verbatim_smpo",
+"action": "drop",
+"desc": "same, SMPO pairs",
+"n": 2,
+"ids": [
+"concise:padded:rsd1-math_train_1845",
+"retain:math_wrong:rsd1-math_train_892"
+]
+}

@@ -1,0 +1,930 @@
+{
+ "meta": {
+  "tag": "stock",
+  "url": "",
+  "model": "Inkling-2-Mini",
+  "seeds": [
+   42,
+   43,
+   44
+  ],
+  "decode": {
+   "temperature": 0.6,
+   "top_p": 0.95,
+   "max_tokens": 12288,
+   "reasoning_effort": 0.9,
+   "skip_special_tokens": false
+  },
+  "gold": "",
+  "started": "2026-12-11 12:21:52 EST",
+  "prompts_sha256": "701aa9018ab63170e81afd69ff9de0fab10142f5eadf8909d4d4c73a211bb840",
+  "n_items": 30
+ },
+ "overall": {
+  "n_runs": 90,
+  "pass_rate": 0.3111,
+  "mean_check_frac": 0.3111
+ },
+ "items": {
+  "ckt_buck": {
+   "category": "circuit",
+   "method": "ngspice_tran",
+   "title": "12 V to 5 V buck converter (switching sim)",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "phys_c_cradle": {
+   "category": "physics",
+   "method": "C_rigid",
+   "title": "Newton's cradle (elastic contact)",
+   "runs": {
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "ckt_ce_amp": {
+   "category": "circuit",
+   "method": "ngspice_ac",
+   "title": "BJT common-emitter amplifier (gain 20)",
+   "runs": {
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "ckt_twin_t_notch": {
+   "category": "circuit",
+   "method": "ngspice_ac",
+   "title": "60 Hz twin-T notch filter",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "cad_jar": {
+   "category": "cad",
+   "method": "cadquery",
+   "title": "Threaded jar + screw cap (true helical thread)",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "ckt_wien": {
+   "category": "circuit",
+   "method": "ngspice_tran",
+   "title": "Self-starting Wien-bridge oscillator 1 kHz",
+   "runs": {
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "phys_c_galton": {
+   "category": "physics",
+   "method": "C_rigid",
+   "title": "Galton board (pymunk rigid-body contact)",
+   "runs": {
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_code",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_code",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "ckt_sallen_key": {
+   "category": "circuit",
+   "method": "ngspice_ac",
+   "title": "Sallen-Key Butterworth LPF + schemdraw schematic",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "cad_flexure": {
+   "category": "cad",
+   "method": "cadquery",
+   "title": "Compliant parallel-flexure XY stage",
+   "runs": {
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 9869
+    }
+   },
+   "pass_rate": 0.3333,
+   "mean_check_frac": 0.3333
+  },
+  "cad_enclosure": {
+   "category": "cad",
+   "method": "cadquery",
+   "title": "Electronics enclosure with bosses, vents, USB-C cutout",
+   "runs": {
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "mol_constrained": {
+   "category": "bonus",
+   "method": "rdkit",
+   "title": "Constrained drug-like molecule design",
+   "runs": {
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "cad_bracket": {
+   "category": "cad",
+   "method": "cadquery",
+   "title": "Lightweighted gusseted L-bracket",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "phys_d_solenoid": {
+   "category": "physics",
+   "method": "D_em",
+   "title": "Finite solenoid magnetic field (Biot-Savart)",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "pcb_rc_filter": {
+   "category": "pcb",
+   "method": "pcb_layout+ngspice",
+   "title": "RC filter PCB + matching SPICE netlist",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 8116
+    }
+   },
+   "pass_rate": 0.3333,
+   "mean_check_frac": 0.3333
+  },
+  "phys_b_double_slit": {
+   "category": "physics",
+   "method": "B_pde",
+   "title": "2D wave double-slit interference",
+   "runs": {
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_code",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_code",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "phys_b_heat2d": {
+   "category": "physics",
+   "method": "B_pde",
+   "title": "2D heat equation vs exact solution",
+   "runs": {
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 9071
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_code",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 9232
+    }
+   },
+   "pass_rate": 0.6667,
+   "mean_check_frac": 0.6667
+  },
+  "phys_a_hohmann": {
+   "category": "physics",
+   "method": "A_ode",
+   "title": "Hohmann transfer LEO to GEO",
+   "runs": {
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 10306
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 7001
+    },
+    "43": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 8642
+    }
+   },
+   "pass_rate": 1.0,
+   "mean_check_frac": 1.0
+  },
+  "phys_b_tunneling": {
+   "category": "physics",
+   "method": "B_pde",
+   "title": "Quantum tunnelling (split-step Fourier)",
+   "runs": {
+    "43": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 3300
+    },
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 6128
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 4478
+    }
+   },
+   "pass_rate": 1.0,
+   "mean_check_frac": 1.0
+  },
+  "cad_impeller": {
+   "category": "cad",
+   "method": "cadquery",
+   "title": "Swept-blade centrifugal impeller",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 10903
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "pcb_led4": {
+   "category": "pcb",
+   "method": "pcb_layout",
+   "title": "4-channel LED indicator PCB",
+   "runs": {
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_code",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_code",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "phys_d_beam": {
+   "category": "physics",
+   "method": "D_fem",
+   "title": "Cantilever FEM: deflection + vibration modes",
+   "runs": {
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 9824
+    },
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 4098
+    }
+   },
+   "pass_rate": 0.6667,
+   "mean_check_frac": 0.6667
+  },
+  "phys_d_truss": {
+   "category": "physics",
+   "method": "D_fem",
+   "title": "Warren truss bridge FEM",
+   "runs": {
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 5787
+    },
+    "43": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 7099
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 10260
+    }
+   },
+   "pass_rate": 1.0,
+   "mean_check_frac": 1.0
+  },
+  "pcb_ldo": {
+   "category": "pcb",
+   "method": "pcb_layout",
+   "title": "3.3 V LDO breakout PCB layout",
+   "runs": {
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "phys_a_figure8": {
+   "category": "physics",
+   "method": "A_ode",
+   "title": "Three-body figure-eight choreography",
+   "runs": {
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 7298
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 2635
+    },
+    "43": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 7672
+    }
+   },
+   "pass_rate": 1.0,
+   "mean_check_frac": 1.0
+  },
+  "phys_c_gas": {
+   "category": "physics",
+   "method": "C_rigid",
+   "title": "Hard-disk gas relaxing to Maxwell-Boltzmann",
+   "runs": {
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "cad_planetary": {
+   "category": "cad",
+   "method": "cadquery",
+   "title": "Printable planetary gearset (5 bodies)",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    },
+    "43": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "no_final",
+     "finish": "length",
+     "ctoks": 12288
+    }
+   },
+   "pass_rate": 0.0,
+   "mean_check_frac": 0.0
+  },
+  "phys_a_double_pendulum": {
+   "category": "physics",
+   "method": "A_ode",
+   "title": "Chaotic double pendulum (energy-exact)",
+   "runs": {
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 9785
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 9312
+    },
+    "43": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 7334
+    }
+   },
+   "pass_rate": 1.0,
+   "mean_check_frac": 1.0
+  },
+  "cad_heatsink": {
+   "category": "cad",
+   "method": "cadquery",
+   "title": "Pin-fin heatsink (exact volume check)",
+   "runs": {
+    "44": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 4552
+    },
+    "42": {
+     "pass_": false,
+     "check_frac": 0.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 5742
+    },
+    "43": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "executed",
+     "finish": "stop",
+     "ctoks": 6026
+    }
+   },
+   "pass_rate": 0.3333,
+   "mean_check_frac": 0.3333
+  },
+  "json_cnc_tool": {
+   "category": "bonus",
+   "method": "tool_json",
+   "title": "Tool call: CNC job (units + date reasoning)",
+   "runs": {
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "answered",
+     "finish": "stop",
+     "ctoks": 351
+    },
+    "43": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "answered",
+     "finish": "stop",
+     "ctoks": 455
+    },
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "answered",
+     "finish": "stop",
+     "ctoks": 448
+    }
+   },
+   "pass_rate": 1.0,
+   "mean_check_frac": 1.0
+  },
+  "json_beam_tool": {
+   "category": "bonus",
+   "method": "tool_json",
+   "title": "Tool call: SI unit conversion for beam check",
+   "runs": {
+    "44": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "answered",
+     "finish": "stop",
+     "ctoks": 1787
+    },
+    "42": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "answered",
+     "finish": "stop",
+     "ctoks": 2690
+    },
+    "43": {
+     "pass_": true,
+     "check_frac": 1.0,
+     "stage": "answered",
+     "finish": "stop",
+     "ctoks": 2481
+    }
+   },
+   "pass_rate": 1.0,
+   "mean_check_frac": 1.0
+  }
+ }
+}

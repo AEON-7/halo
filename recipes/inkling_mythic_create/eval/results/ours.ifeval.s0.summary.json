@@ -1,0 +1,14 @@
+{
+ "n": 541,
+ "strict_prompt": 0.8115,
+ "loose_prompt": 0.8318,
+ "strict_inst": 0.8441,
+ "loose_inst": 0.8585,
+ "trunc_rate": 0.0481,
+ "error_rate": 0.0259,
+ "no_final_rate": 0.0684,
+ "think_gate_rate": 0.9445,
+ "mean_ctoks": 1485.4,
+ "rescored_offline": true,
+ "stored_final_cut_at_3000_chars": 59
+}

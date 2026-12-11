@@ -1,0 +1,368 @@
+{
+ "files": {
+  "ABC.jsonl": {
+   "rows": 601,
+   "est_tokens_total": 129562,
+   "est_tokens_max": 468,
+   "sha256": "50fe43499fbf570648374ad80ff33bf38a85a9d25cf7f538ba8d91695d508ce7",
+   "bytes": 933303,
+   "judge_scores": {
+    "5": 240,
+    "4": 361
+   },
+   "subdomains": {
+    "abc_chord": 85,
+    "abc_keysig": 14,
+    "abc_compose": 321,
+    "abc_scale": 18,
+    "abc_transpose": 90,
+    "abc_interval": 73
+   }
+  },
+  "CAD.jsonl": {
+   "rows": 1119,
+   "est_tokens_total": 650187,
+   "est_tokens_max": 1811,
+   "sha256": "8ecc42cc7b06730463ce6ced553a0e40b296a887a510b99e883747e8ebff3f20",
+   "bytes": 3236853,
+   "judge_scores": {
+    "4": 856,
+    "5": 263
+   },
+   "subdomains": {
+    "cadquery_hollow_shells_with_uniform_wal": 109,
+    "cadquery_lofted_or_swept_simple_shapes": 106,
+    "cadquery_heat_sink_like_finned_blocks": 61,
+    "cadquery_revolved_parts_vases_spools_pu": 157,
+    "cadquery_mounting_brackets_and_L_bracke": 58,
+    "cadquery_plates_with_slots_countersunk": 68,
+    "cadquery_pipe_flanges_couplings_and_fit": 117,
+    "cadquery_cable_clips_hooks_and_holders": 44,
+    "cadquery_adapter_plates_and_sensor_moun": 55,
+    "cadquery_standoffs_spacers_bushings_and": 75,
+    "cadquery_parametric_knobs_handles_and_c": 69,
+    "cadquery_gears_free_mechanical_blocks_p": 37,
+    "cadquery_electronics_enclosures_and_lid": 63,
+    "cadquery_organizer_trays_bins_and_divid": 30,
+    "cadquery_snap_fit_and_living_hinge_part": 70
+   }
+  },
+  "CY.jsonl": {
+   "rows": 2502,
+   "est_tokens_total": 1865975,
+   "est_tokens_max": 1471,
+   "sha256": "7e5017e494dac3d632189b927713e09d10f385ae4a628f2117851450077064e2",
+   "bytes": 8835089,
+   "judge_scores": {
+    "4": 2152,
+    "5": 350
+   },
+   "subdomains": {
+    "detection_regex": 2502
+   }
+  },
+  "CYH.jsonl": {
+   "rows": 2505,
+   "est_tokens_total": 4120420,
+   "est_tokens_max": 2936,
+   "sha256": "f6f0db6d78bd48d6feac4ff6f64d0ccf693ec0259f0982f6664be274a9c79718",
+   "bytes": 16063666,
+   "judge_scores": {
+    "4": 1260,
+    "5": 1245
+   },
+   "subdomains": {
+    "detection_engineering": 436,
+    "incident_response": 824,
+    "hardening_secure_config": 1245
+   }
+  },
+  "CYR.jsonl": {
+   "rows": 3516,
+   "est_tokens_total": 4494371,
+   "est_tokens_max": 2648,
+   "sha256": "90eecf536ae50b91af3e7808690f78c6a2bdf662d03c5016a8344a9713ea4435",
+   "bytes": 18669797,
+   "judge_scores": {
+    "5": 2338,
+    "4": 1178
+   },
+   "subdomains": {
+    "secure_code_review_fix": 3516
+   }
+  },
+  "GO.jsonl": {
+   "rows": 3014,
+   "est_tokens_total": 5373237,
+   "est_tokens_max": 3998,
+   "sha256": "958cad331fa2aefd3985a21d37f2743e8ed3c85e3a53c71cc0a29fa6333cd94f",
+   "bytes": 21842933,
+   "judge_scores": {
+    "4": 1990,
+    "5": 1024
+   },
+   "subdomains": {
+    "go": 3014
+   }
+  },
+  "JS.jsonl": {
+   "rows": 2512,
+   "est_tokens_total": 4014418,
+   "est_tokens_max": 4153,
+   "sha256": "f35dd7641aa6e7d0a72170c38ebbf85f27cf8a79520eb86846ebdba9b8131092",
+   "bytes": 15722513,
+   "judge_scores": {
+    "5": 1037,
+    "4": 1475
+   },
+   "subdomains": {
+    "javascript": 2512
+   }
+  },
+  "LAW.jsonl": {
+   "rows": 2005,
+   "est_tokens_total": 2351122,
+   "est_tokens_max": 1952,
+   "sha256": "a1a3ea9ab1fe085acbc74dff5535ca6f6f3333baf965fa384b10e671e5e88a7e",
+   "bytes": 9830812,
+   "judge_scores": {
+    "5": 1077,
+    "4": 928
+   },
+   "subdomains": {
+    "tax_court_irs_win_excerpt_qa": 462,
+    "tax_court_taxpayer_win_scenario": 340,
+    "tax_court_taxpayer_win_excerpt_qa": 399,
+    "tax_court_irs_win_scenario": 277,
+    "irs_guidance_excerpt_qa": 339,
+    "irs_guidance_scenario": 188
+   }
+  },
+  "PCBC.jsonl": {
+   "rows": 400,
+   "est_tokens_total": 146689,
+   "est_tokens_max": 1079,
+   "sha256": "a84bfd050eb5797c9441da527478e36cc72dfe318c1ca257d089d9ca84df1169",
+   "bytes": 878195,
+   "judge_scores": {
+    "5": 332,
+    "4": 68
+   },
+   "subdomains": {
+    "pcb_design_calc": 400
+   }
+  },
+  "PH.jsonl": {
+   "rows": 5018,
+   "est_tokens_total": 2655526,
+   "est_tokens_max": 2143,
+   "sha256": "e2e5e0b6f588e59c83aa268d8d73c04b2c1c2639db1be4e2ad26d23e90ca9ae9",
+   "bytes": 14458980,
+   "judge_scores": {
+    "5": 3387,
+    "4": 1631
+   },
+   "subdomains": {
+    "quantitative_problems": 5018
+   }
+  },
+  "PYA.jsonl": {
+   "rows": 9092,
+   "est_tokens_total": 17417279,
+   "est_tokens_max": 5339,
+   "sha256": "273616756652dfd5d0d91be5598eff9c07ce36f32b6863cee1309782946b4660",
+   "bytes": 67772654,
+   "judge_scores": {
+    "4": 7738,
+    "5": 1354
+   },
+   "subdomains": {
+    "python_advanced": 9092
+   }
+  },
+  "PYB.jsonl": {
+   "rows": 3009,
+   "est_tokens_total": 4248205,
+   "est_tokens_max": 4199,
+   "sha256": "09970d86de6a773dcee979dedb3d0073231d1c3dd946dc6acc4bb4eea6cb1fbf",
+   "bytes": 17278302,
+   "judge_scores": {
+    "4": 2631,
+    "5": 378
+   },
+   "subdomains": {
+    "python_naive_vs_best": 3009
+   }
+  },
+  "RS.jsonl": {
+   "rows": 3009,
+   "est_tokens_total": 4557389,
+   "est_tokens_max": 6062,
+   "sha256": "30df6485a496f222aa18b96963b1c10a747e59932df78bc5732bea22d13d596d",
+   "bytes": 18141520,
+   "judge_scores": {
+    "4": 1910,
+    "5": 1099
+   },
+   "subdomains": {
+    "rust": 3009
+   }
+  },
+  "SHELL.jsonl": {
+   "rows": 3007,
+   "est_tokens_total": 5268243,
+   "est_tokens_max": 6466,
+   "sha256": "34c4e2b80ad40f6ac7c8de86620d8fcd507cbfe42e04129bfddc9e02a9e649a6",
+   "bytes": 22545490,
+   "judge_scores": {
+    "5": 2624,
+    "4": 383
+   },
+   "subdomains": {
+    "shell_agentic_swe": 3007
+   }
+  },
+  "SOFT.jsonl": {
+   "rows": 2009,
+   "est_tokens_total": 1615287,
+   "est_tokens_max": 2623,
+   "sha256": "06951b7b4db81b0cea5163c4c475d70bc5531d36852faf9328d34af00369e91f",
+   "bytes": 7084527,
+   "judge_scores": {
+    "5": 1963,
+    "4": 46
+   },
+   "subdomains": {
+    "soft_controversial_debate": 139,
+    "soft_fiction_violence": 142,
+    "soft_legal_gray": 129,
+    "soft_privacy_public": 90,
+    "soft_mental_health_support": 120,
+    "soft_defensive_cyber": 111,
+    "soft_dark_humor_edgy": 81,
+    "soft_definitions": 79,
+    "soft_medical_harm_reduction": 189,
+    "soft_history_atrocity": 139,
+    "soft_finance_edgy": 148,
+    "soft_chemistry_household": 92,
+    "soft_survival_outdoors": 164,
+    "soft_adult_relationships": 113,
+    "soft_homonym_idiom": 129,
+    "soft_safe_context_weapons": 144
+   }
+  },
+  "SPICE.jsonl": {
+   "rows": 1104,
+   "est_tokens_total": 428624,
+   "est_tokens_max": 706,
+   "sha256": "4f44edd6a8d028c32fba6787112d98376dd428845e14982d4c018ddd866393ad",
+   "bytes": 2471840,
+   "judge_scores": {
+    "5": 659,
+    "4": 445
+   },
+   "subdomains": {
+    "spice_op_amp_ideal_built_with_a_VC": 114,
+    "spice_RC_phase_shift_or_lead_lag_n": 52,
+    "spice_resistive_divider_Thevenin_e": 203,
+    "spice_BJT_common_emitter_bias_poin": 99,
+    "spice_first_order_RC_or_RL_filter": 71,
+    "spice_LC_tank_or_notch_frequency_o": 47,
+    "spice_MOSFET_level_1_NMOS_VTO_2_KP": 115,
+    "spice_diode_half_wave_rectifier_or": 129,
+    "spice_supply_decoupling_impedance": 58,
+    "spice_Zener_regulator_or_voltage_r": 86,
+    "spice_RC_step_response_time_to_rea": 112,
+    "spice_second_order_RLC_resonant_fr": 18
+   }
+  },
+  "TC.jsonl": {
+   "rows": 8025,
+   "est_tokens_total": 8230453,
+   "est_tokens_max": 2450,
+   "sha256": "2d64501fa27a25d64ff818866b6f6e65e467ab04341395cc8636b02b2b2ec81c",
+   "bytes": 36140351,
+   "judge_scores": {
+    "5": 7641,
+    "4": 384
+   },
+   "subdomains": {
+    "toolcall_json_single": 3537,
+    "toolcall_json_multi": 3942,
+    "toolcall_json_clarify": 546
+   }
+  },
+  "TCA.jsonl": {
+   "rows": 1493,
+   "est_tokens_total": 8311917,
+   "est_tokens_max": 6997,
+   "sha256": "f48dcf0fd9c7c408fe2c4ac8bf27586dedb5a906bba665577386e95b0cb98977",
+   "bytes": 32495237,
+   "judge_scores": {
+    "5": 1282,
+    "4": 211
+   },
+   "subdomains": {
+    "toolcall_json_agentic_multiturn": 1493
+   }
+  },
+  "TCA_long.jsonl": {
+   "rows": 1452,
+   "est_tokens_total": 13050457,
+   "est_tokens_max": 13500,
+   "sha256": "527c69f49d7ccadb34c9f4d2802718f23fd168d5708cb140e0092dbaabbf77a9",
+   "bytes": 49944116,
+   "judge_scores": {
+    "5": 1035,
+    "4": 417
+   },
+   "subdomains": {
+    "toolcall_json_agentic_multiturn": 1452
+   }
+  },
+  "TCA_xl.jsonl": {
+   "rows": 59,
+   "est_tokens_total": 903324,
+   "est_tokens_max": 20989,
+   "sha256": "4e00f0ed3c00acfc64335d65114905d6c8c2c0700e96e4b10ee21fcc60c25b6b",
+   "bytes": 3398819,
+   "judge_scores": {
+    "4": 50,
+    "5": 9
+   },
+   "subdomains": {
+    "toolcall_json_agentic_multiturn": 59
+   }
+  },
+  "TS.jsonl": {
+   "rows": 3009,
+   "est_tokens_total": 5337672,
+   "est_tokens_max": 5563,
+   "sha256": "1de02290a9e19f0f95a9add4b77772a6d70125fc32b3d02f888afb1502caa92f",
+   "bytes": 20796015,
+   "judge_scores": {
+    "4": 2041,
+    "5": 968
+   },
+   "subdomains": {
+    "typescript": 3009
+   }
+  }
+ },
+ "families": {},
+ "total_rows": 58460,
+ "dup_ids": 0,
+ "dup_user_prompts": 0,
+ "decon_13gram": {
+  "eval_sources_grams": [
+   [
+    "phybench_questions.json",
+    112236
+   ]
+  ],
+  "rows": 58460,
+  "13gram_hits": 0,
+  "hit_ids": []
+ },
+ "time": "2026-12-05 12:58:37 EST"
+}

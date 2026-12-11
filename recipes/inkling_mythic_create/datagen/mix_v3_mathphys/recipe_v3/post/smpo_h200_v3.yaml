@@ -1,0 +1,49 @@
+# mix_v3 Stage A: SMPO on v2 pairs + mix_v3 verified-vs-failed pairs (max 2.2k tok), from merged/if31_final_v3. STAGED, NOT RUN.
+# H200 full Stage A
+# IF-31 Stage A: SMPO (reference-free) on if31_final_v2, attention-only LoRA (same targets as SFT). Seeded.
+model_name_or_path: /mnt/halo/merged/if31_final_v3
+pad_token: "<|endoftext|>"
+moe_balancing: none
+use_peft: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+reasoning_effort_field: reasoning_effort
+dataset:
+- /mnt/halo/data/post_sft_v3/stageA/pairs_train_v3.jsonl
+test_size: 0.02
+beta: 1.0
+target_margin: 0.4
+initial_margin: 0.2
+chosen_sft_ratio: 1.0                 # SFT anchor on chosen only: never imitate the loop/fence/broken side
+loss_type: smooth_lower_bound
+max_length: 4096
+max_prompt_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+num_train_epochs: 1
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+optim: adamw_torch_fused
+weight_decay: 0.0
+max_grad_norm: 1.0
+seed: 42
+data_seed: 42
+remove_unused_columns: false
+save_strategy: steps
+save_steps: 100
+save_total_limit: 3
+eval_strategy: steps
+eval_steps: 50
+output_dir: /mnt/halo/checkpoints/if31_post_smpo_v3
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 0
+generate_eval_examples: false   # the HF-generate eval callback cost ~3-6 min per eval in the smoke

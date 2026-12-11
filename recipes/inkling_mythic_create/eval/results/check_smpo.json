@@ -1,0 +1,45 @@
+{
+ "summary": {
+  "json": {
+   "n": 60,
+   "fenced_rate": 0.0,
+   "loop_rate": 0.0,
+   "json_ok_rate": 1.0,
+   "avg_chars": 292,
+   "errors": 0
+  },
+  "concise": {
+   "n": 40,
+   "fenced_rate": 0.725,
+   "loop_rate": 0.0,
+   "json_ok_rate": null,
+   "avg_chars": 1504,
+   "errors": 0
+  },
+  "math_v": {
+   "n": 10,
+   "fenced_rate": 0.0,
+   "loop_rate": 0.0,
+   "json_ok_rate": null,
+   "avg_chars": 547,
+   "errors": 0
+  },
+  "phys_v": {
+   "n": 10,
+   "fenced_rate": 0.5,
+   "loop_rate": 0.0,
+   "json_ok_rate": null,
+   "avg_chars": 694,
+   "errors": 0
+  },
+  "retain": {
+   "n": 10,
+   "fenced_rate": 0.4,
+   "loop_rate": 0.0,
+   "json_ok_rate": null,
+   "avg_chars": 611,
+   "errors": 0
+  }
+ },
+ "n_total": 130
+}
