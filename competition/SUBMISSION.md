@@ -8,7 +8,7 @@
 - Reference row (optimization tracks): n/a
 - Best-use tracks: modal, openrouter
 - Team lead: @AEON-7
-- Writeup (public HF Space, no sign-in): https://huggingface.co/spaces/AEON-7/inkling-mythic-create-halo (Space commit b6f061f3d5370adfd9c44765fe43cc77a23b2ead)
+- Writeup (public HF Space, no sign-in): https://huggingface.co/spaces/AEON-7/inkling-mythic-create-halo (Space commit bf1d08b09189b2f8c03c54468524b5632f827955)
 - X post: https://x.com/spacetimeviking/status/2132238983341973835
 - Checkpoint / data / eval data: https://huggingface.co/AEON-7/Inkling-Mythic-Create (pinned commit b20e3b99748691cf8db76b8a0709efb440945e4d, model-card-only over 6af0d616; weights unchanged), https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Data-v4, https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v7 (pinned commit 0b9bdb4b2ff345d8fe00b2648cd494560d7214ce)
 - Branch of the public fork that holds the final code: submission-v5_2 (https://github.com/AEON-7/halo/tree/submission-v5_2)
