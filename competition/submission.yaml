@@ -148,7 +148,7 @@ finetune:
     - "bigcode/self-oss-instruct-sc2-exec-filter-50k: StarCoder2-15B (published dataset, ODC-By)"
   eval_command: "bash recipes/inkling_mythic_create/eval_v7/eval.sh <MODEL_URL> <TAG> [OUT] (TAG = stock for thinkingmachines/Inkling-2-Mini, v5_2 for AEON-7/Inkling-Mythic-Create; vLLM serve with --max-model-len 20480; seeds 2001-2003 inside; 570 requests per model, about 9 min generation on H200 plus local scoring; then python3 recipes/inkling_mythic_create/eval_v7/aggregate_dir.py <OUT>)"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
   eval_data: "https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v7 (pinned commit 0b9bdb4b2ff345d8fe00b2648cd494560d7214ce; same files committed under recipes/inkling_mythic_create/eval_v7/, incl. the reasoning-ON companion in b2b4_reasoning_on/)"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # TODO(go-live): FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  post: "https://x.com/spacetimeviking/status/2132238983341973835"   # X thread by @SpaceTimeViking, posted 2026-12-13
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
