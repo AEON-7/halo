@@ -2,7 +2,7 @@
 
 Post-training of `thinkingmachines/Inkling-2-Mini` with Halo, from stock, on one H200.
 Model: https://huggingface.co/AEON-7/Inkling-Mythic-Create · Data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Data-v4 ·
-Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2 (v4: -Eval-v4) · Writeup (public HF Space): `WRITEUP_URL_TBD` · Code: branch `submission-v5_2` of the public fork
+Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2 (v4: -Eval-v4) · Writeup (public HF Space): `https://huggingface.co/spaces/AEON-7/inkling-mythic-create-halo` · Code: branch `submission-v5_2` of the public fork (https://github.com/AEON-7/halo/tree/submission-v5_2)
 
 ## Pins (everything the judges need to retrain)
 | item | value |
@@ -56,7 +56,6 @@ Raw outputs of the measured runs are in `eval/results/`.
 | mean output tokens | 968.6 | 741.5 |
 | tool-call strict bare JSON (76 prompts; drawn from the training distribution) | 56.6% | 100% |
 | IFEval prompt-level strict / loose (541) | 87.4% / 88.5% | 81.1% / 83.2% (**-6.3 / -5.4 pts, a regression**) |
-| eval_v4 fresh in-distribution holdouts (437, executed-code checks) | 20.1% | 25.4% (+5.3 pts, CI [+2.1, +8.7]) |
 
 Caveat on the math row: stock's 32 client timeouts are counted as wrong; excluding them stock is 507/568 = 89.3% (ours 90.8%), so the like-for-like gap is ~+1.5 points with a much lower loop rate.
 Full tables with confidence intervals and honest caveats: [`EVAL_V4.md`](EVAL_V4.md).

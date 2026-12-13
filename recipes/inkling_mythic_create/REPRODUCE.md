@@ -31,7 +31,7 @@ Each stage is followed by `scripts/after_training/merge_peft_adapters.py` (the m
 - As run: train loss 0.0047, per-step KL to v4 below ~0.0025, grad norm 0.03-0.24, peak VRAM ~92 GB.
 
 ## Verify the published weights
-- `AEON-7/Inkling-Mythic-Create` @ `main` = `db35e6f0654fa6c6800130f4efbe76fef67d067b`; `model-00001-of-00013.safetensors` sha256 `bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9`.
+- `AEON-7/Inkling-Mythic-Create` @ `main` = `ba9aa9ff23ebc0fce09dd3bc1af056ac6e1cd235` (README-only commit on top of the v5.2 weights commit `db35e6f0654fa6c6800130f4efbe76fef67d067b`; every weight file is byte-identical between the two); `model-00001-of-00013.safetensors` sha256 `bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9`.
 - v4 is preserved unchanged as branch and tag `v4-locked` (`13f96359c4e4611c4c207e56551597b5b3200b5a`); SFT-only as `sft-v4`.
 - Base: `thinkingmachines/Inkling-2-Mini`, `model-00001-of-00001.safetensors` sha256 `65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1`.
 

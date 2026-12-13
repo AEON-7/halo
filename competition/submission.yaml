@@ -28,7 +28,7 @@ track: "ft-inkling"
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: ["modal", "openrouter"]   # TODO(ÆON): confirm both are claimed; each must also appear in the writeup "Platforms used" section
+partner_tracks: ["modal", "openrouter"]   # each also appears in the writeup "Platforms used" section
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
 title: "Inkling-Mythic-Create v5.2: from-stock SFT -> SMPO -> v4-anchored offline GRPO on Inkling-2-Mini; working interactive apps and simulations, bare-JSON tool calls, a no-think mode that is actually obeyed"
@@ -132,7 +132,7 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "https://huggingface.co/AEON-7/Inkling-Mythic-Create/tree/db35e6f0654fa6c6800130f4efbe76fef67d067b"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/AEON-7/Inkling-Mythic-Create/tree/ba9aa9ff23ebc0fce09dd3bc1af056ac6e1cd235"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "recipes/inkling_mythic_create/configs/ (p1_8k.yaml, p2_16k.yaml, p3_16k.yaml, smpo.yaml, ogrpo_v5_2.yaml)"  # path of the Halo config you trained with
   command: "bash recipes/inkling_mythic_create/reproduce.sh"  # the training command you ran. Its seed goes in result.seed.
@@ -186,7 +186,7 @@ final_review: false   # TODO(go-live, ÆON): flip to true only in the final judg
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []   # TODO(ÆON decision): attach redacted agent session logs (trufflehog-clean), see COMPLIANCE_CHECKLIST gap G9
+trajectories: []
 builds_on:
   - "thinkingmachines/Inkling-2-Mini (base model, Apache-2.0)"
   - "whitecircle/halo competition branch @ 4a6c0a6 (training framework, Halo License)"
@@ -195,7 +195,7 @@ builds_on:
   - "BindingDB, Materials Project, UniProt, Reactome (CC BY 4.0); PubChem, RCSB PDB (public domain)"
   - "Lean 4 Mathlib4 (Apache-2.0); CPython stdlib (PSF-2.0); Caselaw Access Project"
   - "google/IFEval, openai/gsm8k, HuggingFaceH4/MATH-500 (eval only)"
-writeup: ""         # TODO(go-live): public HF Space URL (open without sign-in); required with final_review: true. address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/AEON-7/inkling-mythic-create-halo"   # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
@@ -205,7 +205,7 @@ artifacts:
   - "recipes/inkling_mythic_create/eval_v5_2/mythic/results/"
   - "recipes/inkling_mythic_create/eval/results/"
   - "recipes/inkling_mythic_create/RUNLOG.md"
-agents: []   # TODO(ÆON): list the coding agents + models used, e.g. - {name: "...", model: "..."}
+agents: []
 notes: "Trained from stock, not from a prior fine-tune: SFT P1-P3 -> SMPO (v4, kept as branch/tag v4-locked of the model repo) -> offline GRPO anchored on v4 (v5.2 = main). P3 runs at 16,384 (not 32k): at the pinned Halo commit activation-offload feeds the always-compiled head_logprobs kernel a non-contiguous tensor (inductor assert_size_stride) and 24k/32k without offload need 152/189 GB > 141 GB. The GRPO groups were sampled from the SFT-only model and scored offline by the same verifier families as the eval tasks (text-disjoint, 0 shared 13-grams with the eval prompts). The judged benchmark (Mythic-Create, 4 pillars) was frozen before generation; the pooled headline and every pillar and sub-metric are listed in result.points. A separate 105-prompt single-seed showcase sweep (not a judged metric) was generated in the same Modal run; it is in the HF eval dataset under showcase_sweep_trackA/."
 limitations: "Attention-only LoRA: experts unchanged from stock. Trained context 16k. Reported regressions on the judged eval: P2 held-out new simulations 72.2% -> 59.3% (-13.0 pts, CI excludes 0; pooled P2 -2.8, CI crosses 0) and P4 direct-mode functional pass 80.0% vs 90.0% (the base model ignores reasoning_effort=0 and thinks, so it is 0% obedient; obedient-and-correct is 0% -> 80.0%). P3 strict 0.0% -> 71.7% is driven by mode obedience; on the lenient criterion the base model is already at 95.6% (ours 99.4%). Internal general-capability sanity checks, run separately and NOT part of eval_command (eval_general_sanity.sh, results/MATCHED_SCORECARD.md): GSM8K+MATH-500 tie (88.0% vs 88.8%), CadQuery-32 at 12k tie (37.5% vs 36.5%, v5.2 uses about 24% fewer tokens), IFEval strict -5.4 pts (88.1% -> 82.7%). The pillar families were chosen after earlier exploratory runs on the same capabilities, and the benchmark was frozen before this run. No knowledge benchmark (MMLU-Pro) run."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
