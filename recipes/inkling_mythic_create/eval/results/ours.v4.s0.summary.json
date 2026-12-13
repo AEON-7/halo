@@ -1,0 +1,68 @@
+{
+ "overall": {
+  "n": 437,
+  "pass": 0.254,
+  "trunc_rate": 0.0069,
+  "no_final_rate": 0.3272,
+  "think_gate_rate": 0.6384,
+  "mean_ctoks": 964.4
+ },
+ "by_set": {
+  "mol_rdkit_v4": {
+   "n": 150,
+   "pass": 0.0867,
+   "trunc_rate": 0.0,
+   "no_final_rate": 0.4,
+   "think_gate_rate": 0.5933,
+   "mean_ctoks": 755.6
+  },
+  "mol_dock_v4": {
+   "n": 20,
+   "pass": 0.0,
+   "trunc_rate": 0.0,
+   "no_final_rate": 0.15,
+   "think_gate_rate": 0.9,
+   "mean_ctoks": 1364.6
+  },
+  "mol_kinetics_v4": {
+   "n": 50,
+   "pass": 0.74,
+   "trunc_rate": 0.0,
+   "no_final_rate": 0.02,
+   "think_gate_rate": 0.86,
+   "mean_ctoks": 1067.1
+  },
+  "mol_render_v4": {
+   "n": 40,
+   "pass": 0.0,
+   "trunc_rate": 0.0,
+   "no_final_rate": 0.225,
+   "think_gate_rate": 0.775,
+   "mean_ctoks": 887.6
+  },
+  "mol_md_v4": {
+   "n": 20,
+   "pass": 0.05,
+   "trunc_rate": 0.0,
+   "no_final_rate": 0.75,
+   "think_gate_rate": 0.05,
+   "mean_ctoks": 23.9
+  },
+  "build_sim_v4": {
+   "n": 107,
+   "pass": 0.1121,
+   "trunc_rate": 0.0187,
+   "no_final_rate": 0.5047,
+   "think_gate_rate": 0.486,
+   "mean_ctoks": 1242.2
+  },
+  "code_x_v4": {
+   "n": 50,
+   "pass": 0.96,
+   "trunc_rate": 0.02,
+   "no_final_rate": 0.02,
+   "think_gate_rate": 0.9,
+   "mean_ctoks": 1171.1
+  }
+ }
+}

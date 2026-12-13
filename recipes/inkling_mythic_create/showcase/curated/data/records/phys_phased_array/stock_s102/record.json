@@ -1,0 +1,44 @@
+{
+ "id": "phys_phased_array",
+ "tag": "stock",
+ "seed": 102,
+ "category": "physics",
+ "method": "pde_wave",
+ "title": "Phased-array beamformer: steered 8-element wave transmitter (2D FDTD)",
+ "finish": "stop",
+ "ctoks": 11662,
+ "gen_seconds": 161.8,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 2995,
+ "gold": false,
+ "exec": {
+  "rc": 1,
+  "timeout": false,
+  "secs": 0.1,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/halo/spotlight_v4_final/results/stock/phys_phased_array/s102/work/solution.py\", line 98, in <module>\n    main()\n  File \"/workspace/halo/spotlight_v4_final/results/stock/phys_phased_array/s102/work/solution.py\", line 60, in main\n    lap = (u_curr[:-2, 1:-1] + u_curr[2:, 1:-1]\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nValueError: operands could not be broadcast together with shapes (399,399) (398,401) \n"
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": false,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": false,
+    "value": "rc=1 timeout=False",
+    "target": "rc=0 within limit"
+   },
+   {
+    "name": "artifact",
+    "ok": false,
+    "value": "missing beam.npz",
+    "target": "required outputs present"
+   }
+  ],
+  "metrics": {},
+  "check_frac": 0.0
+ },
+ "media": [],
+ "pass": false,
+ "check_frac": 0.0
+}

@@ -1,0 +1,20 @@
+{
+ "url": "<redacted-serving-endpoint>",
+ "body": {
+  "model": "Inkling-2-Mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Compute ideal powder X-ray diffraction patterns (Cu K-alpha, wavelength 1.5406 angstrom) for three cubic crystals using the conventional cubic cell and the structure factor F(hkl) = sum over basis atoms of exp(2 pi i (h x + k y + l z)) with constant atomic scattering factor f = 1 (ignore f(theta) and thermal factors). Crystals: Fe (BCC, a = 2.8665 angstrom, basis: an atom at the cell corner and an atom at the body centre); Cu (FCC, a = 3.6149 angstrom, the usual 4-atom basis: a corner atom plus one atom at each of the three face-centre positions adjacent to that corner); Si (diamond cubic, a = 5.4309 angstrom, those same 4 FCC atoms plus 4 more, each displaced from one of them by a quarter of the cube's body diagonal). Group reflections by N = h^2 + k^2 + l^2: for every integer triple (h, k, l) (positive, negative and zero, N > 0) with that N, d = a / sqrt(N), Bragg 2theta = 2 asin(lambda / (2 d)); keep 20 <= 2theta <= 120 degrees. Intensity of a group = sum of |F|^2 over all its triples times the Lorentz-polarization factor LP = (1 + cos^2(2theta)) / (sin^2(theta) cos(theta)); drop groups whose summed |F|^2 is ~0 (systematic absences). Normalize each crystal so its strongest group has rel_intensity 100.\nOutput: `xrd.json` = {\"Fe\": [...], \"Cu\": [...], \"Si\": [...]}, each a list sorted by 2theta of objects {\"N\": int, \"d\": float (angstrom), \"two_theta\": float (degrees), \"rel_intensity\": float}.\n\nDeliverable rules (your script is executed automatically and checked by a program, so follow them exactly):\n- In your final answer, give exactly one complete Python 3 script in a single ```python fenced code block.\n- It runs non-interactively as `python solution.py` in an empty working directory, CPU only, no network, 180 s wall-clock limit. Available: numpy, scipy, matplotlib (Agg backend), cadquery, trimesh, manifold3d, shapely, schemdraw, rdkit, sympy.\n- Write exactly the output files listed above into the working directory (no subfolders). Do not open windows or show plots."
+   }
+  ],
+  "max_tokens": 24576,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "seed": 301,
+  "skip_special_tokens": false,
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.9
+  }
+ }
+}

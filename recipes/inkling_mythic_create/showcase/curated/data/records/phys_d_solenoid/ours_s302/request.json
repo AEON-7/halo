@@ -1,0 +1,20 @@
+{
+ "url": "<redacted-serving-endpoint>",
+ "body": {
+  "model": "Inkling-2-Mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Compute the magnetic field of a finite solenoid by numerically integrating the Biot-Savart law over a discretised helical wire in numpy (vectorise it). Solenoid: radius 0.05 m, length 0.2 m centred on the origin along z, 200 turns, current 2 A. Compute B in the x-z plane (y = 0) on a grid x in [-0.15, 0.15] (61 points) by z in [-0.2, 0.2] (81 points), and Bz on the axis at 201 points z in [-0.2, 0.2]. Skip/regularise points that fall within 2 mm of the wire.\nOutput: `solenoid.npz` with x (61,), z (81,), Bx (81, 61), Bz (81, 61) in tesla (Bx[j, i] at (x[i], z[j])), z_axis (201,), Bz_axis (201,).\n\nDeliverable rules (your script is executed automatically and checked by a program, so follow them exactly):\n- In your final answer, give exactly one complete Python 3 script in a single ```python fenced code block.\n- It runs non-interactively as `python solution.py` in an empty working directory, CPU only, no network, 240 s wall-clock limit. Available: numpy, scipy, matplotlib (Agg backend), cadquery, trimesh, manifold3d, shapely, pymunk, schemdraw, rdkit, sympy.\n- Write exactly the output files listed above into the working directory (no subfolders). Do not open windows or show plots."
+   }
+  ],
+  "max_tokens": 24576,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "seed": 302,
+  "skip_special_tokens": false,
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.9
+  }
+ }
+}

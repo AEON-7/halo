@@ -16,7 +16,7 @@ Inkling-2-Mini was post-trained from stock with Halo (pinned competition commit 
 
 ## Result
 
-Headline: GSM8K+MATH-500 sample (200 items x 3 seeds, T=0.6, reasoning_effort 0.9, max 8192 tokens, vLLM on GB10): **0.845 stock -> 0.908 ours**, loop rate 5.8% -> 1.3%, client timeouts 32 -> 0, mean output 969 -> 742 tokens. Tool-call strict bare-JSON pass: 56.6% -> 100% (prompts come from the training distribution). IFEval strict: ours 81.2% (stock pending). Measured points are in `submission.yaml` (`result.points`); raw outputs in `recipes/inkling_mythic_create/eval/results/`. <!-- TODO-FINAL: refresh every number from the clean rerun; state no number the manifest does not hold. -->
+Headline: GSM8K+MATH-500 sample (200 items x 3 seeds, T=0.6, reasoning_effort 0.9, max 8192 tokens, vLLM on GB10): **0.845 stock -> 0.908 ours**, loop rate 5.8% -> 1.3%, client timeouts 32 -> 0, mean output 969 -> 742 tokens. Tool-call strict bare-JSON pass: 56.6% -> 100% (prompts come from the training distribution). IFEval prompt-level strict: stock 87.4% -> ours 81.1% (a 6.3-point regression we report as-is); fresh in-distribution holdouts (`eval_v4`): 20.1% -> 25.4%. Full tables with CIs and caveats: `recipes/inkling_mythic_create/EVAL_V4.md`. Same-seed head-to-head showcase with disclosed selection: `recipes/inkling_mythic_create/showcase/curated/SHOWCASE.md`. Measured points are in `submission.yaml` (`result.points`); raw outputs in `recipes/inkling_mythic_create/eval/results/`. <!-- TODO-FINAL: refresh every number from the clean rerun; state no number the manifest does not hold. -->
 
 ## How to reproduce
 
@@ -32,7 +32,7 @@ thinkingmachines/Inkling-2-Mini; whitecircle/halo at 4a6c0a6; bigcode/self-oss-i
 
 ## Limits
 
-Experts are unchanged from stock (attention-only LoRA); trained context is 16k, not 32k (activation offload fails at the pinned commit); offline GRPO was cut for budget; headline math sample is 200 items; no knowledge benchmark yet.
+Experts are unchanged from stock (attention-only LoRA); trained context is 16k, not 32k (activation offload fails at the pinned commit); offline GRPO was cut for budget; headline math sample is 200 items; no knowledge benchmark yet; IFEval drops 6.3 points; on the math sample, excluding stock's 32 timeouts the accuracy gap is about +1.5 points (the large effect is loop/timeout rate).
 
 ## Acknowledgment
 

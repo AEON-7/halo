@@ -1,0 +1,20 @@
+{
+ "url": "<redacted-serving-endpoint>",
+ "body": {
+  "model": "Inkling-2-Mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Solve the 1D time-dependent Schrodinger equation (hbar = m = 1) with the split-step Fourier method in numpy on x in [-100, 100) with N = 4096 periodic points. Initial Gaussian wavepacket psi0 proportional to exp(-(x + 30)^2 / (4 sigma^2) + i k0 x), sigma = 5, k0 = 1.0, normalised to 1. Potential barrier V = 0.6 for |x| < 1, else 0. Time step 0.01, total time 60, store 121 snapshots at t = 0, 0.5, ..., 60. Report the transmission probability T (integral of |psi|^2 over x > 1 at t = 60) and reflection R (x < -1).\nOutputs: `tunnel.npz` with x (4096,), V (4096,), t (121,), psi (121, 4096) complex; and `tunnel.json` with keys T and R.\n\nDeliverable rules (your script is executed automatically and checked by a program, so follow them exactly):\n- In your final answer, give exactly one complete Python 3 script in a single ```python fenced code block.\n- It runs non-interactively as `python solution.py` in an empty working directory, CPU only, no network, 180 s wall-clock limit. Available: numpy, scipy, matplotlib (Agg backend), cadquery, trimesh, manifold3d, shapely, pymunk, schemdraw, rdkit, sympy.\n- Write exactly the output files listed above into the working directory (no subfolders). Do not open windows or show plots."
+   }
+  ],
+  "max_tokens": 24576,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "seed": 302,
+  "skip_special_tokens": false,
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.9
+  }
+ }
+}

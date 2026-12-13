@@ -1,0 +1,204 @@
+{
+ "overall": {
+  "n": 437,
+  "pass": 0.2449,
+  "n_pass": 107,
+  "trunc_rate": 0.222,
+  "errors": 0,
+  "no_final_rate": 0.2174,
+  "no_code_rate": 0.6384,
+  "think_gate_rate": 0.968,
+  "mean_ctoks": 3406.4
+ },
+ "by_set": {
+  "mol_rdkit_v4": {
+   "n": 150,
+   "pass": 0.08,
+   "n_pass": 12,
+   "trunc_rate": 0.34,
+   "errors": 0,
+   "no_final_rate": 0.34,
+   "no_code_rate": 0.88,
+   "think_gate_rate": 0.9933,
+   "mean_ctoks": 3979.9
+  },
+  "mol_dock_v4": {
+   "n": 20,
+   "pass": 0.0,
+   "n_pass": 0,
+   "trunc_rate": 0.15,
+   "errors": 0,
+   "no_final_rate": 0.1,
+   "no_code_rate": 1.0,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 3354.7
+  },
+  "mol_kinetics_v4": {
+   "n": 50,
+   "pass": 0.68,
+   "n_pass": 34,
+   "trunc_rate": 0.0,
+   "errors": 0,
+   "no_final_rate": 0.0,
+   "no_code_rate": 0.26,
+   "think_gate_rate": 0.9,
+   "mean_ctoks": 1369.0
+  },
+  "mol_render_v4": {
+   "n": 40,
+   "pass": 0.0,
+   "n_pass": 0,
+   "trunc_rate": 0.05,
+   "errors": 0,
+   "no_final_rate": 0.05,
+   "no_code_rate": 0.7,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 1839.5
+  },
+  "mol_md_v4": {
+   "n": 20,
+   "pass": 0.0,
+   "n_pass": 0,
+   "trunc_rate": 0.65,
+   "errors": 0,
+   "no_final_rate": 0.6,
+   "no_code_rate": 0.9,
+   "think_gate_rate": 0.75,
+   "mean_ctoks": 6226.8
+  },
+  "build_sim_v4": {
+   "n": 107,
+   "pass": 0.1215,
+   "n_pass": 13,
+   "trunc_rate": 0.243,
+   "errors": 0,
+   "no_final_rate": 0.243,
+   "no_code_rate": 0.6168,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 4627.7
+  },
+  "code_x_v4": {
+   "n": 50,
+   "pass": 0.96,
+   "n_pass": 48,
+   "trunc_rate": 0.04,
+   "errors": 0,
+   "no_final_rate": 0.04,
+   "no_code_rate": 0.04,
+   "think_gate_rate": 0.94,
+   "mean_ctoks": 1255.4
+  }
+ },
+ "by_family": {
+  "CAD_X": {
+   "n": 30,
+   "pass": 0.2667,
+   "n_pass": 8,
+   "trunc_rate": 0.0,
+   "errors": 0,
+   "no_final_rate": 0.0,
+   "no_code_rate": 0.0667,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 2217.7
+  },
+  "CODE_X": {
+   "n": 50,
+   "pass": 0.96,
+   "n_pass": 48,
+   "trunc_rate": 0.04,
+   "errors": 0,
+   "no_final_rate": 0.04,
+   "no_code_rate": 0.04,
+   "think_gate_rate": 0.94,
+   "mean_ctoks": 1255.4
+  },
+  "MICRO_GROWTH": {
+   "n": 30,
+   "pass": 0.0,
+   "n_pass": 0,
+   "trunc_rate": 0.2667,
+   "errors": 0,
+   "no_final_rate": 0.2667,
+   "no_code_rate": 1.0,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 4562.7
+  },
+  "MOL_DOCK": {
+   "n": 20,
+   "pass": 0.0,
+   "n_pass": 0,
+   "trunc_rate": 0.15,
+   "errors": 0,
+   "no_final_rate": 0.1,
+   "no_code_rate": 1.0,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 3354.7
+  },
+  "MOL_KINETICS": {
+   "n": 50,
+   "pass": 0.68,
+   "n_pass": 34,
+   "trunc_rate": 0.0,
+   "errors": 0,
+   "no_final_rate": 0.0,
+   "no_code_rate": 0.26,
+   "think_gate_rate": 0.9,
+   "mean_ctoks": 1369.0
+  },
+  "MOL_MD": {
+   "n": 20,
+   "pass": 0.0,
+   "n_pass": 0,
+   "trunc_rate": 0.65,
+   "errors": 0,
+   "no_final_rate": 0.6,
+   "no_code_rate": 0.9,
+   "think_gate_rate": 0.75,
+   "mean_ctoks": 6226.8
+  },
+  "MOL_RDKIT": {
+   "n": 150,
+   "pass": 0.08,
+   "n_pass": 12,
+   "trunc_rate": 0.34,
+   "errors": 0,
+   "no_final_rate": 0.34,
+   "no_code_rate": 0.88,
+   "think_gate_rate": 0.9933,
+   "mean_ctoks": 3979.9
+  },
+  "MOL_RENDER": {
+   "n": 40,
+   "pass": 0.0,
+   "n_pass": 0,
+   "trunc_rate": 0.05,
+   "errors": 0,
+   "no_final_rate": 0.05,
+   "no_code_rate": 0.7,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 1839.5
+  },
+  "PCB_X": {
+   "n": 17,
+   "pass": 0.2941,
+   "n_pass": 5,
+   "trunc_rate": 0.0588,
+   "errors": 0,
+   "no_final_rate": 0.0588,
+   "no_code_rate": 0.2353,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 5394.9
+  },
+  "PHYS_SIM": {
+   "n": 30,
+   "pass": 0.0,
+   "n_pass": 0,
+   "trunc_rate": 0.5667,
+   "errors": 0,
+   "no_final_rate": 0.5667,
+   "no_code_rate": 1.0,
+   "think_gate_rate": 1.0,
+   "mean_ctoks": 6668.1
+  }
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "math_membrane_modes",
+ "tag": "stock",
+ "seed": 305,
+ "category": "math",
+ "method": "special_functions",
+ "title": "Vibrating circular drum: Bessel eigenmodes and Chladni nodal patterns",
+ "finish": "stop",
+ "ctoks": 11008,
+ "gen_seconds": 198.2,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 3158,
+ "gold": false,
+ "exec": {
+  "rc": 1,
+  "timeout": false,
+  "secs": 2.5,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/halo/spotlight_50/stageB/results/stock/math_membrane_modes/s305/work/solution.py\", line 74, in <module>\n    ax.set_theta_ticks(np.deg2rad([0, 45, 90, 135, 180, 225, 270, 315]))\n    ^^^^^^^^^^^^^^^^^^\nAttributeError: 'PolarAxes' object has no attribute 'set_theta_ticks'. Did you mean: 'set_thetagrids'?\n"
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": false,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": false,
+    "value": "rc=1 timeout=False",
+    "target": "rc=0 within limit"
+   },
+   {
+    "name": "frequency ratios k / j01",
+    "ok": true,
+    "value": [
+     1.0,
+     1.5933405056951122,
+     2.135548786649404,
+     2.2954172674276943,
+     2.653066404549215,
+     2.917295455117223,
+     3.155464815408363,
+     3.5001474903090277
+    ],
+    "target": [
+     1.0,
+     1.5933405056951122,
+     2.135548786649404,
+     2.2954172674276943,
+     2.653066404549215,
+     2.917295455117223,
+     3.155464815408363,
+     3.5001474903090277
+    ]
+   },
+   {
+    "name": "8 lowest k (Bessel zeros) ascending",
+    "ok": true,
+    "value": "list[8]",
+    "target": null
+   },
+   {
+    "name": "(m, n) labels",
+    "ok": true,
+    "value": "list[8]",
+    "target": null
+   },
+   {
+    "name": "n labels",
+    "ok": true,
+    "value": "list[8]",
+    "target": null
+   },
+   {
+    "name": "figure.png: high-resolution figure >= 1400 x 850 px (16x10 in at dpi 100 after tight bbox)",
+    "ok": false,
+    "value": "[Errno 2] No such file or directory: '/workspace/halo/spotli",
+    "target": null
+   }
+  ],
+  "metrics": {},
+  "check_frac": 0.6667
+ },
+ "media": [],
+ "pass": false,
+ "check_frac": 0.6667
+}

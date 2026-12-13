@@ -1,0 +1,44 @@
+{
+ "id": "phys_b_tunneling",
+ "tag": "stock",
+ "seed": 302,
+ "category": "physics",
+ "method": "B_pde",
+ "title": "Quantum tunnelling (split-step Fourier)",
+ "finish": "stop",
+ "ctoks": 2806,
+ "gen_seconds": 57.9,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 1313,
+ "gold": false,
+ "exec": {
+  "rc": 1,
+  "timeout": false,
+  "secs": 0.6,
+  "stderr_tail": "/workspace/halo/spotlight_50/stageB/results/stock/phys_b_tunneling/s302/work/solution.py:39: SyntaxWarning: 'int' object is not subscriptable; perhaps you missed a comma?\n  T = np.sum(np.abs(psi)**2[x > 1.0]) * dx\n/workspace/halo/spotlight_50/stageB/results/stock/phys_b_tunneling/s302/work/solution.py:40: SyntaxWarning: 'int' object is not subscriptable; perhaps you missed a comma?\n  R = np.sum(np.abs(psi)**2[x < -1.0]) * dx\nTraceback (most recent call last):\n  File \"/workspace/halo/spotlight_50/stageB/results/stock/phys_b_tunneling/s302/work/solution.py\", line 47, in <module>\n    main()\n  File \"/workspace/halo/spotlight_50/stageB/results/stock/phys_b_tunneling/s302/work/solution.py\", line 39, in main\n    T = np.sum(np.abs(psi)**2[x > 1.0]) * dx\n                            ~^^^^^^^^^\nTypeError: 'int' object is not subscriptable\n"
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": false,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": false,
+    "value": "rc=1 timeout=False",
+    "target": "rc=0 within limit"
+   },
+   {
+    "name": "artifact",
+    "ok": false,
+    "value": "missing tunnel.npz",
+    "target": "required outputs present"
+   }
+  ],
+  "metrics": {},
+  "check_frac": 0.0
+ },
+ "media": [],
+ "pass": false,
+ "check_frac": 0.0
+}

@@ -1,0 +1,44 @@
+{
+ "id": "phys_b_heat2d",
+ "tag": "stock",
+ "seed": 302,
+ "category": "physics",
+ "method": "B_pde",
+ "title": "2D heat equation vs exact solution",
+ "finish": "stop",
+ "ctoks": 10313,
+ "gen_seconds": 186.6,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 2265,
+ "gold": false,
+ "exec": {
+  "rc": 1,
+  "timeout": false,
+  "secs": 0.3,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/halo/spotlight_50/stageB/results/stock/phys_b_heat2d/s302/work/solution.py\", line 53, in <module>\n    ns = (U[1:ny - 1, 0:nx - 1] + U[1:ny - 1, 2:nx]\n          ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~\nValueError: operands could not be broadcast together with shapes (99,100) (99,99) \n"
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": false,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": false,
+    "value": "rc=1 timeout=False",
+    "target": "rc=0 within limit"
+   },
+   {
+    "name": "artifact",
+    "ok": false,
+    "value": "missing heat.npz",
+    "target": "required outputs present"
+   }
+  ],
+  "metrics": {},
+  "check_frac": 0.0
+ },
+ "media": [],
+ "pass": false,
+ "check_frac": 0.0
+}

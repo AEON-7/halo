@@ -1,0 +1,32 @@
+{
+ "id": "mat_xrd_bragg",
+ "tag": "stock",
+ "seed": 301,
+ "category": "materials",
+ "method": "crystallography",
+ "title": "Powder X-ray diffraction of Fe (BCC), Cu (FCC) and Si (diamond) from first principles",
+ "finish": "length",
+ "ctoks": 24576,
+ "gen_seconds": 411.8,
+ "gen_error": "",
+ "has_final": false,
+ "answer_chars": 0,
+ "gold": false,
+ "stage": "no_final",
+ "verdict": {
+  "pass": false,
+  "checks": [
+   {
+    "name": "artifact",
+    "ok": false,
+    "value": "no final answer channel (finish=length)",
+    "target": "required outputs present"
+   }
+  ],
+  "metrics": {},
+  "check_frac": 0.0
+ },
+ "media": [],
+ "pass": false,
+ "check_frac": 0.0
+}

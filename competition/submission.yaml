@@ -80,13 +80,15 @@ result:
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points:   # TODO-FINAL: refresh after the clean rerun; add IFEval baseline (stock run pending) and eval_v4 (rerun pending)
+  points:   # IFEval and eval_v4 added from recipes/inkling_mythic_create/EVAL_V4.md (GB10, seed 0); TODO-FINAL: re-measure on the judges H200 image if time allows
     - {label: "math500 acc (n=300)", baseline: 0.85, value: 0.92}
     - {label: "gsm8k acc (n=300)", baseline: 0.84, value: 0.8967}
     - {label: "loop rate, math (lower is better)", baseline: 0.0583, value: 0.0133}
     - {label: "client-timeout rate, math (lower is better)", baseline: 0.0533, value: 0.0}
     - {label: "mean output tokens, math (lower is better)", baseline: 968.6, value: 741.5}
     - {label: "tool-JSON strict bare-JSON pass (76 prompts; SEEN-DISTRIBUTION, not held out)", baseline: 0.5658, value: 1.0}
+    - {label: "IFEval prompt-level strict (541; a regression)", baseline: 0.8743, value: 0.8115}
+    - {label: "eval_v4 pass rate (437 fresh in-distribution holdouts, executed-code checks)", baseline: 0.2014, value: 0.254}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)

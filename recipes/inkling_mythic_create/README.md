@@ -50,13 +50,18 @@ Raw outputs of the measured runs are in `eval/results/`.
 | client timeouts (240 s) | 32 | 0 |
 | mean output tokens | 968.6 | 741.5 |
 | tool-call strict bare JSON (76 prompts; drawn from the training distribution) | 56.6% | 100% |
-| IFEval strict / loose (541) | pending | 81.15% / 83.18% |
+| IFEval prompt-level strict / loose (541) | 87.4% / 88.5% | 81.1% / 83.2% (**-6.3 / -5.4 pts, a regression**) |
+| eval_v4 fresh in-distribution holdouts (437, executed-code checks) | 20.1% | 25.4% (+5.3 pts, CI [+2.1, +8.7]) |
 
 Caveat on the math row: stock's 32 client timeouts are counted as wrong; excluding them stock is 507/568 = 89.3% (ours 90.8%), so the like-for-like gap is ~+1.5 points with a much lower loop rate.
+Full tables with confidence intervals and honest caveats: [`EVAL_V4.md`](EVAL_V4.md).
 Earlier v2 model on H200 (different mix, 3 seeds x 200): stock 87.83% -> 90.33%.
 
 ## Layout
 `configs/` as-run Halo configs · `reproduce.sh` · `datagen/` · `eval/` · `showcase/` (side-by-side generations, see its README) · `RUNLOG.md` (as-run log) · `docs/`.
+
+## Curated same-seed showcase
+[`showcase/curated/SHOWCASE.md`](showcase/curated/SHOWCASE.md): eight 1-to-1 contrast cards (same prompt, same seed, same decode; ours passes, stock fails) with the unselected multi-seed score printed on every card, plus MP4 animations. Selection is disclosed in that file, including the tasks where stock ties or wins.
 
 ## Head-to-head feature showcase
 `showcase/` is a reproducible, machine-checked side-by-side suite of 30 fresh engineering prompts (CadQuery CAD / 3D printing, physics simulations with

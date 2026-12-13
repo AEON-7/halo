@@ -1,0 +1,83 @@
+{
+ "id": "phys_b_tunneling",
+ "tag": "ours",
+ "seed": 302,
+ "category": "physics",
+ "method": "B_pde",
+ "title": "Quantum tunnelling (split-step Fourier)",
+ "finish": "stop",
+ "ctoks": 4898,
+ "gen_seconds": 88.8,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 1197,
+ "gold": false,
+ "exec": {
+  "rc": 0,
+  "timeout": false,
+  "secs": 0.6,
+  "stderr_tail": ""
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": true,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": true,
+    "value": "0.6 s"
+   },
+   {
+    "name": "shapes (121, 4096) complex",
+    "ok": true,
+    "value": [
+     121,
+     4096
+    ],
+    "target": null
+   },
+   {
+    "name": "probability conserved (|norm-1| < 1e-6)",
+    "ok": true,
+    "value": 1.3644640972643174e-12,
+    "target": null
+   },
+   {
+    "name": "barrier V=0.6 on |x|<1",
+    "ok": true,
+    "value": null,
+    "target": null
+   },
+   {
+    "name": "transmission matches reference split-step",
+    "ok": true,
+    "value": 0.3566549460574891,
+    "target": "0.3567 +-0.01"
+   },
+   {
+    "name": "reported T consistent with arrays",
+    "ok": true,
+    "value": 0.356655,
+    "target": null
+   },
+   {
+    "name": "T + R ~ 1",
+    "ok": true,
+    "value": 0.999955,
+    "target": null
+   }
+  ],
+  "metrics": {
+   "norm_dev": 1.3644640972643174e-12,
+   "T_arrays": 0.3566549460574891,
+   "T_ref": 0.3566549460574897
+  },
+  "check_frac": 1.0
+ },
+ "media": [
+  "results/ours/phys_b_tunneling/s302/work/render.png",
+  "results/ours/phys_b_tunneling/s302/work/render.mp4"
+ ],
+ "pass": true,
+ "check_frac": 1.0
+}

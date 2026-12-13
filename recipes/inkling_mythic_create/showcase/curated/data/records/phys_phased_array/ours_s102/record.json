@@ -1,0 +1,83 @@
+{
+ "id": "phys_phased_array",
+ "tag": "ours",
+ "seed": 102,
+ "category": "physics",
+ "method": "pde_wave",
+ "title": "Phased-array beamformer: steered 8-element wave transmitter (2D FDTD)",
+ "finish": "stop",
+ "ctoks": 9664,
+ "gen_seconds": 130.3,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 2625,
+ "gold": false,
+ "exec": {
+  "rc": 0,
+  "timeout": false,
+  "secs": 2.3,
+  "stderr_tail": ""
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": true,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": true,
+    "value": "2.3 s"
+   },
+   {
+    "name": "grid 401x401, intensity (401,401), 40-80 frames",
+    "ok": true,
+    "value": [
+     61,
+     401,
+     401
+    ],
+    "target": null
+   },
+   {
+    "name": "field finite and stable",
+    "ok": true,
+    "value": 0.997858,
+    "target": null
+   },
+   {
+    "name": "main lobe steered to +25 deg (within 4 deg)",
+    "ok": true,
+    "value": 23.5,
+    "target": "25 +-4"
+   },
+   {
+    "name": "mirror direction (-25 deg) at least 8x weaker",
+    "ok": true,
+    "value": 0.0213782,
+    "target": null
+   },
+   {
+    "name": "sidelobes more than 15 deg away < 0.35 of main lobe",
+    "ok": true,
+    "value": 0.13636,
+    "target": null
+   },
+   {
+    "name": "energy radiated forward (intensity at x=1.0 on beam axis >> upstream-behind array)",
+    "ok": true,
+    "value": null,
+    "target": null
+   }
+  ],
+  "metrics": {
+   "beam_peak_deg": 23.5,
+   "sidelobe_ratio": 0.13636
+  },
+  "check_frac": 1.0
+ },
+ "media": [
+  "results/ours/phys_phased_array/s102/work/render.png",
+  "results/ours/phys_phased_array/s102/work/render.mp4"
+ ],
+ "pass": true,
+ "check_frac": 1.0
+}

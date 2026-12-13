@@ -1,0 +1,90 @@
+{
+ "id": "math_membrane_modes",
+ "tag": "ours",
+ "seed": 305,
+ "category": "math",
+ "method": "special_functions",
+ "title": "Vibrating circular drum: Bessel eigenmodes and Chladni nodal patterns",
+ "finish": "stop",
+ "ctoks": 7993,
+ "gen_seconds": 135.9,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 2276,
+ "gold": false,
+ "exec": {
+  "rc": 0,
+  "timeout": false,
+  "secs": 3.8,
+  "stderr_tail": ""
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": true,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": true,
+    "value": "3.8 s"
+   },
+   {
+    "name": "frequency ratios k / j01",
+    "ok": true,
+    "value": [
+     1.0,
+     1.5933405056951122,
+     2.135548786649404,
+     2.2954172674276943,
+     2.653066404549215,
+     2.917295455117223,
+     3.155464815408363,
+     3.5001474903090277
+    ],
+    "target": [
+     1.0,
+     1.5933405056951122,
+     2.135548786649404,
+     2.2954172674276943,
+     2.653066404549215,
+     2.917295455117223,
+     3.155464815408363,
+     3.5001474903090277
+    ]
+   },
+   {
+    "name": "8 lowest k (Bessel zeros) ascending",
+    "ok": true,
+    "value": "list[8]",
+    "target": null
+   },
+   {
+    "name": "(m, n) labels",
+    "ok": true,
+    "value": "list[8]",
+    "target": null
+   },
+   {
+    "name": "n labels",
+    "ok": true,
+    "value": "list[8]",
+    "target": null
+   },
+   {
+    "name": "figure.png: high-resolution figure >= 1400 x 850 px (16x10 in at dpi 100 after tight bbox)",
+    "ok": true,
+    "value": [
+     1590,
+     917
+    ],
+    "target": null
+   }
+  ],
+  "metrics": {},
+  "check_frac": 1.0
+ },
+ "media": [
+  "results/ours/math_membrane_modes/s305/work/render.png"
+ ],
+ "pass": true,
+ "check_frac": 1.0
+}

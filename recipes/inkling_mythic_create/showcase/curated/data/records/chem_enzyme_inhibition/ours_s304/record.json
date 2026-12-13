@@ -1,0 +1,84 @@
+{
+ "id": "chem_enzyme_inhibition",
+ "tag": "ours",
+ "seed": 304,
+ "category": "chemistry",
+ "method": "kinetics_fit",
+ "title": "Enzyme inhibition: global nonlinear fit, mechanism discrimination and Lineweaver-Burk",
+ "finish": "stop",
+ "ctoks": 7701,
+ "gen_seconds": 131.6,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 5055,
+ "gold": false,
+ "exec": {
+  "rc": 0,
+  "timeout": false,
+  "secs": 3.0,
+  "stderr_tail": ""
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": true,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": true,
+    "value": "3.0 s"
+   },
+   {
+    "name": "competitive Vmax = 11.7740 (+-0.5%)",
+    "ok": true,
+    "value": 11.774,
+    "target": 11.773966631921148
+   },
+   {
+    "name": "competitive Km = 2.4629 (+-0.5%)",
+    "ok": true,
+    "value": 2.46287,
+    "target": 2.4628691328088768
+   },
+   {
+    "name": "competitive Ki = 1.8308 (+-0.5%)",
+    "ok": true,
+    "value": 1.83081,
+    "target": 1.830813133338155
+   },
+   {
+    "name": "competitive SSR = 0.16854 (+-1%)",
+    "ok": true,
+    "value": 0.168544,
+    "target": 0.16854417274565692
+   },
+   {
+    "name": "non-competitive SSR = 4.48926 (+-1%)",
+    "ok": true,
+    "value": 4.48926,
+    "target": 4.48925801232553
+   },
+   {
+    "name": "best mechanism",
+    "ok": true,
+    "value": "competitive",
+    "target": "competitive"
+   },
+   {
+    "name": "figure.png: high-resolution figure >= 1400 x 850 px (16x10 in at dpi 100 after tight bbox)",
+    "ok": true,
+    "value": [
+     1990,
+     985
+    ],
+    "target": null
+   }
+  ],
+  "metrics": {},
+  "check_frac": 1.0
+ },
+ "media": [
+  "results/ours/chem_enzyme_inhibition/s304/work/render.png"
+ ],
+ "pass": true,
+ "check_frac": 1.0
+}

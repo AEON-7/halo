@@ -1,0 +1,20 @@
+{
+ "url": "<redacted-serving-endpoint>",
+ "body": {
+  "model": "Inkling-2-Mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Initial-rate data (inhibitor I in uM, substrate S in mM, rate v in uM/min):\nI=0 S=0.5 v=2.0001\nI=0 S=1 v=3.4593\nI=0 S=2 v=5.2895\nI=0 S=4 v=7.1873\nI=0 S=8 v=9.0181\nI=0 S=16 v=10.0696\nI=2 S=0.5 v=1.0403\nI=2 S=1 v=1.9884\nI=2 S=2 v=3.249\nI=2 S=4 v=5.0773\nI=2 S=8 v=7.3364\nI=2 S=16 v=9.1201\nI=5 S=0.5 v=0.6053\nI=5 S=1 v=1.1169\nI=5 S=2 v=2.0952\nI=5 S=4 v=3.6447\nI=5 S=8 v=5.2813\nI=5 S=16 v=7.4423\nFit ALL 18 points globally by unweighted nonlinear least squares (scipy.optimize.curve_fit, starting from Vmax = 10, Km = 2, Ki = 2) to (a) competitive inhibition v = Vmax S / (Km (1 + I/Ki) + S) and (b) pure non-competitive inhibition v = Vmax S / ((Km + S)(1 + I/Ki)). Report both parameter sets and residual sums of squares, and pick the mechanism with the lower SSR.\nOutput: `results.json` = {\"competitive\": {\"Vmax\", \"Km\", \"Ki\", \"ssr\"}, \"noncompetitive\": {\"Vmax\", \"Km\", \"Ki\", \"ssr\"}, \"best\": \"competitive\" or \"noncompetitive\"} and `figure.png` (v vs S with fitted curves per I, Lineweaver-Burk plot, and residuals of both models). `figure.png` must be a publication-quality figure of at least 1600 x 1000 pixels (for example figsize (16, 10) at dpi 100 or higher) with labelled axes, a title, and legends or colorbars where relevant.\n\nDeliverable rules (your script is executed automatically and checked by a program, so follow them exactly):\n- In your final answer, give exactly one complete Python 3 script in a single ```python fenced code block.\n- It runs non-interactively as `python solution.py` in an empty working directory, CPU only, no network, 180 s wall-clock limit. Available: numpy, scipy, matplotlib (Agg backend), sympy, mpmath, rdkit.\n- Write exactly the output files listed above into the working directory (no subfolders). Do not open windows or show plots."
+   }
+  ],
+  "max_tokens": 24576,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "seed": 304,
+  "skip_special_tokens": false,
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.9
+  }
+ }
+}

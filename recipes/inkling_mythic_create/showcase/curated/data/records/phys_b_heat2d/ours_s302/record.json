@@ -1,0 +1,82 @@
+{
+ "id": "phys_b_heat2d",
+ "tag": "ours",
+ "seed": 302,
+ "category": "physics",
+ "method": "B_pde",
+ "title": "2D heat equation vs exact solution",
+ "finish": "stop",
+ "ctoks": 2910,
+ "gen_seconds": 57.5,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 1270,
+ "gold": false,
+ "exec": {
+  "rc": 0,
+  "timeout": false,
+  "secs": 0.4,
+  "stderr_tail": ""
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": true,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": true,
+    "value": "0.4 s"
+   },
+   {
+    "name": "shapes (51,101,101)",
+    "ok": true,
+    "value": [
+     51,
+     101,
+     101
+    ],
+    "target": null
+   },
+   {
+    "name": "snapshot times 0..5 step 0.1",
+    "ok": true,
+    "value": [
+     0.0,
+     5.0
+    ],
+    "target": null
+   },
+   {
+    "name": "matches exact solution (max err < 1e-3)",
+    "ok": true,
+    "value": 6.050607074481462e-06,
+    "target": "< 1e-3"
+   },
+   {
+    "name": "Dirichlet boundaries held at 0",
+    "ok": true,
+    "value": 1.2246467991473532e-16,
+    "target": null
+   },
+   {
+    "name": "maximum principle (no overshoot)",
+    "ok": true,
+    "value": [
+     0.0,
+     1.0
+    ],
+    "target": null
+   }
+  ],
+  "metrics": {
+   "max_err_vs_exact": 6.050607074481462e-06
+  },
+  "check_frac": 1.0
+ },
+ "media": [
+  "results/ours/phys_b_heat2d/s302/work/render.png",
+  "results/ours/phys_b_heat2d/s302/work/render.mp4"
+ ],
+ "pass": true,
+ "check_frac": 1.0
+}

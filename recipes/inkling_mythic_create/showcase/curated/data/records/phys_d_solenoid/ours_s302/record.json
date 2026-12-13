@@ -1,0 +1,72 @@
+{
+ "id": "phys_d_solenoid",
+ "tag": "ours",
+ "seed": 302,
+ "category": "physics",
+ "method": "D_em",
+ "title": "Finite solenoid magnetic field (Biot-Savart)",
+ "finish": "stop",
+ "ctoks": 18841,
+ "gen_seconds": 275.9,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 2174,
+ "gold": false,
+ "exec": {
+  "rc": 0,
+  "timeout": false,
+  "secs": 9.8,
+  "stderr_tail": ""
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": true,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": true,
+    "value": "9.8 s"
+   },
+   {
+    "name": "shapes",
+    "ok": true,
+    "value": [
+     81,
+     61
+    ],
+    "target": null
+   },
+   {
+    "name": "centre field mu0 N I / sqrt(L^2+4R^2) (2%)",
+    "ok": true,
+    "value": 0.0022483017491890826,
+    "target": "0.0022479 T"
+   },
+   {
+    "name": "axial profile matches finite-solenoid formula (3%)",
+    "ok": true,
+    "value": 0.0002095874211036016,
+    "target": null
+   },
+   {
+    "name": "field symmetric in x",
+    "ok": true,
+    "value": 0.00047016398405118554,
+    "target": null
+   },
+   {
+    "name": "weak return field outside coil",
+    "ok": true,
+    "value": -8.50641e-05,
+    "target": null
+   }
+  ],
+  "metrics": {},
+  "check_frac": 1.0
+ },
+ "media": [
+  "results/ours/phys_d_solenoid/s302/work/render.png"
+ ],
+ "pass": true,
+ "check_frac": 1.0
+}

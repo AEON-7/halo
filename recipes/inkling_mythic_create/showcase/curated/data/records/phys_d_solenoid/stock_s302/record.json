@@ -1,0 +1,44 @@
+{
+ "id": "phys_d_solenoid",
+ "tag": "stock",
+ "seed": 302,
+ "category": "physics",
+ "method": "D_em",
+ "title": "Finite solenoid magnetic field (Biot-Savart)",
+ "finish": "stop",
+ "ctoks": 18225,
+ "gen_seconds": 315.8,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 2746,
+ "gold": false,
+ "exec": {
+  "rc": 1,
+  "timeout": false,
+  "secs": 0.5,
+  "stderr_tail": "Traceback (most recent call last):\n  File \"/workspace/halo/spotlight_50/stageB/results/stock/phys_d_solenoid/s302/work/solution.py\", line 57, in <module>\n    B += (mu0 * I / (4.0 * np.pi)) * cross * (bracket / (d_safe**2))[..., None]\nValueError: operands could not be broadcast together with shapes (5142,3) (5142,256,3) (5142,3) \n"
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": false,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": false,
+    "value": "rc=1 timeout=False",
+    "target": "rc=0 within limit"
+   },
+   {
+    "name": "artifact",
+    "ok": false,
+    "value": "missing solenoid.npz",
+    "target": "required outputs present"
+   }
+  ],
+  "metrics": {},
+  "check_frac": 0.0
+ },
+ "media": [],
+ "pass": false,
+ "check_frac": 0.0
+}

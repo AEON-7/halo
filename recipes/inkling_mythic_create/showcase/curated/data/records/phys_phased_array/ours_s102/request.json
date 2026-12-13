@@ -1,0 +1,20 @@
+{
+ "url": "<redacted-serving-endpoint>",
+ "body": {
+  "model": "Inkling-2-Mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Simulate a steered 8-element phased-array transmitter with a 2D scalar wave finite-difference time-domain scheme in numpy: u_tt = c^2 (u_xx + u_yy), c = 1, domain x in [0, 2], y in [-1, 1], grid spacing h = 0.005 (401 x 401 nodes, array index [j, i] = (y[j], x[i])), time step dt = 0.5 h / c. The array is 8 hard point sources on the grid column at x = 0.2, at y_k = (k - 3.5) * 0.05 for k = 0..7 (half-wavelength spacing for f = 10, wavelength 0.1). Source k is driven at its node every step as u = a(t) sin(2 pi f (t - tau_k)) with f = 10, tau_k = y_k sin(25 deg) / c (this steers the main beam 25 degrees from the +x axis toward +y) and ramp a(t) = min(1, t / 0.5). Use a damping sponge of width 0.25 on all four outer edges (so reflections do not swamp the pattern) and u = 0 on the outer boundary. Run to t = 3.0.\nOutput: `beam.npz` with x (401,), y (401,), t_frames (F,), frames (F, 401, 401) float32 snapshots (F between 40 and 80, evenly spaced over [0, 3]), and intensity (401, 401) = time average of u^2 over t in [2.2, 3.0] (indexed [j, i]).\n\nDeliverable rules (your script is executed automatically and checked by a program, so follow them exactly):\n- In your final answer, give exactly one complete Python 3 script in a single ```python fenced code block.\n- It runs non-interactively as `python solution.py` in an empty working directory, CPU only, no network, 300 s wall-clock limit. Available: numpy, scipy, matplotlib (Agg backend), cadquery, trimesh, manifold3d, shapely, schemdraw, rdkit, sympy.\n- Write exactly the output files listed above into the working directory (no subfolders). Do not open windows or show plots."
+   }
+  ],
+  "max_tokens": 32768,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "seed": 102,
+  "skip_special_tokens": false,
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.9
+  }
+ }
+}

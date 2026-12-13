@@ -1,0 +1,20 @@
+{
+ "url": "<redacted-serving-endpoint>",
+ "body": {
+  "model": "Inkling-2-Mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "A uniform circular membrane of radius 1 fixed on its rim has modes u = J_m(k r) cos(m phi) with k = j_{m,n} (the n-th positive zero of J_m). Compute the 8 lowest distinct eigenvalues k (counting each (m, n) once, m >= 0, n >= 1), sorted ascending, with their (m, n), by root-finding on the Bessel functions (scipy.special.jv with brentq, or scipy.special.jn_zeros), and the frequency ratios k / k_01.\nOutput: `results.json` = {\"modes\": [{\"m\": int, \"n\": int, \"k\": float}, ... 8 sorted by k], \"ratios\": [8 floats]} and `figure.png` (a 2 x 4 gallery of the 8 mode shapes as filled polar heat maps with the nodal lines drawn, titled with (m, n) and k). `figure.png` must be a publication-quality figure of at least 1600 x 1000 pixels (for example figsize (16, 10) at dpi 100 or higher) with labelled axes, a title, and legends or colorbars where relevant.\n\nDeliverable rules (your script is executed automatically and checked by a program, so follow them exactly):\n- In your final answer, give exactly one complete Python 3 script in a single ```python fenced code block.\n- It runs non-interactively as `python solution.py` in an empty working directory, CPU only, no network, 120 s wall-clock limit. Available: numpy, scipy, matplotlib (Agg backend), sympy, mpmath, rdkit.\n- Write exactly the output files listed above into the working directory (no subfolders). Do not open windows or show plots."
+   }
+  ],
+  "max_tokens": 24576,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "seed": 305,
+  "skip_special_tokens": false,
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.9
+  }
+ }
+}

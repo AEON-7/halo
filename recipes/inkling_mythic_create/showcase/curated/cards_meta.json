@@ -1,0 +1,130 @@
+{
+ "01_chem_enzyme_inhibition_s304": {
+  "pid": "chem_enzyme_inhibition",
+  "seed": 304,
+  "ours_tok": 7701,
+  "stock_tok": 24576,
+  "stock_finish": "length",
+  "cap": 24576,
+  "caps": [
+   0,
+   5
+  ],
+  "passes": [
+   2,
+   0
+  ]
+ },
+ "02_phys_b_heat2d_s302": {
+  "pid": "phys_b_heat2d",
+  "seed": 302,
+  "ours_tok": 2910,
+  "stock_tok": 10313,
+  "stock_finish": "stop",
+  "cap": 24576,
+  "caps": [
+   0,
+   0
+  ],
+  "passes": [
+   4,
+   3
+  ]
+ },
+ "03_phys_b_tunneling_s302": {
+  "pid": "phys_b_tunneling",
+  "seed": 302,
+  "ours_tok": 4898,
+  "stock_tok": 2806,
+  "stock_finish": "stop",
+  "cap": 24576,
+  "caps": [
+   0,
+   0
+  ],
+  "passes": [
+   4,
+   3
+  ]
+ },
+ "04_phys_phased_array_s102": {
+  "pid": "phys_phased_array",
+  "seed": 102,
+  "ours_tok": 9664,
+  "stock_tok": 11662,
+  "stock_finish": "stop",
+  "cap": 32768,
+  "caps": [
+   0,
+   0
+  ],
+  "passes": [
+   2,
+   1
+  ]
+ },
+ "05_math_membrane_modes_s305": {
+  "pid": "math_membrane_modes",
+  "seed": 305,
+  "ours_tok": 7993,
+  "stock_tok": 11008,
+  "stock_finish": "stop",
+  "cap": 24576,
+  "caps": [
+   0,
+   0
+  ],
+  "passes": [
+   4,
+   3
+  ]
+ },
+ "06_phys_d_solenoid_s302": {
+  "pid": "phys_d_solenoid",
+  "seed": 302,
+  "ours_tok": 18841,
+  "stock_tok": 18225,
+  "stock_finish": "stop",
+  "cap": 24576,
+  "caps": [
+   1,
+   1
+  ],
+  "passes": [
+   4,
+   3
+  ]
+ },
+ "07_mat_xrd_bragg_s301": {
+  "pid": "mat_xrd_bragg",
+  "seed": 301,
+  "ours_tok": 12952,
+  "stock_tok": 24576,
+  "stock_finish": "length",
+  "cap": 24576,
+  "caps": [
+   3,
+   4
+  ],
+  "passes": [
+   2,
+   1
+  ]
+ },
+ "08_phys_ising_2d_s301": {
+  "pid": "phys_ising_2d",
+  "seed": 301,
+  "ours_tok": 6254,
+  "stock_tok": 9783,
+  "stock_finish": "stop",
+  "cap": 24576,
+  "caps": [
+   0,
+   0
+  ],
+  "passes": [
+   4,
+   4
+  ]
+ }
+}

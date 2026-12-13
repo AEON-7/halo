@@ -1,0 +1,131 @@
+{
+ "id": "mat_xrd_bragg",
+ "tag": "ours",
+ "seed": 301,
+ "category": "materials",
+ "method": "crystallography",
+ "title": "Powder X-ray diffraction of Fe (BCC), Cu (FCC) and Si (diamond) from first principles",
+ "finish": "stop",
+ "ctoks": 12952,
+ "gen_seconds": 202.7,
+ "gen_error": "",
+ "has_final": true,
+ "answer_chars": 2553,
+ "gold": false,
+ "exec": {
+  "rc": 0,
+  "timeout": false,
+  "secs": 0.0,
+  "stderr_tail": ""
+ },
+ "stage": "executed",
+ "verdict": {
+  "pass": true,
+  "checks": [
+   {
+    "name": "script runs to completion",
+    "ok": true,
+    "value": "0.0 s"
+   },
+   {
+    "name": "Fe: allowed reflections are exactly N = [2, 4, 6, 8, 10] (systematic absences)",
+    "ok": true,
+    "value": [
+     2,
+     4,
+     6,
+     8,
+     10
+    ],
+    "target": null
+   },
+   {
+    "name": "Fe: 2theta and d-spacing match Bragg's law (+-0.02 deg)",
+    "ok": true,
+    "value": null,
+    "target": null
+   },
+   {
+    "name": "Fe: relative intensities match multiplicity x |F|^2 x LP (+-2%)",
+    "ok": true,
+    "value": {
+     "2": 100.0,
+     "4": 21.5,
+     "6": 55.4,
+     "8": 24.2
+    },
+    "target": null
+   },
+   {
+    "name": "Cu: allowed reflections are exactly N = [3, 4, 8, 11, 12, 16] (systematic absences)",
+    "ok": true,
+    "value": [
+     3,
+     4,
+     8,
+     11,
+     12,
+     16
+    ],
+    "target": null
+   },
+   {
+    "name": "Cu: 2theta and d-spacing match Bragg's law (+-0.02 deg)",
+    "ok": true,
+    "value": null,
+    "target": null
+   },
+   {
+    "name": "Cu: relative intensities match multiplicity x |F|^2 x LP (+-2%)",
+    "ok": true,
+    "value": {
+     "3": 100.0,
+     "4": 53.1,
+     "8": 46.0,
+     "11": 70.3
+    },
+    "target": null
+   },
+   {
+    "name": "Si: allowed reflections are exactly N = [3, 8, 11, 16, 19, 24, 27, 32, 35] (systematic absences)",
+    "ok": true,
+    "value": [
+     3,
+     8,
+     11,
+     16,
+     19,
+     24,
+     27,
+     32,
+     35
+    ],
+    "target": null
+   },
+   {
+    "name": "Si: 2theta and d-spacing match Bragg's law (+-0.02 deg)",
+    "ok": true,
+    "value": null,
+    "target": null
+   },
+   {
+    "name": "Si: relative intensities match multiplicity x |F|^2 x LP (+-2%)",
+    "ok": true,
+    "value": {
+     "3": 100.0,
+     "8": 98.0,
+     "11": 66.4,
+     "16": 21.0
+    },
+    "target": null
+   }
+  ],
+  "metrics": {},
+  "check_frac": 1.0
+ },
+ "media": [
+  "results/ours/mat_xrd_bragg/s301/work/render.png"
+ ],
+ "pass": true,
+ "check_frac": 1.0
+}

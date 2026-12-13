@@ -1,0 +1,20 @@
+{
+ "url": "<redacted-serving-endpoint>",
+ "body": {
+  "model": "Inkling-2-Mini",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Solve the 2D heat equation u_t = alpha (u_xx + u_yy) with alpha = 0.01 on the unit square with u = 0 on all edges and u(x, y, 0) = sin(pi x) sin(pi y), using a finite-difference method in numpy/scipy on a 101 x 101 grid including the boundary nodes (spacing 0.01). Integrate to t = 5 and store 51 snapshots at t = 0, 0.1, ..., 5.0. Accuracy target: max error against the exact solution below 1e-3 at every snapshot.\nOutput: `heat.npz` with x (101,), y (101,), t (51,), u (51, 101, 101) where u[k, j, i] is the value at (x[i], y[j]).\n\nDeliverable rules (your script is executed automatically and checked by a program, so follow them exactly):\n- In your final answer, give exactly one complete Python 3 script in a single ```python fenced code block.\n- It runs non-interactively as `python solution.py` in an empty working directory, CPU only, no network, 180 s wall-clock limit. Available: numpy, scipy, matplotlib (Agg backend), cadquery, trimesh, manifold3d, shapely, pymunk, schemdraw, rdkit, sympy.\n- Write exactly the output files listed above into the working directory (no subfolders). Do not open windows or show plots."
+   }
+  ],
+  "max_tokens": 24576,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "seed": 302,
+  "skip_special_tokens": false,
+  "chat_template_kwargs": {
+   "reasoning_effort": 0.9
+  }
+ }
+}
