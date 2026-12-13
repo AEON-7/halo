@@ -1,0 +1,163 @@
+{
+ "method": "word 8/13-gram overlap, tokeniser [a-z0-9]+ lowercased; identical to final_pack_v5_2/contam_check.py",
+ "training_sets": {
+  "data_v4": {
+   "files": 4,
+   "rows": 64676,
+   "paths": [
+    "submit_sandbox/v4_staged/hf_dataset_data/phase1/train.jsonl",
+    "submit_sandbox/v4_staged/hf_dataset_data/phase2/train.jsonl",
+    "submit_sandbox/v4_staged/hf_dataset_data/phase3/train.jsonl",
+    "submit_sandbox/v4_staged/hf_dataset_data/smpo_pairs/train.jsonl"
+   ]
+  },
+  "grpo_optB_rep8": {
+   "files": 1,
+   "rows": 279,
+   "paths": [
+    "v5_2_run/grpo_v5_1_train_optB_rep8.p2048.jsonl"
+   ]
+  },
+  "v5_prompt_pool": {
+   "files": 2,
+   "rows": 19888,
+   "paths": [
+    "v5_run/prompts_v5.jsonl",
+    "v5_run/prompts_v5.candidates.jsonl"
+   ]
+  }
+ },
+ "benches": {
+  "p1_html": {
+   "data_v4": {
+    "n_prompts": 36,
+    "prompts_with_any_8gram_hit": 1,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0062,
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n_prompts": 36,
+    "prompts_with_any_8gram_hit": 0,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0,
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n_prompts": 36,
+    "prompts_with_any_8gram_hit": 1,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0336,
+    "example_13grams": {}
+   }
+  },
+  "p2_sim": {
+   "data_v4": {
+    "n_prompts": 24,
+    "prompts_with_any_8gram_hit": 3,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.031,
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n_prompts": 24,
+    "prompts_with_any_8gram_hit": 0,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0,
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n_prompts": 24,
+    "prompts_with_any_8gram_hit": 0,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0,
+    "example_13grams": {}
+   }
+  },
+  "p3_tool": {
+   "data_v4": {
+    "n_prompts": 60,
+    "prompts_with_any_8gram_hit": 50,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 4.8849,
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n_prompts": 60,
+    "prompts_with_any_8gram_hit": 0,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0,
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n_prompts": 60,
+    "prompts_with_any_8gram_hit": 0,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0,
+    "example_13grams": {}
+   }
+  },
+  "p4_direct": {
+   "data_v4": {
+    "n_prompts": 40,
+    "prompts_with_any_8gram_hit": 1,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0233,
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n_prompts": 40,
+    "prompts_with_any_8gram_hit": 0,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0,
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n_prompts": 40,
+    "prompts_with_any_8gram_hit": 0,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0,
+    "example_13grams": {}
+   }
+  },
+  "showcase": {
+   "data_v4": {
+    "n_prompts": 105,
+    "prompts_with_any_8gram_hit": 1,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0476,
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n_prompts": 105,
+    "prompts_with_any_8gram_hit": 25,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.0714,
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n_prompts": 105,
+    "prompts_with_any_8gram_hit": 25,
+    "prompts_with_any_13gram_hit": 0,
+    "ids_13gram_hit": [],
+    "max_frac_8grams_hit": 0.5714,
+    "example_13grams": {}
+   }
+  }
+ },
+ "trackB_total_13gram_hits": 0
+}

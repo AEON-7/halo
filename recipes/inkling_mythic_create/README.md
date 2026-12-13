@@ -37,7 +37,7 @@ Generation and mixing code: `datagen/` (`mix_v4/build_mix_v4.py` is the determin
 Decontamination (13-gram, number-masked skeleton, exact 5-shingle Jaccard >= 0.70, canonical SMILES) vs 1,138 held-out items: 0 collisions; MMLU-Pro and IFEval: 0 collisions.
 
 ## Evaluation
-**v5.2 (current):** `eval_v5_2/` is the ONE eval command: `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` (serve with `--max-model-len 20480`). Base and ours were generated in the same Modal job, 3 seeds per suite; results, per-seed std and CIs: [`eval_v5_2/results/MATCHED_SCORECARD.md`](eval_v5_2/results/MATCHED_SCORECARD.md). The section below documents the earlier v4 measurement.
+**v5.2 (current):** `eval_v5_2/` is the ONE eval command: `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` (serve with `--max-model-len 20480`). Base and ours were generated in the same Modal job, 3 seeds per suite; results, per-seed std and CIs: [`eval_v5_2/results/MYTHIC_SCORECARD.md`](eval_v5_2/results/MYTHIC_SCORECARD.md) (Mythic-Create 4-pillar benchmark; the earlier 8-suite general run is [`MATCHED_SCORECARD.md`](eval_v5_2/results/MATCHED_SCORECARD.md)). The section below documents the earlier v4 measurement.
 
 **v4 (earlier):** `eval/` holds the harness; the ONE command is `bash recipes/inkling_mythic_create/eval/eval.sh <MODEL_URL> <TAG>` against a vLLM serve of the model (see header of `eval.sh`).
 Suites: GSM8K/MATH-500 sample (200 items, 3 seeds), tool-call JSON (76 prompts), IFEval (541), and 437 fresh domain holdouts (`eval_v4`, needs the executor packages in `docs/EVAL_ENV.md`).

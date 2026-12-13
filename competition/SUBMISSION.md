@@ -16,7 +16,18 @@ Inkling-2-Mini was post-trained from stock with Halo (pinned competition commit 
 
 ## Result
 
-Base model and ours were generated in the **same Modal job** (vLLM v0.35.0 on H200, `--max-model-len 20480`, identical request file, temperature 0.6, top_p 0.95, 3 seeds per suite), and scored locally by deterministic verifiers. Headline: Pathfinder build tasks (30 held-out HTML5/Python tasks x 3 seeds) **0.3667 -> 0.5222** (fractal apps 0.1111 -> 0.4444, physics simulations 0.2778 -> 0.5, games 0.5556 -> 0.8333; crypto 0.5556 -> 0.4444). Tool-call strict bare JSON 0.5658 -> 1.0 (prompts from the training distribution). `reasoning_effort=0` obeyed (no thinking block) 0.0 -> 1.0 over 80 runs. Complex CAD 0.0556 -> 0.0833, watertight STLs 0.0833 -> 0.1944. Ties: CadQuery-32 0.375 -> 0.3646, GSM8K+MATH-500 0.88 -> 0.8883. Regressions we report as-is: IFEval prompt-level strict 0.8811 -> 0.8269 and Native CAD/SPICE at effort 0 0.1 -> 0.0333. Every measured point is in `submission.yaml` (`result.points`); per-seed values, std and paired-bootstrap CIs are in `recipes/inkling_mythic_create/eval_v5_2/results/MATCHED_SCORECARD.md`, raw generations in `eval_v5_2/results/raw/`. A same-seed visual showcase (video, comparison boards, live HTML5 apps, STL files) accompanies the writeup.
+Base model and ours were generated in the **same Modal job** (vLLM v0.35.0 on H200, `--max-model-len 20480`, identical request file, temperature 0.6, top_p 0.95, 3 consecutive seeds per pillar) and scored locally by deterministic verifiers on the **Mythic-Create 4-pillar benchmark**: 160 held-out prompts x 3 seeds = 480 runs per model, frozen before generation, no formatting hints in any prompt, 0 shared 13-grams with the training data. Headline: **all four pillars pooled 0.4188 -> 0.6854** (+26.7 pts, paired-bootstrap 95% CI [+19.2, +34.4], n=480 per model).
+
+| Pillar | Base | Ours |
+|---|---|---|
+| P1 interactive HTML5 fractals, visuals & games (36 prompts, headless Chrome) | 44.4% | 56.5% (+12.0, CI [+0.9, +25.0]) |
+| P2 executable physics & math simulations (24 prompts) | 62.5% | 59.7% (-2.8, CI crosses 0; 18 new held-out sims 72.2% -> 59.3%, -13.0, CI excludes 0; held-out Pathfinder physics 33.3% -> 61.1%) |
+| P3 tool calls on 60 unseen schemas, no hints, effort 0: strict bare JSON | 0.0% | 71.7% (lenient, any correct schema-valid call: 95.6% -> 99.4%) |
+| P4 direct mode (effort 0): obeyed (no thinking block) | 0.0% | 100.0% |
+| P4 obeyed AND functionally correct | 0.0% | 80.0% |
+| P4 functional pass regardless of obedience | 90.0% | 80.0% (-10.0, CI excludes 0; Python unit-test tasks 98.3% -> 78.3%) |
+
+The base model does not honor `reasoning_effort=0`: it opens a thinking block anyway, so strict and obedience rows are 0 for it. Cap-hit rates (16384 cap) fall from 37.0% to 17.6% on P1 and from 27.8% to 19.4% on P2. Every measured pillar and sub-metric, including the regressions above, is in `submission.yaml` (`result.points`); per-seed std and CIs are in `recipes/inkling_mythic_create/eval_v5_2/results/MYTHIC_SCORECARD.md`, raw generations in `eval_v5_2/mythic/results/raw/`. A same-seed visual showcase (video, comparison boards, live HTML5 apps, STL files) accompanies the writeup.
 
 ## How to reproduce
 
@@ -24,7 +35,7 @@ Base model and ours were generated in the **same Modal job** (vLLM v0.35.0 on H2
 bash recipes/inkling_mythic_create/reproduce.sh
 ```
 
-One H200, about 565 minutes (P1 5.8 h, P2 1.3 h, P3 1 h, SMPO 0.8 h, offline GRPO 0.7 h). Reads the base model and `AEON-7/Inkling-Mythic-Create-Data-v4` from the Hub. Eval: `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` against a vLLM serve of each model (`--max-model-len 20480`). Details: `recipes/inkling_mythic_create/REPRODUCE.md`.
+One H200, about 565 minutes (P1 5.8 h, P2 1.3 h, P3 1 h, SMPO 0.8 h, offline GRPO 0.7 h). Reads the base model and `AEON-7/Inkling-Mythic-Create-Data-v4` from the Hub. Eval (the 4-pillar benchmark, 480 requests per model, about 6 min generation on one H200): `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` against a vLLM serve of each model (`--max-model-len 20480`), then `python3 recipes/inkling_mythic_create/eval_v5_2/mythic/src/aggregate_trackB.py <BASE_TAG> <OUR_TAG>`. Details: `recipes/inkling_mythic_create/REPRODUCE.md`.
 
 ## What it builds on
 
@@ -32,7 +43,7 @@ thinkingmachines/Inkling-2-Mini; whitecircle/halo at 4a6c0a6; bigcode/self-oss-i
 
 ## Limits
 
-Experts are unchanged from stock (attention-only LoRA); trained context is 16k, not 32k (activation offload fails at the pinned commit); IFEval strict drops and hits the 16k cap more often; CadQuery-32 and math are ties once both models get the same larger budget; Native CAD/SPICE at effort 0 is lower; tool-JSON prompts are seen-distribution and direct-mode obedience is a trained behaviour; the headline suite was chosen after the matched run (all suites are reported); no knowledge benchmark yet.
+Experts are unchanged from stock (attention-only LoRA); trained context is 16k, not 32k (activation offload fails at the pinned commit). On the judged benchmark, P2 held-out new simulations are lower (72.2% -> 59.3%) and P4 direct-mode functional pass is lower (80.0% vs 90.0%) because the base model, which ignores effort 0, spends its budget thinking. The P3 strict gain is mode obedience; on the lenient criterion the base is already at 95.6%. Internal general-capability sanity checks, run separately and not part of the eval command: GSM8K+MATH-500 tie (88.0% vs 88.8%), CadQuery-32 at 12k tie (37.5% vs 36.5%, ours uses about 24% fewer tokens), IFEval strict -5.4 pts (88.1% -> 82.7%). No knowledge benchmark yet.
 
 ## Acknowledgment
 

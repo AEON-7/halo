@@ -1,0 +1,95 @@
+{"type": "sha", "model": "stock", "shard": 2, "sha": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1", "expected": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1", "match": true}
+{"type": "sha", "model": "stock", "shard": 1, "sha": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1", "expected": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1", "match": true}
+{"type": "build", "model": "v5_2", "shard": 3, "build_stdout": "BUILD {\"overlay_tensors\": 120, \"stock_tensors\": 1244, \"rel_delta_norm_mean\": 0.008903534723989045, \"rel_delta_norm_max\": 0.027801208198070526, \"rel_delta_norm_min\": 0.003413502359762788}\n", "build_s": 23}
+{"type": "sha", "model": "v5_2", "shard": 3, "sha": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9", "expected": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9", "match": true}
+{"type": "build", "model": "v5_2", "shard": 0, "build_stdout": "BUILD {\"overlay_tensors\": 120, \"stock_tensors\": 1244, \"rel_delta_norm_mean\": 0.008903534723989045, \"rel_delta_norm_max\": 0.027801208198070526, \"rel_delta_norm_min\": 0.003413502359762788}\n", "build_s": 21}
+{"type": "sha", "model": "v5_2", "shard": 0, "sha": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9", "expected": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9", "match": true}
+{"type": "build", "model": "v5_2", "shard": 1, "build_stdout": "BUILD {\"overlay_tensors\": 120, \"stock_tensors\": 1244, \"rel_delta_norm_mean\": 0.008903534723989045, \"rel_delta_norm_max\": 0.027801208198070526, \"rel_delta_norm_min\": 0.003413502359762788}\n", "build_s": 23}
+{"type": "sha", "model": "v5_2", "shard": 1, "sha": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9", "expected": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9", "match": true}
+{"type": "build", "model": "v5_2", "shard": 2, "build_stdout": "BUILD {\"overlay_tensors\": 120, \"stock_tensors\": 1244, \"rel_delta_norm_mean\": 0.008903534723989045, \"rel_delta_norm_max\": 0.027801208198070526, \"rel_delta_norm_min\": 0.003413502359762788}\n", "build_s": 23}
+{"type": "sha", "model": "v5_2", "shard": 2, "sha": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9", "expected": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9", "match": true}
+{"type": "sha", "model": "stock", "shard": 3, "sha": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1", "expected": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1", "match": true}
+{"type": "sha", "model": "stock", "shard": 0, "sha": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1", "expected": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1", "match": true}
+{"type": "up", "model": "stock", "shard": 2, "up_s": 156}
+{"type": "up", "model": "stock", "shard": 1, "up_s": 172}
+{"type": "rows", "model": "stock", "shard": 2, "done": 60, "n": 146, "t": 22}
+{"type": "up", "model": "stock", "shard": 3, "up_s": 146}
+{"type": "up", "model": "v5_2", "shard": 0, "up_s": 153}
+{"type": "up", "model": "v5_2", "shard": 1, "up_s": 154}
+{"type": "up", "model": "v5_2", "shard": 2, "up_s": 155}
+{"type": "rows", "model": "stock", "shard": 1, "done": 60, "n": 146, "t": 22}
+{"type": "up", "model": "stock", "shard": 0, "up_s": 157}
+{"type": "up", "model": "v5_2", "shard": 3, "up_s": 165}
+{"type": "rows", "model": "v5_2", "shard": 0, "done": 63, "n": 147, "t": 14}
+{"type": "rows", "model": "stock", "shard": 3, "done": 61, "n": 146, "t": 23}
+{"type": "rows", "model": "v5_2", "shard": 1, "done": 67, "n": 146, "t": 16}
+{"type": "rows", "model": "v5_2", "shard": 2, "done": 64, "n": 146, "t": 16}
+{"type": "rows", "model": "v5_2", "shard": 3, "done": 65, "n": 146, "t": 14}
+{"type": "rows", "model": "stock", "shard": 0, "done": 63, "n": 147, "t": 23}
+{"type": "rows", "model": "stock", "shard": 2, "done": 75, "n": 146, "t": 68}
+{"type": "rows", "model": "stock", "shard": 1, "done": 75, "n": 146, "t": 68}
+{"type": "rows", "model": "v5_2", "shard": 0, "done": 77, "n": 147, "t": 60}
+{"type": "rows", "model": "stock", "shard": 3, "done": 76, "n": 146, "t": 69}
+{"type": "rows", "model": "v5_2", "shard": 1, "done": 77, "n": 146, "t": 62}
+{"type": "rows", "model": "v5_2", "shard": 2, "done": 76, "n": 146, "t": 62}
+{"type": "rows", "model": "v5_2", "shard": 3, "done": 77, "n": 146, "t": 60}
+{"type": "rows", "model": "stock", "shard": 0, "done": 76, "n": 147, "t": 69}
+{"type": "rows", "model": "stock", "shard": 2, "done": 77, "n": 146, "t": 114}
+{"type": "rows", "model": "stock", "shard": 1, "done": 76, "n": 146, "t": 114}
+{"type": "rows", "model": "v5_2", "shard": 0, "done": 84, "n": 147, "t": 106}
+{"type": "rows", "model": "stock", "shard": 3, "done": 77, "n": 146, "t": 115}
+{"type": "rows", "model": "v5_2", "shard": 1, "done": 83, "n": 146, "t": 108}
+{"type": "rows", "model": "v5_2", "shard": 2, "done": 83, "n": 146, "t": 108}
+{"type": "rows", "model": "v5_2", "shard": 3, "done": 84, "n": 146, "t": 106}
+{"type": "rows", "model": "stock", "shard": 0, "done": 79, "n": 147, "t": 115}
+{"type": "rows", "model": "stock", "shard": 2, "done": 82, "n": 146, "t": 160}
+{"type": "rows", "model": "stock", "shard": 1, "done": 82, "n": 146, "t": 160}
+{"type": "rows", "model": "v5_2", "shard": 0, "done": 91, "n": 147, "t": 152}
+{"type": "rows", "model": "stock", "shard": 3, "done": 82, "n": 146, "t": 161}
+{"type": "rows", "model": "v5_2", "shard": 1, "done": 96, "n": 146, "t": 154}
+{"type": "rows", "model": "v5_2", "shard": 2, "done": 96, "n": 146, "t": 154}
+{"type": "rows", "model": "v5_2", "shard": 3, "done": 93, "n": 146, "t": 152}
+{"type": "rows", "model": "stock", "shard": 2, "done": 92, "n": 146, "t": 206}
+{"type": "rows", "model": "stock", "shard": 1, "done": 86, "n": 146, "t": 206}
+{"type": "rows", "model": "v5_2", "shard": 0, "done": 100, "n": 147, "t": 198}
+{"type": "rows", "model": "stock", "shard": 3, "done": 93, "n": 146, "t": 207}
+{"type": "rows", "model": "v5_2", "shard": 1, "done": 104, "n": 146, "t": 200}
+{"type": "rows", "model": "v5_2", "shard": 2, "done": 109, "n": 146, "t": 200}
+{"type": "rows", "model": "v5_2", "shard": 3, "done": 107, "n": 146, "t": 198}
+{"type": "rows", "model": "stock", "shard": 0, "done": 87, "n": 147, "t": 207}
+{"type": "rows", "model": "stock", "shard": 2, "done": 99, "n": 146, "t": 252}
+{"type": "rows", "model": "stock", "shard": 1, "done": 94, "n": 146, "t": 252}
+{"type": "rows", "model": "v5_2", "shard": 0, "done": 106, "n": 147, "t": 244}
+{"type": "rows", "model": "stock", "shard": 3, "done": 101, "n": 146, "t": 253}
+{"type": "rows", "model": "v5_2", "shard": 1, "done": 112, "n": 146, "t": 246}
+{"type": "rows", "model": "v5_2", "shard": 2, "done": 114, "n": 146, "t": 246}
+{"type": "rows", "model": "v5_2", "shard": 3, "done": 117, "n": 146, "t": 244}
+{"type": "rows", "model": "stock", "shard": 0, "done": 94, "n": 147, "t": 253}
+{"type": "rows", "model": "stock", "shard": 2, "done": 105, "n": 146, "t": 298}
+{"type": "rows", "model": "stock", "shard": 1, "done": 104, "n": 146, "t": 298}
+{"type": "rows", "model": "v5_2", "shard": 0, "done": 117, "n": 147, "t": 290}
+{"type": "rows", "model": "stock", "shard": 3, "done": 107, "n": 146, "t": 299}
+{"type": "rows", "model": "v5_2", "shard": 1, "done": 121, "n": 146, "t": 292}
+{"type": "rows", "model": "v5_2", "shard": 2, "done": 123, "n": 146, "t": 292}
+{"type": "rows", "model": "v5_2", "shard": 3, "done": 125, "n": 146, "t": 290}
+{"type": "rows", "model": "stock", "shard": 0, "done": 101, "n": 147, "t": 299}
+{"type": "rows", "model": "stock", "shard": 2, "done": 114, "n": 146, "t": 344}
+{"type": "rows", "model": "v5_2", "shard": 2, "done": 146, "n": 146, "t": 314}
+{"type": "end", "model": "v5_2", "shard": 2, "wall_s": 470, "gen_s": 315, "n": 146}
+{"type": "rows", "model": "stock", "shard": 2, "done": 146, "n": 146, "t": 358}
+{"type": "end", "model": "stock", "shard": 2, "wall_s": 515, "gen_s": 359, "n": 146}
+{"type": "rows", "model": "v5_2", "shard": 1, "done": 146, "n": 146, "t": 320}
+{"type": "end", "model": "v5_2", "shard": 1, "wall_s": 475, "gen_s": 321, "n": 146}
+{"type": "rows", "model": "stock", "shard": 1, "done": 110, "n": 146, "t": 344}
+{"type": "rows", "model": "v5_2", "shard": 3, "done": 146, "n": 146, "t": 316}
+{"type": "end", "model": "v5_2", "shard": 3, "wall_s": 481, "gen_s": 317, "n": 146}
+{"type": "rows", "model": "v5_2", "shard": 0, "done": 147, "n": 147, "t": 334}
+{"type": "end", "model": "v5_2", "shard": 0, "wall_s": 490, "gen_s": 337, "n": 147}
+{"type": "rows", "model": "stock", "shard": 3, "done": 113, "n": 146, "t": 345}
+{"type": "rows", "model": "stock", "shard": 1, "done": 146, "n": 146, "t": 368}
+{"type": "end", "model": "stock", "shard": 1, "wall_s": 541, "gen_s": 369, "n": 146}
+{"type": "rows", "model": "stock", "shard": 0, "done": 110, "n": 147, "t": 345}
+{"type": "rows", "model": "stock", "shard": 3, "done": 146, "n": 146, "t": 359}
+{"type": "end", "model": "stock", "shard": 3, "wall_s": 507, "gen_s": 360, "n": 146}
+{"type": "rows", "model": "stock", "shard": 0, "done": 147, "n": 147, "t": 371}
+{"type": "end", "model": "stock", "shard": 0, "wall_s": 529, "gen_s": 372, "n": 147}

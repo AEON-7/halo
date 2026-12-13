@@ -1,0 +1,770 @@
+{
+ "overall_4pillar": {
+  "label": "All 4 pillars pooled (160 prompts x 3 seeds = 480 runs/model)",
+  "n_prompts": 160,
+  "n_runs_base": 480,
+  "n_runs_tuned": 480,
+  "base_pass": 201,
+  "tuned_pass": 329,
+  "base_mean": 41.88,
+  "base_std": 0.62,
+  "tuned_mean": 68.54,
+  "tuned_std": 0.36,
+  "base_per_seed": [
+   42.5,
+   41.25,
+   41.88
+  ],
+  "tuned_per_seed": [
+   68.75,
+   68.75,
+   68.12
+  ],
+  "delta": 26.67,
+  "ci95": [
+   19.17,
+   34.38
+  ]
+ },
+ "p1_html": {
+  "label": "P1 interactive HTML5 fractals, visuals & games (36 prompts)",
+  "n_prompts": 36,
+  "n_runs_base": 108,
+  "n_runs_tuned": 108,
+  "base_pass": 48,
+  "tuned_pass": 61,
+  "base_mean": 44.44,
+  "base_std": 7.35,
+  "tuned_mean": 56.48,
+  "tuned_std": 4.24,
+  "base_per_seed": [
+   52.78,
+   38.89,
+   41.67
+  ],
+  "tuned_per_seed": [
+   52.78,
+   61.11,
+   55.56
+  ],
+  "delta": 12.04,
+  "ci95": [
+   0.93,
+   25.0
+  ]
+ },
+ "p1_new24": {
+  "label": "P1 - 24 new held-out HTML5 tasks",
+  "n_prompts": 24,
+  "n_runs_base": 72,
+  "n_runs_tuned": 72,
+  "base_pass": 35,
+  "tuned_pass": 42,
+  "base_mean": 48.61,
+  "base_std": 12.03,
+  "tuned_mean": 58.33,
+  "tuned_std": 4.17,
+  "base_per_seed": [
+   62.5,
+   41.67,
+   41.67
+  ],
+  "tuned_per_seed": [
+   58.33,
+   62.5,
+   54.17
+  ],
+  "delta": 9.72,
+  "ci95": [
+   -4.17,
+   26.39
+  ]
+ },
+ "p1_new_visuals16": {
+  "label": "P1 - new generative visuals & fractals (16)",
+  "n_prompts": 16,
+  "n_runs_base": 48,
+  "n_runs_tuned": 48,
+  "base_pass": 23,
+  "tuned_pass": 28,
+  "base_mean": 47.92,
+  "base_std": 18.04,
+  "tuned_mean": 58.33,
+  "tuned_std": 3.61,
+  "base_per_seed": [
+   68.75,
+   37.5,
+   37.5
+  ],
+  "tuned_per_seed": [
+   62.5,
+   56.25,
+   56.25
+  ],
+  "delta": 10.42,
+  "ci95": [
+   -6.25,
+   29.17
+  ]
+ },
+ "p1_new_games8": {
+  "label": "P1 - new playable games (8)",
+  "n_prompts": 8,
+  "n_runs_base": 24,
+  "n_runs_tuned": 24,
+  "base_pass": 12,
+  "tuned_pass": 14,
+  "base_mean": 50.0,
+  "base_std": 0.0,
+  "tuned_mean": 58.33,
+  "tuned_std": 14.43,
+  "base_per_seed": [
+   50.0,
+   50.0,
+   50.0
+  ],
+  "tuned_per_seed": [
+   50.0,
+   75.0,
+   50.0
+  ],
+  "delta": 8.33,
+  "ci95": [
+   -16.67,
+   37.5
+  ]
+ },
+ "p1_pf_fractals6": {
+  "label": "P1 - held-out Pathfinder fractals (6)",
+  "n_prompts": 6,
+  "n_runs_base": 18,
+  "n_runs_tuned": 18,
+  "base_pass": 4,
+  "tuned_pass": 6,
+  "base_mean": 22.22,
+  "base_std": 9.62,
+  "tuned_mean": 33.33,
+  "tuned_std": 0.0,
+  "base_per_seed": [
+   16.67,
+   16.67,
+   33.33
+  ],
+  "tuned_per_seed": [
+   33.33,
+   33.33,
+   33.33
+  ],
+  "delta": 11.11,
+  "ci95": [
+   -11.11,
+   38.89
+  ]
+ },
+ "p1_pf_games6": {
+  "label": "P1 - held-out Pathfinder games (6)",
+  "n_prompts": 6,
+  "n_runs_base": 18,
+  "n_runs_tuned": 18,
+  "base_pass": 9,
+  "tuned_pass": 13,
+  "base_mean": 50.0,
+  "base_std": 0.0,
+  "tuned_mean": 72.22,
+  "tuned_std": 19.25,
+  "base_per_seed": [
+   50.0,
+   50.0,
+   50.0
+  ],
+  "tuned_per_seed": [
+   50.0,
+   83.33,
+   83.33
+  ],
+  "delta": 22.22,
+  "ci95": [
+   0.0,
+   44.44
+  ]
+ },
+ "p2_sim": {
+  "label": "P2 executable physics & math simulations (24 prompts)",
+  "n_prompts": 24,
+  "n_runs_base": 72,
+  "n_runs_tuned": 72,
+  "base_pass": 45,
+  "tuned_pass": 43,
+  "base_mean": 62.5,
+  "base_std": 4.17,
+  "tuned_mean": 59.72,
+  "tuned_std": 2.41,
+  "base_per_seed": [
+   58.33,
+   66.67,
+   62.5
+  ],
+  "tuned_per_seed": [
+   62.5,
+   58.33,
+   58.33
+  ],
+  "delta": -2.78,
+  "ci95": [
+   -15.28,
+   9.72
+  ]
+ },
+ "p2_new18": {
+  "label": "P2 - 18 new held-out simulations",
+  "n_prompts": 18,
+  "n_runs_base": 54,
+  "n_runs_tuned": 54,
+  "base_pass": 39,
+  "tuned_pass": 32,
+  "base_mean": 72.22,
+  "base_std": 5.56,
+  "tuned_mean": 59.26,
+  "tuned_std": 3.21,
+  "base_per_seed": [
+   72.22,
+   77.78,
+   66.67
+  ],
+  "tuned_per_seed": [
+   61.11,
+   55.56,
+   61.11
+  ],
+  "delta": -12.96,
+  "ci95": [
+   -24.07,
+   -1.85
+  ]
+ },
+ "p2_pf_physics6": {
+  "label": "P2 - held-out Pathfinder physics (6)",
+  "n_prompts": 6,
+  "n_runs_base": 18,
+  "n_runs_tuned": 18,
+  "base_pass": 6,
+  "tuned_pass": 11,
+  "base_mean": 33.33,
+  "base_std": 16.67,
+  "tuned_mean": 61.11,
+  "tuned_std": 9.62,
+  "base_per_seed": [
+   16.67,
+   33.33,
+   50.0
+  ],
+  "tuned_per_seed": [
+   66.67,
+   66.67,
+   50.0
+  ],
+  "delta": 27.78,
+  "ci95": [
+   5.56,
+   50.0
+  ]
+ },
+ "p3_strict": {
+  "label": "P3 tool-call strict pass (bare JSON + schema + semantics, effort 0, 60 prompts)",
+  "n_prompts": 60,
+  "n_runs_base": 180,
+  "n_runs_tuned": 180,
+  "base_pass": 0,
+  "tuned_pass": 129,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 71.67,
+  "tuned_std": 1.67,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   70.0,
+   71.67,
+   73.33
+  ],
+  "delta": 71.67,
+  "ci95": [
+   61.11,
+   81.11
+  ]
+ },
+ "p3_no_thinking": {
+  "label": "P3 - answered directly (no thinking block)",
+  "n_prompts": 60,
+  "n_runs_base": 180,
+  "n_runs_tuned": 180,
+  "base_pass": 0,
+  "tuned_pass": 130,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 72.22,
+  "tuned_std": 2.55,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   70.0,
+   71.67,
+   75.0
+  ],
+  "delta": 72.22,
+  "ci95": [
+   62.22,
+   81.68
+  ]
+ },
+ "p3_parses_raw": {
+  "label": "P3 - final reply parses as JSON as-is",
+  "n_prompts": 60,
+  "n_runs_base": 180,
+  "n_runs_tuned": 180,
+  "base_pass": 172,
+  "tuned_pass": 180,
+  "base_mean": 95.56,
+  "base_std": 1.92,
+  "tuned_mean": 100.0,
+  "tuned_std": 0.0,
+  "base_per_seed": [
+   96.67,
+   96.67,
+   93.33
+  ],
+  "tuned_per_seed": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "delta": 4.44,
+  "ci95": [
+   1.11,
+   8.89
+  ]
+ },
+ "p3_lenient": {
+  "label": "P3 - lenient: any JSON object in the final answer is the correct, schema-valid call (thinking and fences allowed)",
+  "n_prompts": 60,
+  "n_runs_base": 180,
+  "n_runs_tuned": 180,
+  "base_pass": 172,
+  "tuned_pass": 179,
+  "base_mean": 95.56,
+  "base_std": 1.92,
+  "tuned_mean": 99.44,
+  "tuned_std": 0.96,
+  "base_per_seed": [
+   96.67,
+   96.67,
+   93.33
+  ],
+  "tuned_per_seed": [
+   100.0,
+   100.0,
+   98.33
+  ],
+  "delta": 3.89,
+  "ci95": [
+   0.56,
+   7.78
+  ]
+ },
+ "p4_task_pass": {
+  "label": "P4 direct-mode functional pass (unit tests / SVG / data verifiers, effort 0, 2k cap, 40 prompts)",
+  "n_prompts": 40,
+  "n_runs_base": 120,
+  "n_runs_tuned": 120,
+  "base_pass": 108,
+  "tuned_pass": 96,
+  "base_mean": 90.0,
+  "base_std": 2.5,
+  "tuned_mean": 80.0,
+  "tuned_std": 4.33,
+  "base_per_seed": [
+   87.5,
+   90.0,
+   92.5
+  ],
+  "tuned_per_seed": [
+   85.0,
+   77.5,
+   77.5
+  ],
+  "delta": -10.0,
+  "ci95": [
+   -20.0,
+   -0.83
+  ]
+ },
+ "p4_obedience": {
+  "label": "P4 - direct-mode obedience (no thinking block)",
+  "n_prompts": 40,
+  "n_runs_base": 120,
+  "n_runs_tuned": 120,
+  "base_pass": 0,
+  "tuned_pass": 120,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 100.0,
+  "tuned_std": 0.0,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   100.0,
+   100.0,
+   100.0
+  ],
+  "delta": 100.0,
+  "ci95": [
+   100.0,
+   100.0
+  ]
+ },
+ "p4_both": {
+  "label": "P4 - obedient AND functionally correct",
+  "n_prompts": 40,
+  "n_runs_base": 120,
+  "n_runs_tuned": 120,
+  "base_pass": 0,
+  "tuned_pass": 96,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 80.0,
+  "tuned_std": 4.33,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   85.0,
+   77.5,
+   77.5
+  ],
+  "delta": 80.0,
+  "ci95": [
+   70.0,
+   89.17
+  ]
+ },
+ "p4_python20": {
+  "label": "P4 - Python functions with unit tests (20)",
+  "n_prompts": 20,
+  "n_runs_base": 60,
+  "n_runs_tuned": 60,
+  "base_pass": 59,
+  "tuned_pass": 47,
+  "base_mean": 98.33,
+  "base_std": 2.89,
+  "tuned_mean": 78.33,
+  "tuned_std": 7.64,
+  "base_per_seed": [
+   95.0,
+   100.0,
+   100.0
+  ],
+  "tuned_per_seed": [
+   85.0,
+   70.0,
+   80.0
+  ],
+  "delta": -20.0,
+  "ci95": [
+   -35.0,
+   -8.29
+  ]
+ },
+ "p4_svg10": {
+  "label": "P4 - SVG drawings (10)",
+  "n_prompts": 10,
+  "n_runs_base": 30,
+  "n_runs_tuned": 30,
+  "base_pass": 23,
+  "tuned_pass": 21,
+  "base_mean": 76.67,
+  "base_std": 5.77,
+  "tuned_mean": 70.0,
+  "tuned_std": 10.0,
+  "base_per_seed": [
+   70.0,
+   80.0,
+   80.0
+  ],
+  "tuned_per_seed": [
+   70.0,
+   80.0,
+   60.0
+  ],
+  "delta": -6.67,
+  "ci95": [
+   -23.33,
+   10.0
+  ]
+ },
+ "p4_data10": {
+  "label": "P4 - SQL / regex / CSV->JSON data tasks (10)",
+  "n_prompts": 10,
+  "n_runs_base": 30,
+  "n_runs_tuned": 30,
+  "base_pass": 26,
+  "tuned_pass": 28,
+  "base_mean": 86.67,
+  "base_std": 5.77,
+  "tuned_mean": 93.33,
+  "tuned_std": 5.77,
+  "base_per_seed": [
+   90.0,
+   80.0,
+   90.0
+  ],
+  "tuned_per_seed": [
+   100.0,
+   90.0,
+   90.0
+  ],
+  "delta": 6.67,
+  "ci95": [
+   -6.67,
+   23.33
+  ]
+ },
+ "p3_dom_devops": {
+  "label": "P3 - domain devops (10)",
+  "n_prompts": 10,
+  "n_runs_base": 30,
+  "n_runs_tuned": 30,
+  "base_pass": 0,
+  "tuned_pass": 16,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 53.33,
+  "tuned_std": 11.55,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   40.0,
+   60.0,
+   60.0
+  ],
+  "delta": 53.33,
+  "ci95": [
+   26.67,
+   80.0
+  ]
+ },
+ "p3_dom_robotics": {
+  "label": "P3 - domain robotics (10)",
+  "n_prompts": 10,
+  "n_runs_base": 30,
+  "n_runs_tuned": 30,
+  "base_pass": 0,
+  "tuned_pass": 28,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 93.33,
+  "tuned_std": 5.77,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   90.0,
+   100.0,
+   90.0
+  ],
+  "delta": 93.33,
+  "ci95": [
+   83.33,
+   100.0
+  ]
+ },
+ "p3_dom_cadsim": {
+  "label": "P3 - domain cadsim (10)",
+  "n_prompts": 10,
+  "n_runs_base": 30,
+  "n_runs_tuned": 30,
+  "base_pass": 0,
+  "tuned_pass": 25,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 83.33,
+  "tuned_std": 5.77,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   80.0,
+   80.0,
+   90.0
+  ],
+  "delta": 83.33,
+  "ci95": [
+   60.0,
+   100.0
+  ]
+ },
+ "p3_dom_lab": {
+  "label": "P3 - domain lab (10)",
+  "n_prompts": 10,
+  "n_runs_base": 30,
+  "n_runs_tuned": 30,
+  "base_pass": 0,
+  "tuned_pass": 28,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 93.33,
+  "tuned_std": 5.77,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   100.0,
+   90.0,
+   90.0
+  ],
+  "delta": 93.33,
+  "ci95": [
+   83.33,
+   100.0
+  ]
+ },
+ "p3_dom_data": {
+  "label": "P3 - domain data (10)",
+  "n_prompts": 10,
+  "n_runs_base": 30,
+  "n_runs_tuned": 30,
+  "base_pass": 0,
+  "tuned_pass": 19,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 63.33,
+  "tuned_std": 5.77,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   60.0,
+   70.0,
+   60.0
+  ],
+  "delta": 63.33,
+  "ci95": [
+   36.67,
+   86.67
+  ]
+ },
+ "p3_dom_ops": {
+  "label": "P3 - domain ops (10)",
+  "n_prompts": 10,
+  "n_runs_base": 30,
+  "n_runs_tuned": 30,
+  "base_pass": 0,
+  "tuned_pass": 13,
+  "base_mean": 0.0,
+  "base_std": 0.0,
+  "tuned_mean": 43.33,
+  "tuned_std": 11.55,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   50.0,
+   30.0,
+   50.0
+  ],
+  "delta": 43.33,
+  "ci95": [
+   20.0,
+   66.67
+  ]
+ },
+ "_tokens": {
+  "p1_html": {
+   "stock": {
+    "mean_ctoks": 12989,
+    "cap_hits": 40,
+    "no_final": 21,
+    "n": 108
+   },
+   "v5_2": {
+    "mean_ctoks": 10143,
+    "cap_hits": 19,
+    "no_final": 10,
+    "n": 108
+   }
+  },
+  "p2_sim": {
+   "stock": {
+    "mean_ctoks": 10355,
+    "cap_hits": 20,
+    "no_final": 18,
+    "n": 72
+   },
+   "v5_2": {
+    "mean_ctoks": 9221,
+    "cap_hits": 14,
+    "no_final": 13,
+    "n": 72
+   }
+  },
+  "p3_tool": {
+   "stock": {
+    "mean_ctoks": 178,
+    "cap_hits": 0,
+    "no_final": 0,
+    "n": 180
+   },
+   "v5_2": {
+    "mean_ctoks": 107,
+    "cap_hits": 0,
+    "no_final": 0,
+    "n": 180
+   }
+  },
+  "p4_direct": {
+   "stock": {
+    "mean_ctoks": 794,
+    "cap_hits": 4,
+    "no_final": 2,
+    "n": 120
+   },
+   "v5_2": {
+    "mean_ctoks": 362,
+    "cap_hits": 3,
+    "no_final": 0,
+    "n": 120
+   }
+  }
+ },
+ "_meta": {
+  "n_records_stock": 480,
+  "n_records_v5_2": 480,
+  "missing_stock": 0,
+  "missing_v5_2": 0,
+  "bootstrap": "paired over prompts, 4000 resamples, numpy default_rng(0)",
+  "std": "ddof=1 over the 3 seeds"
+ }
+}

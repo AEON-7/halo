@@ -1,22 +1,23 @@
-# eval_v5_2: the one eval command for Inkling-Mythic-Create v5.2
+# eval_v5_2: the one eval command for Inkling-Mythic-Create v5.2 (Mythic-Create 4-pillar benchmark)
 
-`bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` sends every request in `jobs/eval_jobs_matched.jsonl` to a vLLM serve of ONE model
-(served name `Inkling-2-Mini`, `--max-model-len 20480`), saves `results/raw/<TAG>_raw.jsonl`, then scores it locally (`score.sh`). Run it on the base model and on ours.
-The request bodies are fixed in the job file, so both models get the same prompts, seeds, sampling and per-suite `max_tokens`.
+`bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` sends every request in `mythic/jobs/trackB_jobs.jsonl` (160 prompts x 3 seeds = 480 requests) to a vLLM serve
+of ONE model (served name `Inkling-2-Mini`, `--max-model-len 20480`), saves `mythic/results/raw/<TAG>_raw.jsonl`, then scores every run locally with deterministic verifiers
+(`mythic/score.sh`). Run it on the base model and on ours; `mythic/src/aggregate_trackB.py <BASE_TAG> <OUR_TAG>` prints the paired scorecard.
+The request bodies are fixed in the job file, so both models get the same prompts, seeds, sampling and per-pillar `max_tokens`. A missing or errored generation counts as a fail.
+None of the 160 prompts is in the training data (0 shared 13-grams; `mythic/results/contam_check_mythic.json`). No prompt contains a formatting crutch such as "no markdown fences".
 
-| Suite | Prompts x seeds | max_tokens | reasoning_effort | Scorer |
+| Pillar | Prompts x seeds | max_tokens | reasoning_effort | Verifier |
 |---|---|---:|---:|---|
-| IFEval | 541 x (1000, 1001, 1002) | 16384 | 0.9 | `text/run_ifeval.py` (lm_eval IFEval checker, answer channel) |
-| GSM8K (100) + MATH-500 (100) | 200 x (1000, 1001, 1002) | 8192 | 0.9 | `text/score.py` + `mathgrade.py` |
-| Tool-call JSON | 76 x (1000, 1001, 1002) | 2048 | 0.0 | `text/run_tooljson.py` (strict `json.loads`, fences fail) |
-| Pathfinder 5-category | 30 x (801, 802, 803) | 16384 | 0.9 | `verifiers/pathfinder_5cat/run_pf.py` (Playwright for HTML5, Python checks) |
-| CadQuery-32 | 32 x (601, 602, 603) | 12288 | 0.9 | `verifiers/cad32_3dprint/run_cad32.py` (CadQuery execute, B-rep + watertight STL + dimension checks) |
-| Complex CAD 12 | 12 x (901, 902, 903) | 16384 | 0.9 | `verifiers/cad_complex/run_complex.py` |
-| direct_eda | 10 x (401-405) | 4096 | 0.0 | `verifiers/direct_eda_test/run_side_by_side.py` |
-| Native CAD/SPICE | 6 x (501-505) | 8192 | 0.0 | `verifiers/native_cad_spice/run_native.py` (CadQuery / ngspice) |
+| P1 interactive HTML5 fractals, generative visuals & playable games | 36 x (801, 802, 803) | 16384 | 0.9 | `src/tasks_p1.py` + `src/html_verify.py`: headless Chrome, 0 console errors, non-blank canvas, reference-image / reference-math checks, input response |
+| P2 executable physics & math simulations | 24 x (801, 802, 803) | 16384 | 0.9 | `src/tasks_p2.py` + `src/py_verify.py`: script runs, analytic and invariant checks, figure + snapshots |
+| P3 agentic tool calls, 60 new schemas in 6 domains, no formatting hints | 60 x (1001, 1002, 1003) | 2048 | 0.0 | `src/tasks_p3.py`: strict = final reply is bare JSON, schema-valid, correct arguments, no thinking block; lenient = any JSON object in the final answer that is the correct schema-valid call |
+| P4 low-latency direct mode: Python unit tests, SVG, SQL / regex / CSV->JSON | 40 x (1101, 1102, 1103) | 2048 | 0.0 | `src/tasks_p4.py`: unit tests, XML geometry, SQLite; also scores whether the model obeyed effort 0 (no thinking block) |
 
-Decode for every request: temperature 0.6, top_p 0.95, `skip_special_tokens: false`. `jobs/build_jobs_matched.py` is not needed to run (the job file is committed);
-`jobs/eval_plan_matched.json` lists the caps and seeds. Dependencies: `requirements_eval.txt`, ngspice, Chromium for Playwright.
+Decode for every request: temperature 0.6, top_p 0.95, `skip_special_tokens: false`. Dependencies: `requirements_eval.txt`, Chromium for Playwright (or `CHROME_PATH`).
 
-`results/` holds the measured run (base and v5.2 generated in the same Modal job, 8x H200, Dec 12 2026): `MATCHED_SCORECARD.md`, `matched_scorecard.json`,
-per-run verdicts `records_compact.jsonl`, text-suite summaries `ab/`, and the raw generations `raw/*.jsonl.gz` (sha256 of the uncompressed files in `raw/SHA256SUMS.uncompressed`).
+`mythic/results/` holds the measured run (base and v5.2 generated in the SAME Modal app run, 8x H200, Dec 13 2026): `MYTHIC_SCORECARD.md` / `mythic_scorecard.json` (also copied to `results/`),
+per-run verdicts `stock/records.jsonl` and `v5_2/records.jsonl`, the raw generations `raw/*.jsonl.gz` (sha256 of the uncompressed files in `raw/SHA256SUMS.uncompressed`), and the Modal run log `modal_eval_meta.jsonl`.
+Reported honestly, including where v5.2 does not win: P2 held-out simulations (-13.0 pts) and P4 non-obedient functional pass (80.0% vs 90.0%).
+
+The earlier 8-suite general-capability harness (IFEval, GSM8K+MATH-500, Pathfinder, CadQuery-32, Complex CAD, Native CAD/SPICE, direct_eda, tool-JSON-76) is kept in this folder as
+`eval_general_sanity.sh` / `README_general_sanity.md` / `results/MATCHED_SCORECARD.md`. It is an internal sanity check and is not what `eval.sh` runs.

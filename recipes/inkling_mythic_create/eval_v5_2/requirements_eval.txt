@@ -16,3 +16,4 @@ lm_eval==0.4.13
 langdetect==1.0.9
 immutabledict==4.3.1
 nltk==3.10.4
+# Mythic-Create 4-pillar benchmark (mythic/): same packages as above; numpy/Pillow/Playwright drive the HTML5 verifiers, no extra dependency.
