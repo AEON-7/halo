@@ -2,7 +2,7 @@
 
 Post-training of `thinkingmachines/Inkling-2-Mini` with Halo, from stock, on one H200.
 Model: https://huggingface.co/AEON-7/Inkling-Mythic-Create · Data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Data-v4 ·
-Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2 (v4: -Eval-v4) · Writeup: `WRITEUP_URL_TBD`
+Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2 (v4: -Eval-v4) · Writeup (public HF Space): `WRITEUP_URL_TBD` · Code: branch `submission-v5_2` of the public fork
 
 ## Pins (everything the judges need to retrain)
 | item | value |
@@ -37,7 +37,9 @@ Generation and mixing code: `datagen/` (`mix_v4/build_mix_v4.py` is the determin
 Decontamination (13-gram, number-masked skeleton, exact 5-shingle Jaccard >= 0.70, canonical SMILES) vs 1,138 held-out items: 0 collisions; MMLU-Pro and IFEval: 0 collisions.
 
 ## Evaluation
-**v5.2 (current):** `eval_v5_2/` is the ONE eval command: `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` (serve with `--max-model-len 20480`). Base and ours were generated in the same Modal job, 3 seeds per suite; results, per-seed std and CIs: [`eval_v5_2/results/MYTHIC_SCORECARD.md`](eval_v5_2/results/MYTHIC_SCORECARD.md) (Mythic-Create 4-pillar benchmark; the earlier 8-suite general run is [`MATCHED_SCORECARD.md`](eval_v5_2/results/MATCHED_SCORECARD.md)). The section below documents the earlier v4 measurement.
+**v5.2 (current):** `eval_v5_2/` is the ONE eval command: `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` (serve with `--max-model-len 20480`). Base and ours were generated in the same Modal job, 3 seeds per suite; results, per-seed std and CIs: [`eval_v5_2/results/MYTHIC_SCORECARD.md`](eval_v5_2/results/MYTHIC_SCORECARD.md) (Mythic-Create 4-pillar benchmark; the earlier 8-suite general run is [`MATCHED_SCORECARD.md`](eval_v5_2/results/MATCHED_SCORECARD.md)). The sections below this one document the earlier v4 work for the record; they are superseded by the v5.2 results above and are not claims about v5.2.
+
+> Historical (v4, superseded): the v4 harness, the 8k-cap GB10 runs and the v4 showcases below used a different setup from the judged v5.2 benchmark and are kept for transparency only.
 
 **v4 (earlier):** `eval/` holds the harness; the ONE command is `bash recipes/inkling_mythic_create/eval/eval.sh <MODEL_URL> <TAG>` against a vLLM serve of the model (see header of `eval.sh`).
 Suites: GSM8K/MATH-500 sample (200 items, 3 seeds), tool-call JSON (76 prompts), IFEval (541), and 437 fresh domain holdouts (`eval_v4`, needs the executor packages in `docs/EVAL_ENV.md`).
@@ -63,10 +65,11 @@ Earlier v2 model on H200 (different mix, 3 seeds x 200): stock 87.83% -> 90.33%.
 ## Layout
 `configs/` as-run Halo configs · `reproduce.sh` · `datagen/` · `eval/` · `showcase/` (side-by-side generations, see its README) · `RUNLOG.md` (as-run log) · `docs/`.
 
-## Curated same-seed showcase
+## Curated same-seed showcase (v4-era, historical)
 [`showcase/curated/SHOWCASE.md`](showcase/curated/SHOWCASE.md): eight 1-to-1 contrast cards (same prompt, same seed, same decode; ours passes, stock fails) with the unselected multi-seed score printed on every card, plus MP4 animations. Selection is disclosed in that file, including the tasks where stock ties or wins.
 
-## Head-to-head feature showcase
+## Head-to-head feature showcase (v4-era, historical)
+The v5.2 reel, comparison boards, live HTML5 apps and STL files are in the public HF Space writeup (see the link at the top); this v4-era suite is kept for the record.
 `showcase/` is a reproducible, machine-checked side-by-side suite of 30 fresh engineering prompts (CadQuery CAD / 3D printing, physics simulations with
 4 solver families, ngspice circuits, PCB layout, RDKit, strict-JSON tool calls), 3 seeds each, stock vs Inkling-Mythic-Create `main`, generated on Modal H200.
 - How to reproduce (no GPU needed when starting from the saved raw generations): [`showcase/REPRODUCE.md`](showcase/REPRODUCE.md)

@@ -8,6 +8,9 @@
 - Reference row (optimization tracks): n/a
 - Best-use tracks: modal, openrouter   <!-- TODO(ÆON): confirm -->
 - Team lead: @AEON-7
+- Writeup (public HF Space, no sign-in): WRITEUP_URL_TBD   <!-- TODO(go-live): same value as writeup in submission.yaml -->
+- X post: X_POST_URL_TBD   <!-- TODO(go-live): same value as finetune.post in submission.yaml -->
+- Checkpoint / data / eval data: https://huggingface.co/AEON-7/Inkling-Mythic-Create (pinned commit in finetune.checkpoint), https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Data-v4, https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2
 - Branch of the public fork that holds the final code: submission-v5_2   <!-- TODO(go-live): the exact branch pushed to AEON-7/halo -->
 
 ## What changed and why
