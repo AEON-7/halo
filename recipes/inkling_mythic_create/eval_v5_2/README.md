@@ -1,12 +1,12 @@
-# eval_v5_2: the one eval command for Inkling-Mythic-Create v5.2 (Mythic-Create 4-pillar benchmark)
+# eval_v5_2: the one eval command for Inkling-Mythic-Create v5.2 (Mythic-Create 4-area benchmark (earlier benchmark))
 
 `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` sends every request in `mythic/jobs/trackB_jobs.jsonl` (160 prompts x 3 seeds = 480 requests) to a vLLM serve
 of ONE model (served name `Inkling-2-Mini`, `--max-model-len 20480`), saves `mythic/results/raw/<TAG>_raw.jsonl`, then scores every run locally with deterministic verifiers
 (`mythic/score.sh`). Run it on the base model and on ours; `mythic/src/aggregate_trackB.py <BASE_TAG> <OUR_TAG>` prints the paired scorecard.
-The request bodies are fixed in the job file, so both models get the same prompts, seeds, sampling and per-pillar `max_tokens`. A missing or errored generation counts as a fail.
+The request bodies are fixed in the job file, so both models get the same prompts, seeds, sampling and per-area `max_tokens`. A missing or errored generation counts as a fail.
 None of the 160 prompts is in the training data (0 shared 13-grams; `mythic/results/contam_check_mythic.json`). No prompt contains a formatting crutch such as "no markdown fences".
 
-| Pillar | Prompts x seeds | max_tokens | reasoning_effort | Verifier |
+| Area | Prompts x seeds | max_tokens | reasoning_effort | Verifier |
 |---|---|---:|---:|---|
 | Interactive HTML5 Apps & Games: fractals, generative visuals, playable games | 36 x (801, 802, 803) | 16384 | 0.9 | `src/tasks_p1.py` + `src/html_verify.py`: headless Chrome, 0 console errors, non-blank canvas, reference-image / reference-math checks, input response |
 | Executable Physics Simulations (physics & math) | 24 x (801, 802, 803) | 16384 | 0.9 | `src/tasks_p2.py` + `src/py_verify.py`: script runs, analytic and invariant checks, figure + snapshots |

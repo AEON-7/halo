@@ -37,7 +37,7 @@ Generation and mixing code: `datagen/` (`mix_v4/build_mix_v4.py` is the determin
 Decontamination (13-gram, number-masked skeleton, exact 5-shingle Jaccard >= 0.70, canonical SMILES) vs 1,138 held-out items: 0 collisions; MMLU-Pro and IFEval: 0 collisions.
 
 ## Evaluation
-**v5.2 (current):** `eval_v5_2/` is the ONE eval command: `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` (serve with `--max-model-len 20480`). Base and ours were generated in the same Modal job, 3 seeds per suite; results, per-seed std and CIs: [`eval_v5_2/results/MYTHIC_SCORECARD.md`](eval_v5_2/results/MYTHIC_SCORECARD.md) (Mythic-Create 4-pillar benchmark; the earlier 8-suite general run is [`MATCHED_SCORECARD.md`](eval_v5_2/results/MATCHED_SCORECARD.md)). The sections below this one document the earlier v4 work for the record; they are superseded by the v5.2 results above and are not claims about v5.2.
+**v5.2 (current):** `eval_v5_2/` is the ONE eval command: `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` (serve with `--max-model-len 20480`). Base and ours were generated in the same Modal job, 3 seeds per suite; results, per-seed std and CIs: [`eval_v5_2/results/MYTHIC_SCORECARD.md`](eval_v5_2/results/MYTHIC_SCORECARD.md) (Mythic-Create 4-area benchmark (earlier benchmark); the earlier 8-suite general run is [`MATCHED_SCORECARD.md`](eval_v5_2/results/MATCHED_SCORECARD.md)). The sections below this one document the earlier v4 work for the record; they are superseded by the v5.2 results above and are not claims about v5.2.
 
 > Historical (v4, superseded): the v4 harness, the 8k-cap GB10 runs and the v4 showcases below used a different setup from the judged v5.2 benchmark and are kept for transparency only.
 

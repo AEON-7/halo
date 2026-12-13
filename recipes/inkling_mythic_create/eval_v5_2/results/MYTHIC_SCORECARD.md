@@ -4,7 +4,7 @@ Same Modal H200 app run, same job file, vLLM v0.35.0, --max-model-len 20480, T 0
 
 | Metric | Stock | v5.2 | Delta pts [95% CI] |
 |---|---|---|---|
-| All 4 pillars pooled (160 prompts x 3 seeds = 480 runs/model; Direct Mode counts only when obeyed AND correct) | 19.4 +/- 1.1% (93/480) | 68.5 +/- 0.4% (329/480) | +49.2 [+41.7, +56.9] |
+| All 4 areas pooled (160 prompts x 3 seeds = 480 runs/model; Direct Mode counts only when obeyed AND correct) | 19.4 +/- 1.1% (93/480) | 68.5 +/- 0.4% (329/480) | +49.2 [+41.7, +56.9] |
 | Interactive HTML5 Apps & Games (36 prompts) | 44.4 +/- 7.3% (48/108) | 56.5 +/- 4.2% (61/108) | +12.0 [+0.9, +25.0] |
 | Interactive HTML5 - 24 new held-out tasks | 48.6 +/- 12.0% (35/72) | 58.3 +/- 4.2% (42/72) | +9.7 [-4.2, +26.4] |
 | Interactive HTML5 - new generative visuals & fractals (16) | 47.9 +/- 18.0% (23/48) | 58.3 +/- 3.6% (28/48) | +10.4 [-6.2, +29.2] |
@@ -30,11 +30,11 @@ Same Modal H200 app run, same job file, vLLM v0.35.0, --max-model-len 20480, T 0
 | Unseen Tool-Call JSON - domain lab (10), strict | 0.0 +/- 0.0% (0/30) | 93.3 +/- 5.8% (28/30) | +93.3 [+83.3, +100.0] |
 | Unseen Tool-Call JSON - domain data (10), strict | 0.0 +/- 0.0% (0/30) | 63.3 +/- 5.8% (19/30) | +63.3 [+36.7, +86.7] |
 | Unseen Tool-Call JSON - domain ops (10), strict | 0.0 +/- 0.0% (0/30) | 43.3 +/- 11.6% (13/30) | +43.3 [+20.0, +66.7] |
-| All 4 pillars pooled, Direct Mode counted by functional pass ignoring obedience (earlier headline definition; not the headline) | 41.9 +/- 0.6% (201/480) | 68.5 +/- 0.4% (329/480) | +26.7 [+18.8, +34.4] |
+| All 4 areas pooled, Direct Mode counted by functional pass ignoring obedience (earlier headline definition; not the headline) | 41.9 +/- 0.6% (201/480) | 68.5 +/- 0.4% (329/480) | +26.7 [+18.8, +34.4] |
 
 ## Tokens and caps
 
-| Pillar | Stock mean tokens | Stock cap hits | v5.2 mean tokens | v5.2 cap hits |
+| Area | Stock mean tokens | Stock cap hits | v5.2 mean tokens | v5.2 cap hits |
 |---|---|---|---|---|
 | p1_html | 12989 | 40/108 | 10143 | 19/108 |
 | p2_sim | 10355 | 20/72 | 9221 | 14/72 |

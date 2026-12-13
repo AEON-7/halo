@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""score_trackB.py --raw RAW.jsonl --tag TAG [--workers 6] : deterministic local scoring of every Track B run (pillars 1-4). Writes
-results/<tag>/<pillar>/<id>/s<seed>/{response.json,answer.txt,artifact.*,record.json} and results/<tag>/records.jsonl. A missing / errored
+"""score_trackB.py --raw RAW.jsonl --tag TAG [--workers 6] : deterministic local scoring of every Track B run (areas 1-4). Writes
+results/<tag>/<area>/<id>/s<seed>/{response.json,answer.txt,artifact.*,record.json} and results/<tag>/records.jsonl. A missing / errored
 generation is scored as a fail (never dropped)."""
 import argparse, json, os, re, sys, traceback, concurrent.futures as cf, multiprocessing as mp
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); sys.path.insert(0, HERE)
@@ -25,7 +25,7 @@ def process(job, rec, d):
     think, final, has_final = split(rec.get("raw", ""))
     open(os.path.join(d, "answer.txt"), "w").write(final)
     kind = "html" if job["bench"] == "p1_html" else "py"
-    out = dict(pillar=job["bench"], id=job["id"], seed=job["seed"], finish=rec.get("finish"), ctoks=rec.get("ctoks"), has_final=has_final)
+    out = dict(area=job["bench"], id=job["id"], seed=job["seed"], finish=rec.get("finish"), ctoks=rec.get("ctoks"), has_final=has_final)
     if rec.get("finish") in (None, "error"): out.update(stage="generation", checks=[dict(name="generation", ok=False, value=str(rec.get("error", "missing"))[:150])])
     elif not has_final or not final: out.update(stage="no_final", checks=[dict(name="final answer channel present", ok=False, value=f"finish={rec.get('finish')}")])
     else:
@@ -44,10 +44,10 @@ def process(job, rec, d):
     return out
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--raw", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--workers", type=int, default=6)
-    ap.add_argument("--jobs", default=os.path.join(ROOT, "jobs", "trackB_jobs.jsonl")); ap.add_argument("--results", default=os.path.join(ROOT, "results")); ap.add_argument("--pillars", default="p1_html,p2_sim,p3_tool,p4_direct")
+    ap.add_argument("--jobs", default=os.path.join(ROOT, "jobs", "trackB_jobs.jsonl")); ap.add_argument("--results", default=os.path.join(ROOT, "results")); ap.add_argument("--areas", default="p1_html,p2_sim,p3_tool,p4_direct")
     a = ap.parse_args()
     import tasks_p3, tasks_p4
-    jobs = [json.loads(l) for l in open(a.jobs)]; jobs = [j for j in jobs if j["bench"] in a.pillars.split(",")]
+    jobs = [json.loads(l) for l in open(a.jobs)]; jobs = [j for j in jobs if j["bench"] in a.areas.split(",")]
     R = {}
     for l in open(a.raw):
         r = json.loads(l)
@@ -62,10 +62,10 @@ def main():
         if j["bench"] in ("p3_tool", "p4_direct"):
             os.makedirs(d, exist_ok=True); json.dump(rec, open(os.path.join(d, "response.json"), "w"))
             sc = (tasks_p3.score(T3[j["id"]], rec) if j["bench"] == "p3_tool" else tasks_p4.score(T4[j["id"]], rec))
-            out = dict(pillar=j["bench"], id=j["id"], seed=j["seed"], **sc); out["pass"] = sc["strict_pass"] if j["bench"] == "p3_tool" else sc["task_pass"]
+            out = dict(area=j["bench"], id=j["id"], seed=j["seed"], **sc); out["pass"] = sc["strict_pass"] if j["bench"] == "p3_tool" else sc["task_pass"]
             json.dump(out, open(os.path.join(d, "record.json"), "w"), indent=1); recs.append(out)
         else: heavy.append((j, rec, d))
-    print(f"[{a.tag}] light pillars scored: {len(recs)}; heavy to verify: {len(heavy)}; missing generations: {miss}", flush=True)
+    print(f"[{a.tag}] light areas scored: {len(recs)}; heavy to verify: {len(heavy)}; missing generations: {miss}", flush=True)
     heavy.sort(key=lambda x: x[0]["bench"] != "p1_html")
     with cf.ProcessPoolExecutor(a.workers, mp_context=mp.get_context("spawn")) as pp:
         fut = {pp.submit(process, j, rec, d): j for j, rec, d in heavy}
@@ -76,8 +76,8 @@ def main():
                 print(f"[{a.tag}] {j['id']} s{j['seed']}: {'PASS' if r['pass'] else 'FAIL'} ({r['check_frac']:.2f}) {bad[:2]}", flush=True)
             except Exception:
                 print("PROC FAIL", j["job_id"], traceback.format_exc()[-400:], flush=True)
-                recs.append(dict(pillar=j["bench"], id=j["id"], seed=j["seed"], stage="proc_fail", checks=[], **{"pass": False}))
+                recs.append(dict(area=j["bench"], id=j["id"], seed=j["seed"], stage="proc_fail", checks=[], **{"pass": False}))
     with open(os.path.join(root, "records.jsonl"), "w") as f:
-        for r in sorted(recs, key=lambda r: (r["pillar"], r["id"], r["seed"])): f.write(json.dumps(r) + "\n")
+        for r in sorted(recs, key=lambda r: (r["area"], r["id"], r["seed"])): f.write(json.dumps(r) + "\n")
     print(json.dumps(dict(tag=a.tag, n=len(recs), expected=len(jobs), missing=miss, passed=sum(bool(r["pass"]) for r in recs))))
 if __name__ == "__main__": main()

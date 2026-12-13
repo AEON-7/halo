@@ -1,5 +1,5 @@
 #!/bin/bash
-# LEGACY 8-suite general-capability harness (kept for reference; the judged one-command eval is eval.sh = Mythic-Create 4-pillar benchmark). Usage: bash recipes/inkling_mythic_create/eval_v5_2/eval_general_sanity.sh <MODEL_URL> <TAG>
+# LEGACY 8-suite general-capability harness (kept for reference; the judged one-command eval is eval.sh = Mythic-Create 4-area benchmark (earlier benchmark)). Usage: bash recipes/inkling_mythic_create/eval_v5_2/eval_general_sanity.sh <MODEL_URL> <TAG>
 # Scores whatever model is served at MODEL_URL (OpenAI-compatible vLLM /v1 endpoint, served model name "Inkling-2-Mini").
 # Run it once against the base model and once against ours, on the same serve settings:
 #   base: thinkingmachines/Inkling-2-Mini        ours: AEON-7/Inkling-Mythic-Create (main = v5.2)

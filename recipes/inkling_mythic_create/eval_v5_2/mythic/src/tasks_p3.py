@@ -1,4 +1,4 @@
-"""Pillar 3 (Mythic-Create eval v5.2): 60 NEW held-out agentic tool-calling prompts (6 domains x 10), reasoning_effort 0.0, 2048 cap.
+"""Area 3 (Mythic-Create eval v5.2): 60 NEW held-out agentic tool-calling prompts (6 domains x 10), reasoning_effort 0.0, 2048 cap.
 No formatting crutches: the system prompt states the call format once, as a real agent runtime does; nothing about fences, prose or thinking.
 Strict pass = no thinking block, the final reply parses with json.loads as-is, correct tool, full JSON-Schema validity, exact semantic argument checks."""
 import json, re, math

@@ -1,6 +1,6 @@
 """gen_client.py URL TAG [CONC] : send every request body in jobs/trackB_jobs.jsonl to an OpenAI-compatible endpoint and save
 results/raw/TAG_raw.jsonl (one row per job: raw text incl. special tokens, finish_reason, token counts). Request bodies are used verbatim, so
-temperature 0.6, top_p 0.95, seeds, reasoning_effort and the per-pillar max_tokens are identical for the base model and ours. Resumable."""
+temperature 0.6, top_p 0.95, seeds, reasoning_effort and the per-area max_tokens are identical for the base model and ours. Resumable."""
 import json, os, sys, time, threading, urllib.request, concurrent.futures as cf
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 URL, TAG = sys.argv[1].rstrip("/"), sys.argv[2]; CONC = int(sys.argv[3]) if len(sys.argv) > 3 else int(os.environ.get("CONC", "128"))

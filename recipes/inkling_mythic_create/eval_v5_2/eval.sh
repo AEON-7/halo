@@ -1,6 +1,6 @@
 #!/bin/bash
 # THE ONE EVAL COMMAND (finetune.eval_command):  bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>
-# Mythic-Create eval v5.2: a frozen, held-out, 4-pillar benchmark of the capabilities v5.2 adds (160 prompts x 3 seeds = 480 requests per model):
+# Mythic-Create eval v5.2: a frozen, held-out, 4-area benchmark of the capabilities v5.2 adds (160 prompts x 3 seeds = 480 requests per model):
 #   P1 interactive HTML5 fractals, generative visuals & playable games  36 prompts x seeds 801-803 @16384, reasoning_effort 0.9  (headless Chrome checks)
 #   P2 executable physics & math simulations                           24 prompts x seeds 801-803 @16384, reasoning_effort 0.9  (analytic / invariant checks)
 #   P3 agentic tool calls on 60 new schemas, no formatting hints        60 prompts x seeds 1001-1003 @2048, reasoning_effort 0.0 (json.loads + JSON Schema + argument checks)

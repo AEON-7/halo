@@ -1,6 +1,6 @@
 {
- "overall_4pillar": {
-  "label": "All 4 pillars pooled (160 prompts x 3 seeds = 480 runs/model; Direct Mode counts only when obeyed AND correct)",
+ "overall_4area": {
+  "label": "All 4 areas pooled (160 prompts x 3 seeds = 480 runs/model; Direct Mode counts only when obeyed AND correct)",
   "n_prompts": 160,
   "n_runs_base": 480,
   "n_runs_tuned": 480,
@@ -702,7 +702,7 @@
   ]
  },
  "overall_functional_pass": {
-  "label": "All 4 pillars pooled, Direct Mode counted by functional pass ignoring obedience (earlier headline definition; not the headline)",
+  "label": "All 4 areas pooled, Direct Mode counted by functional pass ignoring obedience (earlier headline definition; not the headline)",
   "n_prompts": 160,
   "n_runs_base": 480,
   "n_runs_tuned": 480,

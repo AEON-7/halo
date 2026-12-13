@@ -1,4 +1,4 @@
-"""Pillar 2 (Mythic-Create eval v5.2): 18 NEW held-out executable physics / math simulation tasks with analytic or high-precision references.
+"""Area 2 (Mythic-Create eval v5.2): 18 NEW held-out executable physics / math simulation tasks with analytic or high-precision references.
 Frozen before inference. The 6 reused Pathfinder physics tasks (p1..p6) are verified by py_verify.py (unchanged checks)."""
 import json, math, os, sys, subprocess
 import numpy as np

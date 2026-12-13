@@ -42,6 +42,6 @@ vllm serve <MODEL> --served-model-name Inkling-2-Mini --tensor-parallel-size 1 -
 pip install -r recipes/inkling_mythic_create/eval_v5_2/requirements_eval.txt && python -m playwright install --with-deps chromium   # + ngspice
 bash recipes/inkling_mythic_create/eval_v5_2/eval.sh http://127.0.0.1:8000 stock     # once on thinkingmachines/Inkling-2-Mini
 bash recipes/inkling_mythic_create/eval_v5_2/eval.sh http://127.0.0.1:8000 ours      # once on AEON-7/Inkling-Mythic-Create
-python3 recipes/inkling_mythic_create/eval_v5_2/mythic/src/aggregate_trackB.py stock ours   # paired scorecard (Mythic-Create 4-pillar benchmark)
+python3 recipes/inkling_mythic_create/eval_v5_2/mythic/src/aggregate_trackB.py stock ours   # paired scorecard (Mythic-Create 4-area benchmark (earlier benchmark))
 ```
 To re-score the saved generations without a GPU: `gunzip -k eval_v5_2/mythic/results/raw/*.gz`, then `bash eval_v5_2/mythic/score.sh stock` and `bash eval_v5_2/mythic/score.sh v5_2`, then `python3 eval_v5_2/mythic/src/aggregate_trackB.py stock v5_2`. The earlier 8-suite general harness is `eval_v5_2/eval_general_sanity.sh` (not part of the eval command).

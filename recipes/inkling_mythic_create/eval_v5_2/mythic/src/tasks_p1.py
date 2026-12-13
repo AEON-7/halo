@@ -1,4 +1,4 @@
-"""Pillar 1 (Mythic-Create eval v5.2): 24 NEW held-out interactive HTML5 tasks + deterministic headless-Chrome checks.
+"""Area 1 (Mythic-Create eval v5.2): 24 NEW held-out interactive HTML5 tasks + deterministic headless-Chrome checks.
 Frozen before inference. The 12 reused Pathfinder fractal/game tasks are verified by html_verify.py (unchanged)."""
 import math, json, random
 import html_verify as HV

@@ -1,4 +1,4 @@
-"""Pillar 4 (Mythic-Create eval v5.2): 40 NEW low-latency direct-mode tasks (reasoning_effort 0.0, 2048 cap):
+"""Area 4 (Mythic-Create eval v5.2): 40 NEW low-latency direct-mode tasks (reasoning_effort 0.0, 2048 cap):
 20 Python functions (unit tests), 10 SVG drawings (XML + geometry assertions), 10 data tasks (SQLite queries, regex helpers, CSV -> JSON).
 Two metrics per run: direct_mode_obedience (final answer via <|content_text|> with no <|content_thinking|> block) and direct_mode_task_pass
 (the deterministic verifier passes on the final answer channel, whatever the mode)."""

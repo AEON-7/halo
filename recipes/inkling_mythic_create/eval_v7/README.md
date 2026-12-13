@@ -34,7 +34,7 @@ Not part of the eval command. The same 120 frozen B2-B4 prompts x seeds 2001-200
 
 ## Integrity
 - `FROZEN_MANIFEST.json`: SHA-256 of the prompts, jobs, Modal script, contamination check and every scorer, written before generation; the copies here are byte-identical to it.
-- `contam_check.json`: 0 of 190 prompts share a 13-gram with the training data (SFT, SMPO, GRPO), the earlier 4-pillar eval, the 300-prompt discovery sweep or the offline Eval v6 prompts.
+- `contam_check.json`: 0 of 190 prompts share a 13-gram with the training data (SFT, SMPO, GRPO), the earlier 4-area eval (earlier benchmark), the 300-prompt discovery sweep or the offline Eval v6 prompts.
 - Self-test: valid fixtures 190/190 pass, broken fixtures 0/380 pass; 40 HTML rows re-scored twice, 0 mismatches.
 - `results/raw/`: raw generations of the measured run (gzip; uncompressed sha256 in `SHA256SUMS.uncompressed`). `results/scores_*.jsonl`: per-run verdicts. `summary.json`: the aggregate (`python3 aggregate_dir.py` reproduces it).
 - `run_score.py` runs the frozen `src/score.py` unchanged; it only points the verifier at a Chrome/Chromium binary.
