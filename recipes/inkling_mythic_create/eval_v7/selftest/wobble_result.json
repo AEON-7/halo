@@ -1,0 +1,37 @@
+{
+ "n_rows": 40,
+ "ids": [
+  "e01_coulomb",
+  "e05_joule_heating",
+  "e09_crane_power",
+  "e13_venturi",
+  "e17_solar_sail",
+  "e21_michaelis_menten",
+  "e25_arrhenius",
+  "e29_shaft_torsion",
+  "e33_adc_quantizer",
+  "e37_parallax",
+  "h01_lunar_lander",
+  "h04_paddle_duel",
+  "h07_bubble_shooter",
+  "h10_minesweeper",
+  "h13_ice_fishing",
+  "h16_dots_and_boxes",
+  "h19_asteroid_miner",
+  "h22_paper_toss",
+  "h25_dungeon_steps",
+  "h28_conveyor_sort"
+ ],
+ "runs": {
+  "w1": {
+   "rows": 40,
+   "mismatches_vs_r1": []
+  },
+  "w2": {
+   "rows": 40,
+   "mismatches_vs_r1": []
+  }
+ },
+ "wobble": 0,
+ "ok": true
+}

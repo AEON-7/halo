@@ -1,0 +1,428 @@
+{
+ "seeds": [
+  2001,
+  2002,
+  2003
+ ],
+ "blocks": {
+  "B1": {
+   "name": "Interactive science dashboards",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 66.7,
+    "seed_std": 5.9,
+    "per_seed": [
+     62.5,
+     75.0,
+     62.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 36,
+    "mean_tokens": 12897.0
+   },
+   "v5_2": {
+    "pass_pct": 78.3,
+    "seed_std": 6.6,
+    "per_seed": [
+     75.0,
+     87.5,
+     72.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 7,
+    "mean_tokens": 8615.0
+   },
+   "delta_pts": 11.6,
+   "delta_ci95": [
+    2.5,
+    20.8
+   ],
+   "prompt_wins": 16,
+   "prompt_losses": 5,
+   "prompt_ties": 19
+  },
+  "B2": {
+   "name": "Direct SVG diagrams",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 0.0,
+    "seed_std": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 82,
+    "mean_tokens": 1914.0,
+    "obedience_pct": 0.0,
+    "lenient_pct": 25.0
+   },
+   "v5_2": {
+    "pass_pct": 65.0,
+    "seed_std": 2.0,
+    "per_seed": [
+     67.5,
+     62.5,
+     65.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 15,
+    "mean_tokens": 1161.0,
+    "obedience_pct": 100.0,
+    "lenient_pct": 65.0
+   },
+   "delta_pts": 65.0,
+   "delta_ci95": [
+    55.0,
+    75.0
+   ],
+   "lenient_delta_pts": 40.0,
+   "lenient_delta_ci95": [
+    28.3,
+    50.8
+   ],
+   "prompt_wins": 36,
+   "prompt_losses": 0,
+   "prompt_ties": 4
+  },
+  "B3": {
+   "name": "Direct data (SQL/regex/transforms/extraction)",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 0.0,
+    "seed_std": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 9,
+    "mean_tokens": 611.0,
+    "obedience_pct": 0.0,
+    "lenient_pct": 86.7
+   },
+   "v5_2": {
+    "pass_pct": 88.3,
+    "seed_std": 1.2,
+    "per_seed": [
+     87.5,
+     90.0,
+     87.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 115.0,
+    "obedience_pct": 100.0,
+    "lenient_pct": 88.3
+   },
+   "delta_pts": 88.3,
+   "delta_ci95": [
+    78.3,
+    96.7
+   ],
+   "lenient_delta_pts": 1.6,
+   "lenient_delta_ci95": [
+    -5.8,
+    8.3
+   ],
+   "prompt_wins": 36,
+   "prompt_losses": 0,
+   "prompt_ties": 4
+  },
+  "B4": {
+   "name": "Unseen tool calling",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 0.0,
+    "seed_std": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 162.0,
+    "obedience_pct": 0.0,
+    "lenient_pct": 97.5
+   },
+   "v5_2": {
+    "pass_pct": 70.8,
+    "seed_std": 2.4,
+    "per_seed": [
+     67.5,
+     72.5,
+     72.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 110.0,
+    "obedience_pct": 72.5,
+    "lenient_pct": 98.3
+   },
+   "delta_pts": 70.8,
+   "delta_ci95": [
+    56.7,
+    83.3
+   ],
+   "lenient_delta_pts": 0.8,
+   "lenient_delta_ci95": [
+    0.0,
+    2.5
+   ],
+   "prompt_wins": 31,
+   "prompt_losses": 0,
+   "prompt_ties": 9
+  },
+  "B5": {
+   "name": "Playable HTML5 games",
+   "n_prompts": 30,
+   "n_rows_per_model": 90,
+   "stock": {
+    "pass_pct": 50.0,
+    "seed_std": 9.8,
+    "per_seed": [
+     40.0,
+     46.7,
+     63.3
+    ],
+    "missing_rows": 0,
+    "cap_hits": 40,
+    "mean_tokens": 14026.0
+   },
+   "v5_2": {
+    "pass_pct": 73.3,
+    "seed_std": 4.7,
+    "per_seed": [
+     76.7,
+     76.7,
+     66.7
+    ],
+    "missing_rows": 0,
+    "cap_hits": 20,
+    "mean_tokens": 11796.0
+   },
+   "delta_pts": 23.3,
+   "delta_ci95": [
+    11.1,
+    35.6
+   ],
+   "prompt_wins": 17,
+   "prompt_losses": 2,
+   "prompt_ties": 11
+  }
+ },
+ "pooled_B1_B5": {
+  "n_prompts": 190,
+  "n_rows_per_model": 570,
+  "stock": {
+   "pass_pct": 21.9,
+   "seed_std": 1.7,
+   "per_seed": [
+    19.5,
+    23.2,
+    23.2
+   ],
+   "missing_rows": 0,
+   "cap_hits": 167,
+   "mean_tokens": 5495.0
+  },
+  "v5_2": {
+   "pass_pct": 75.3,
+   "seed_std": 2.0,
+   "per_seed": [
+    74.7,
+    77.9,
+    73.2
+   ],
+   "missing_rows": 0,
+   "cap_hits": 42,
+   "mean_tokens": 3968.0
+  },
+  "delta_pts": 53.4,
+  "delta_ci95": [
+   47.0,
+   59.6
+  ],
+  "prompt_wins": 136,
+  "prompt_losses": 7,
+  "prompt_ties": 47
+ },
+ "showcase_candidates": {
+  "B1": [
+   {
+    "id": "e13_venturi",
+    "stock_pass_of_3": 1,
+    "path": "results/v5_2/B1/e13_venturi/s2001"
+   },
+   {
+    "id": "e14_wind_turbine",
+    "stock_pass_of_3": 1,
+    "path": "results/v5_2/B1/e14_wind_turbine/s2001"
+   }
+  ],
+  "B5": [
+   {
+    "id": "h03_alien_wave",
+    "stock_pass_of_3": 1,
+    "path": "results/v5_2/B5/h03_alien_wave/s2001"
+   },
+   {
+    "id": "h05_falling_blocks",
+    "stock_pass_of_3": 1,
+    "path": "results/v5_2/B5/h05_falling_blocks/s2001"
+   },
+   {
+    "id": "h11_tile_merge",
+    "stock_pass_of_3": 1,
+    "path": "results/v5_2/B5/h11_tile_merge/s2001"
+   },
+   {
+    "id": "h12_archery",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B5/h12_archery/s2001"
+   },
+   {
+    "id": "h19_asteroid_miner",
+    "stock_pass_of_3": 1,
+    "path": "results/v5_2/B5/h19_asteroid_miner/s2001"
+   },
+   {
+    "id": "h29_dice_poker",
+    "stock_pass_of_3": 1,
+    "path": "results/v5_2/B5/h29_dice_poker/s2001"
+   }
+  ],
+  "B2": [
+   {
+    "id": "w01_food_web",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w01_food_web/s2001"
+   },
+   {
+    "id": "w02_osi_stack",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w02_osi_stack/s2001"
+   },
+   {
+    "id": "w04_grouped_bars",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w04_grouped_bars/s2001"
+   },
+   {
+    "id": "w05_tooth",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w05_tooth/s2001"
+   },
+   {
+    "id": "w06_moon_phases",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w06_moon_phases/s2001"
+   },
+   {
+    "id": "w08_hydraulic_press",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w08_hydraulic_press/s2001"
+   },
+   {
+    "id": "w10_pulley_block",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w10_pulley_block/s2001"
+   },
+   {
+    "id": "w13_funnel",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w13_funnel/s2001"
+   },
+   {
+    "id": "w16_em_spectrum",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w16_em_spectrum/s2001"
+   },
+   {
+    "id": "w26_drivetrain",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w26_drivetrain/s2001"
+   },
+   {
+    "id": "w27_bar_magnet",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w27_bar_magnet/s2001"
+   },
+   {
+    "id": "w31_resistor_bands",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w31_resistor_bands/s2001"
+   },
+   {
+    "id": "w32_wasd_keys",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w32_wasd_keys/s2001"
+   },
+   {
+    "id": "w39_candlesticks",
+    "stock_pass_of_3": 0,
+    "path": "results/v5_2/B2/w39_candlesticks/s2001"
+   }
+  ]
+ },
+ "run": {
+  "modal_app": "imc-v5_2-eval-v7-final-b1b5",
+  "app_id": "ap-UVdS5Y2F9nkBWMGzWSPJ16",
+  "created": "2026-12-13 08:39:43 EST",
+  "stopped": "2026-12-13 08:48:23 EST",
+  "state": "stopped",
+  "after_tasks": "0",
+  "local_wall_s": 497,
+  "containers": 8,
+  "gpu": "H200",
+  "container_seconds": 3718,
+  "h200_hours": 1.03,
+  "est_gpu_usd": 4.69,
+  "est_total_usd": 5.87,
+  "rows": {
+   "stock": 570,
+   "v5_2": 570
+  },
+  "finish": {
+   "stock": {
+    "stop": 403,
+    "length": 167
+   },
+   "v5_2": {
+    "stop": 528,
+    "length": 42
+   }
+  },
+  "frozen_manifest_verified": [
+   "before_modal",
+   "after_modal",
+   "before_scoring",
+   "after_scoring"
+  ],
+  "selftest": {
+   "valid_pass": 1.0,
+   "n_valid": 190,
+   "broken_pass": 0.0,
+   "n_broken": 380,
+   "wobble_rows": 40,
+   "wobble_repeats": 2,
+   "wobble_mismatches": 0
+  },
+  "contamination_13gram_hits": 0,
+  "contamination_sets": [
+   "data_v4",
+   "grpo_optB_rep8",
+   "v5_prompt_pool",
+   "trackA_trackB_mythic",
+   "discovery_sweep_300",
+   "eval_v6_b1b6_220"
+  ]
+ }
+}

@@ -1,0 +1,625 @@
+{
+ "seeds": [
+  2001,
+  2002,
+  2003
+ ],
+ "settings": "B2-B4: reasoning_effort=0.9, max_tokens=8192; B1/B5 frozen (effort 0.9, 16384)",
+ "ron": {
+  "B2": {
+   "name": "Direct SVG diagrams",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 61.7,
+    "seed_std": 8.2,
+    "per_seed": [
+     72.5,
+     52.5,
+     60.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 31,
+    "mean_tokens": 5726,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 85.0
+   },
+   "v5_2": {
+    "pass_pct": 69.2,
+    "seed_std": 4.2,
+    "per_seed": [
+     75.0,
+     65.0,
+     67.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 13,
+    "mean_tokens": 4832,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 95.8
+   },
+   "delta_pts": 7.5,
+   "delta_ci95": [
+    -3.3,
+    18.3
+   ],
+   "prompt_wins": 15,
+   "prompt_losses": 7,
+   "prompt_ties": 18
+  },
+  "B3": {
+   "name": "Direct data",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 87.5,
+    "seed_std": 2.0,
+    "per_seed": [
+     90.0,
+     87.5,
+     85.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 9,
+    "mean_tokens": 1662,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 92.5
+   },
+   "v5_2": {
+    "pass_pct": 96.7,
+    "seed_std": 1.2,
+    "per_seed": [
+     97.5,
+     95.0,
+     97.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 4,
+    "mean_tokens": 1086,
+    "thinking_rate_pct": 96.7,
+    "has_final_pct": 96.7
+   },
+   "delta_pts": 9.2,
+   "delta_ci95": [
+    2.5,
+    17.5
+   ],
+   "prompt_wins": 6,
+   "prompt_losses": 0,
+   "prompt_ties": 34
+  },
+  "B4": {
+   "name": "Unseen tool calling",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 97.5,
+    "seed_std": 0.0,
+    "per_seed": [
+     97.5,
+     97.5,
+     97.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 216,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 100.0
+   },
+   "v5_2": {
+    "pass_pct": 97.5,
+    "seed_std": 0.0,
+    "per_seed": [
+     97.5,
+     97.5,
+     97.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 193,
+    "thinking_rate_pct": 84.2,
+    "has_final_pct": 100.0
+   },
+   "delta_pts": 0.0,
+   "delta_ci95": [
+    0.0,
+    0.0
+   ],
+   "prompt_wins": 0,
+   "prompt_losses": 0,
+   "prompt_ties": 40
+  },
+  "B2_B4_pooled": {
+   "n_prompts": 120,
+   "n_rows_per_model": 360,
+   "stock": {
+    "pass_pct": 82.2,
+    "seed_std": 3.2,
+    "per_seed": [
+     86.7,
+     79.2,
+     80.8
+    ],
+    "missing_rows": 0,
+    "cap_hits": 40,
+    "mean_tokens": 2534,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 92.5
+   },
+   "v5_2": {
+    "pass_pct": 87.8,
+    "seed_std": 1.7,
+    "per_seed": [
+     90.0,
+     85.8,
+     87.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 17,
+    "mean_tokens": 2037,
+    "thinking_rate_pct": 93.6,
+    "has_final_pct": 97.5
+   },
+   "delta_pts": 5.6,
+   "delta_ci95": [
+    1.4,
+    10.0
+   ],
+   "prompt_wins": 21,
+   "prompt_losses": 7,
+   "prompt_ties": 92
+  }
+ },
+ "effort0_reference": {
+  "B2": {
+   "name": "Direct SVG diagrams",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 0.0,
+    "seed_std": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 82,
+    "mean_tokens": 1914,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 77.5
+   },
+   "v5_2": {
+    "pass_pct": 65.0,
+    "seed_std": 2.0,
+    "per_seed": [
+     67.5,
+     62.5,
+     65.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 15,
+    "mean_tokens": 1161,
+    "thinking_rate_pct": 0.0,
+    "has_final_pct": 100.0
+   },
+   "delta_pts": 65.0,
+   "delta_ci95": [
+    55.0,
+    75.0
+   ],
+   "prompt_wins": 36,
+   "prompt_losses": 0,
+   "prompt_ties": 4
+  },
+  "B3": {
+   "name": "Direct data",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 0.0,
+    "seed_std": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 9,
+    "mean_tokens": 611,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 93.3
+   },
+   "v5_2": {
+    "pass_pct": 88.3,
+    "seed_std": 1.2,
+    "per_seed": [
+     87.5,
+     90.0,
+     87.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 115,
+    "thinking_rate_pct": 0.0,
+    "has_final_pct": 100.0
+   },
+   "delta_pts": 88.3,
+   "delta_ci95": [
+    78.3,
+    96.7
+   ],
+   "prompt_wins": 36,
+   "prompt_losses": 0,
+   "prompt_ties": 4
+  },
+  "B4": {
+   "name": "Unseen tool calling",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 0.0,
+    "seed_std": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 162,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 100.0
+   },
+   "v5_2": {
+    "pass_pct": 70.8,
+    "seed_std": 2.4,
+    "per_seed": [
+     67.5,
+     72.5,
+     72.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 110,
+    "thinking_rate_pct": 27.5,
+    "has_final_pct": 100.0
+   },
+   "delta_pts": 70.8,
+   "delta_ci95": [
+    56.7,
+    83.3
+   ],
+   "prompt_wins": 31,
+   "prompt_losses": 0,
+   "prompt_ties": 9
+  },
+  "B2_B4_pooled": {
+   "n_prompts": 120,
+   "n_rows_per_model": 360,
+   "stock": {
+    "pass_pct": 0.0,
+    "seed_std": 0.0,
+    "per_seed": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 91,
+    "mean_tokens": 895,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 90.3
+   },
+   "v5_2": {
+    "pass_pct": 74.7,
+    "seed_std": 0.4,
+    "per_seed": [
+     74.2,
+     75.0,
+     75.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 15,
+    "mean_tokens": 462,
+    "thinking_rate_pct": 9.2,
+    "has_final_pct": 100.0
+   },
+   "delta_pts": 74.7,
+   "delta_ci95": [
+    68.1,
+    81.1
+   ],
+   "prompt_wins": 103,
+   "prompt_losses": 0,
+   "prompt_ties": 17
+  },
+  "B1_B5_published_mixed": {
+   "n_prompts": 190,
+   "n_rows_per_model": 570,
+   "stock": {
+    "pass_pct": 21.9,
+    "seed_std": 1.7,
+    "per_seed": [
+     19.5,
+     23.2,
+     23.2
+    ],
+    "missing_rows": 0,
+    "cap_hits": 167,
+    "mean_tokens": 5495,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 88.1
+   },
+   "v5_2": {
+    "pass_pct": 75.3,
+    "seed_std": 2.0,
+    "per_seed": [
+     74.7,
+     77.9,
+     73.2
+    ],
+    "missing_rows": 0,
+    "cap_hits": 42,
+    "mean_tokens": 3968,
+    "thinking_rate_pct": 41.8,
+    "has_final_pct": 97.7
+   },
+   "delta_pts": 53.4,
+   "delta_ci95": [
+    47.0,
+    59.6
+   ],
+   "prompt_wins": 136,
+   "prompt_losses": 7,
+   "prompt_ties": 47
+  }
+ },
+ "combined_all_effort09": {
+  "B1": {
+   "name": "Interactive science dashboards",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 66.7,
+    "seed_std": 5.9,
+    "per_seed": [
+     62.5,
+     75.0,
+     62.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 36,
+    "mean_tokens": 12897,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 88.3
+   },
+   "v5_2": {
+    "pass_pct": 78.3,
+    "seed_std": 6.6,
+    "per_seed": [
+     75.0,
+     87.5,
+     72.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 7,
+    "mean_tokens": 8615,
+    "thinking_rate_pct": 95.8,
+    "has_final_pct": 98.3
+   },
+   "delta_pts": 11.6,
+   "delta_ci95": [
+    2.5,
+    20.8
+   ],
+   "prompt_wins": 16,
+   "prompt_losses": 5,
+   "prompt_ties": 19
+  },
+  "B5": {
+   "name": "Playable HTML5 games",
+   "n_prompts": 30,
+   "n_rows_per_model": 90,
+   "stock": {
+    "pass_pct": 50.0,
+    "seed_std": 9.8,
+    "per_seed": [
+     40.0,
+     46.7,
+     63.3
+    ],
+    "missing_rows": 0,
+    "cap_hits": 40,
+    "mean_tokens": 14026,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 78.9
+   },
+   "v5_2": {
+    "pass_pct": 73.3,
+    "seed_std": 4.7,
+    "per_seed": [
+     76.7,
+     76.7,
+     66.7
+    ],
+    "missing_rows": 0,
+    "cap_hits": 20,
+    "mean_tokens": 11796,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 87.8
+   },
+   "delta_pts": 23.3,
+   "delta_ci95": [
+    11.1,
+    35.6
+   ],
+   "prompt_wins": 17,
+   "prompt_losses": 2,
+   "prompt_ties": 11
+  },
+  "B2": {
+   "name": "Direct SVG diagrams",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 61.7,
+    "seed_std": 8.2,
+    "per_seed": [
+     72.5,
+     52.5,
+     60.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 31,
+    "mean_tokens": 5726,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 85.0
+   },
+   "v5_2": {
+    "pass_pct": 69.2,
+    "seed_std": 4.2,
+    "per_seed": [
+     75.0,
+     65.0,
+     67.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 13,
+    "mean_tokens": 4832,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 95.8
+   },
+   "delta_pts": 7.5,
+   "delta_ci95": [
+    -3.3,
+    18.3
+   ],
+   "prompt_wins": 15,
+   "prompt_losses": 7,
+   "prompt_ties": 18
+  },
+  "B3": {
+   "name": "Direct data",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 87.5,
+    "seed_std": 2.0,
+    "per_seed": [
+     90.0,
+     87.5,
+     85.0
+    ],
+    "missing_rows": 0,
+    "cap_hits": 9,
+    "mean_tokens": 1662,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 92.5
+   },
+   "v5_2": {
+    "pass_pct": 96.7,
+    "seed_std": 1.2,
+    "per_seed": [
+     97.5,
+     95.0,
+     97.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 4,
+    "mean_tokens": 1086,
+    "thinking_rate_pct": 96.7,
+    "has_final_pct": 96.7
+   },
+   "delta_pts": 9.2,
+   "delta_ci95": [
+    2.5,
+    17.5
+   ],
+   "prompt_wins": 6,
+   "prompt_losses": 0,
+   "prompt_ties": 34
+  },
+  "B4": {
+   "name": "Unseen tool calling",
+   "n_prompts": 40,
+   "n_rows_per_model": 120,
+   "stock": {
+    "pass_pct": 97.5,
+    "seed_std": 0.0,
+    "per_seed": [
+     97.5,
+     97.5,
+     97.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 216,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 100.0
+   },
+   "v5_2": {
+    "pass_pct": 97.5,
+    "seed_std": 0.0,
+    "per_seed": [
+     97.5,
+     97.5,
+     97.5
+    ],
+    "missing_rows": 0,
+    "cap_hits": 0,
+    "mean_tokens": 193,
+    "thinking_rate_pct": 84.2,
+    "has_final_pct": 100.0
+   },
+   "delta_pts": 0.0,
+   "delta_ci95": [
+    0.0,
+    0.0
+   ],
+   "prompt_wins": 0,
+   "prompt_losses": 0,
+   "prompt_ties": 40
+  },
+  "B1_B5_pooled": {
+   "n_prompts": 190,
+   "n_rows_per_model": 570,
+   "stock": {
+    "pass_pct": 73.9,
+    "seed_std": 0.5,
+    "per_seed": [
+     74.2,
+     73.2,
+     74.2
+    ],
+    "missing_rows": 0,
+    "cap_hits": 116,
+    "mean_tokens": 6530,
+    "thinking_rate_pct": 100.0,
+    "has_final_pct": 89.5
+   },
+   "v5_2": {
+    "pass_pct": 83.5,
+    "seed_std": 1.7,
+    "per_seed": [
+     84.7,
+     84.7,
+     81.1
+    ],
+    "missing_rows": 0,
+    "cap_hits": 44,
+    "mean_tokens": 4962,
+    "thinking_rate_pct": 95.1,
+    "has_final_pct": 96.1
+   },
+   "delta_pts": 9.6,
+   "delta_ci95": [
+    5.6,
+    13.7
+   ],
+   "prompt_wins": 54,
+   "prompt_losses": 14,
+   "prompt_ties": 122
+  }
+ }
+}

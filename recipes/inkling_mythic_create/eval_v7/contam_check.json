@@ -1,0 +1,275 @@
+{
+ "method": "word 8/13-gram overlap, tokeniser [a-z0-9]+ lowercased; same as mythic/discovery contam_check",
+ "n_prompts": 190,
+ "sets": {
+  "data_v4": {
+   "files": 4,
+   "rows": 64676,
+   "paths": [
+    "submit_sandbox/v4_staged/hf_dataset_data/phase1/train.jsonl",
+    "submit_sandbox/v4_staged/hf_dataset_data/phase2/train.jsonl",
+    "submit_sandbox/v4_staged/hf_dataset_data/phase3/train.jsonl",
+    "submit_sandbox/v4_staged/hf_dataset_data/smpo_pairs/train.jsonl"
+   ]
+  },
+  "grpo_optB_rep8": {
+   "files": 1,
+   "rows": 279,
+   "paths": [
+    "v5_2_run/grpo_v5_1_train_optB_rep8.p2048.jsonl"
+   ]
+  },
+  "v5_prompt_pool": {
+   "files": 2,
+   "rows": 19888,
+   "paths": [
+    "v5_run/prompts_v5.jsonl",
+    "v5_run/prompts_v5.candidates.jsonl"
+   ]
+  },
+  "trackA_trackB_mythic": {
+   "files": 1,
+   "rows": 585,
+   "paths": [
+    "final_pack_v5_2/mythic_eval_v5_2/jobs/mythic_jobs.jsonl"
+   ]
+  },
+  "discovery_sweep_300": {
+   "files": 1,
+   "rows": 300,
+   "paths": [
+    "discovery_sweep_300/prompts_300.jsonl"
+   ]
+  },
+  "eval_v6_b1b6_220": {
+   "files": 1,
+   "rows": 220,
+   "paths": [
+    "eval_v6_b1b6/prompts_220.jsonl"
+   ]
+  }
+ },
+ "blocks": {
+  "B1": {
+   "data_v4": {
+    "n": 40,
+    "any_8gram": 1,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "trackA_trackB_mythic": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "discovery_sweep_300": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "eval_v6_b1b6_220": {
+    "n": 40,
+    "any_8gram": 40,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   }
+  },
+  "B2": {
+   "data_v4": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "trackA_trackB_mythic": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "discovery_sweep_300": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "eval_v6_b1b6_220": {
+    "n": 40,
+    "any_8gram": 2,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   }
+  },
+  "B3": {
+   "data_v4": {
+    "n": 40,
+    "any_8gram": 2,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "trackA_trackB_mythic": {
+    "n": 40,
+    "any_8gram": 1,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "discovery_sweep_300": {
+    "n": 40,
+    "any_8gram": 10,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "eval_v6_b1b6_220": {
+    "n": 40,
+    "any_8gram": 2,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   }
+  },
+  "B4": {
+   "data_v4": {
+    "n": 40,
+    "any_8gram": 16,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "trackA_trackB_mythic": {
+    "n": 40,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "discovery_sweep_300": {
+    "n": 40,
+    "any_8gram": 16,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "eval_v6_b1b6_220": {
+    "n": 40,
+    "any_8gram": 4,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   }
+  },
+  "B5": {
+   "data_v4": {
+    "n": 30,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "grpo_optB_rep8": {
+    "n": 30,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "v5_prompt_pool": {
+    "n": 30,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "trackA_trackB_mythic": {
+    "n": 30,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "discovery_sweep_300": {
+    "n": 30,
+    "any_8gram": 0,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   },
+   "eval_v6_b1b6_220": {
+    "n": 30,
+    "any_8gram": 30,
+    "any_13gram": 0,
+    "ids_13gram": [],
+    "example_13grams": {}
+   }
+  }
+ },
+ "total_13gram_prompt_hits": 0
+}

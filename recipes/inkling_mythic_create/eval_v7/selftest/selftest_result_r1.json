@@ -1,0 +1,40 @@
+{
+ "n_valid": 190,
+ "n_broken": 380,
+ "per_block": {
+  "B1": {
+   "valid_pass": 40,
+   "n_valid": 40,
+   "broken_pass": 0,
+   "n_broken": 80
+  },
+  "B2": {
+   "valid_pass": 40,
+   "n_valid": 40,
+   "broken_pass": 0,
+   "n_broken": 80
+  },
+  "B3": {
+   "valid_pass": 40,
+   "n_valid": 40,
+   "broken_pass": 0,
+   "n_broken": 80
+  },
+  "B4": {
+   "valid_pass": 40,
+   "n_valid": 40,
+   "broken_pass": 0,
+   "n_broken": 80
+  },
+  "B5": {
+   "valid_pass": 30,
+   "n_valid": 30,
+   "broken_pass": 0,
+   "n_broken": 60
+  }
+ },
+ "valid_pass_rate": 1.0,
+ "broken_pass_rate": 0.0,
+ "failures": [],
+ "ok": true
+}

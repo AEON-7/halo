@@ -1,0 +1,111 @@
+{
+ "frozen_at": "2026-12-13 08:39:42 EST",
+ "n_prompts": 190,
+ "seeds": [
+  2001,
+  2002,
+  2003
+ ],
+ "jobs_per_model": 570,
+ "blocks": {
+  "B1": 40,
+  "B2": 40,
+  "B3": 40,
+  "B4": 40,
+  "B5": 30
+ },
+ "models": {
+  "stock": {
+   "hf": "thinkingmachines/Inkling-2-Mini",
+   "shard_sha256": "65e60f51aa1284d4fb022584908c315270334d991828bb774af60584523539d1"
+  },
+  "v5_2": {
+   "hf": "AEON-7/Inkling-Mythic-Create",
+   "hf_revisions": [
+    "db35e6f0654fa6c6800130f4efbe76fef67d067b",
+    "6af0d616a88f988702e9b9e0393084e88bcb8ab7"
+   ],
+   "note": "both revisions carry identical LFS shard oids; 6af0d616 is a model-card-only commit",
+   "shard1_sha256": "bf3af0290e9d9f7dd341d579bee5cf437c00acb0bf21b831343843cf9aacbbe9"
+  }
+ },
+ "serving": {
+  "image": "vllm/vllm-openai:v0.35.0-x86_64",
+  "gpu": "H200",
+  "max_model_len": 20480,
+  "max_num_seqs": 256,
+  "prefix_caching": true,
+  "temperature": 0.6,
+  "top_p": 0.95
+ },
+ "selftest": [
+  {
+   "run": "r1",
+   "valid_pass_rate": 1.0,
+   "broken_pass_rate": 0.0,
+   "n_valid": 190,
+   "n_broken": 380
+  }
+ ],
+ "contamination_13gram_hits": 0,
+ "repeat_wobble": {
+  "n_rows": 40,
+  "ids": [
+   "e01_coulomb",
+   "e05_joule_heating",
+   "e09_crane_power",
+   "e13_venturi",
+   "e17_solar_sail",
+   "e21_michaelis_menten",
+   "e25_arrhenius",
+   "e29_shaft_torsion",
+   "e33_adc_quantizer",
+   "e37_parallax",
+   "h01_lunar_lander",
+   "h04_paddle_duel",
+   "h07_bubble_shooter",
+   "h10_minesweeper",
+   "h13_ice_fishing",
+   "h16_dots_and_boxes",
+   "h19_asteroid_miner",
+   "h22_paper_toss",
+   "h25_dungeon_steps",
+   "h28_conveyor_sort"
+  ],
+  "runs": {
+   "w1": {
+    "rows": 40,
+    "mismatches_vs_r1": []
+   },
+   "w2": {
+    "rows": 40,
+    "mismatches_vs_r1": []
+   }
+  },
+  "wobble": 0,
+  "ok": true
+ },
+ "sha256": {
+  "prompts_190.jsonl": "48b1ccb32621fa5500dc534958a4647b38ba11d915e9c6b4685af59def53e903",
+  "jobs/eval_v7_jobs.jsonl": "0b5a632ceebd3ea94b7f019faeeb7da5a5afb56e32f2e762076dc230a3dc460e",
+  "modal_eval_v7.py": "19cbbdcff116cadb7d5280e1e94fcc11a729400806fa749e03a77f3429ef9b76",
+  "contam_check.json": "20314fe74b4a0eea279e9d427284402d190ab042d44f7924331915bf410bc954",
+  "selftest/check_selftest.py": "fd9d51c5932ef95f7aa3865eea0a749373b110fd443bfd4ca8e46b9ebe27a56c",
+  "selftest/make_fixtures.py": "0376b958ab27f811ddcf30afd0705577300197310d35d3da16edcaad5436e808",
+  "selftest/run_selftest.sh": "e60091371f629e7d855975792c0df32c8e9224b0df51bdc782f0daf54949353f",
+  "selftest/wobble.py": "eb49168d33bd49d4441dfcfae9a7dc234caba4ef889a9aa717de998409ea85b0",
+  "src/aggregate.py": "f9cc63828c4cbc3061f4ecfbb7221757c202efc439abaf8e4c062d7d82b38f9c",
+  "src/b1_dash.py": "9337c93267b09299f62b4f4810ead31b2cd2b33918553954214c32fe62567795",
+  "src/b2_svg.py": "0a986e2c6b225cc6689fd634fc7ef7957671297b8d7dd01e4db8970848dcad4e",
+  "src/b3_data.py": "ecdc445c7d4c6e3e6b0e8539da0d5b69c95a076dc710353ed8f0a8142191fb3e",
+  "src/b4_tool.py": "fb02640c674d54026369872dd864cf85b62064c9123c0bc5a3a50c466b49fcc9",
+  "src/b5_games.py": "0a14b0d028ec4c173460efed6415405d460df320f317eaf87d5b2c81d2d9272e",
+  "src/build_jobs.py": "237015667e4eda4ea4d858a151d0cb5a35821facb16d96b71de0784b76f6a010",
+  "src/common.py": "38ec6c6d63391242cdd45608c04de0b2b3eacff8da743980c5bb8ff68cc9d5ef",
+  "src/contam_check.py": "443ffe454bbd63a4b0de298dd58bd8cbed5b18fd8cd8e8554929eb5b920ae391",
+  "src/freeze.py": "41aadf3c576cd805bd1547fe47782b18d0b56502915cfce37abca0ae74914138",
+  "src/score.py": "5739029d14d1c76cd258b07d86ea197fbfce20b8287c437ce9c9c277a05763bd",
+  "src/vendor/html_verify.py": "080c1a2fe6ff6bae451a9ce948f58f20311387d909cab610a6f1a9dfe484488d",
+  "src/vendor/tasks_p3.py": "404d11ca9b6226dd0e98b906a8048b21cdf5a3f97768b66e8b1d757aa97e449b"
+ }
+}
