@@ -1,0 +1,12 @@
+{
+ "n": 541,
+ "strict_prompt": 0.8854,
+ "loose_prompt": 0.9039,
+ "strict_inst": 0.9041,
+ "loose_inst": 0.9161,
+ "trunc_rate": 0.0518,
+ "error_rate": 0.0,
+ "no_final_rate": 0.0518,
+ "think_gate_rate": 1.0,
+ "mean_ctoks": 2137.2
+}

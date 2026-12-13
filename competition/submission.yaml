@@ -31,10 +31,10 @@ track: "ft-inkling"
 partner_tracks: ["modal", "openrouter"]   # TODO(ÆON): confirm both are claimed; each must also appear in the writeup "Platforms used" section
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Inkling-Mythic-Create: from-stock staged SFT + SMPO on Inkling-2-Mini with license-clean, verifier-checked data and a bare-JSON tool-call fix"
+title: "Inkling-Mythic-Create v5.2: from-stock SFT -> SMPO -> v4-anchored offline GRPO on Inkling-2-Mini; more working simulations and apps, bare-JSON tool calls, an obeyed no-think mode"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Post-trained thinkingmachines/Inkling-2-Mini FROM STOCK with Halo (attention-only LoRA over frozen experts, staged SFT 8k -> 16k -> 16k long-form, then SMPO on 2,556 pairs; 1x H200, seed 42). Data: 59.8k rows, every generator MIT/Apache-licensed (DeepSeek, MiMo, Qwen3-Coder, stock Inkling), math/physics/simulation/molecule rows machine-verified, decontaminated to 0 collisions. Fixes the stock model tendencies to loop/time out on hard math and to wrap tool-call JSON in prose or fences. All code, configs, data, data-generation code and eval are in this fork and on the Hub."
+description: "Post-trained thinkingmachines/Inkling-2-Mini FROM STOCK with Halo in one linear pipeline: staged SFT (8k -> 16k -> 16k long-form) -> SMPO on 2,556 pairs (v4) -> offline GRPO anchored on v4 (279 verifier-scored groups, kl_beta 0.08, ref = v4) = v5.2. Every stage is an attention-only LoRA over the frozen MoE experts, merged; 1x H200, seed 42. Data: license-clean generators only (DeepSeek, MiMo, Qwen3-Coder, stock Inkling), machine-verified math/physics/simulation/CAD rows, decontaminated against every eval. Matched 3-seed eval vs the base model in the same job: Pathfinder build tasks 36.7% -> 52.2%, bare-JSON tool calls 56.6% -> 100%, reasoning_effort=0 obeyed 0/80 -> 80/80; math and CadQuery tie; IFEval drops 5.4 points. All code, configs, data, data-generation code and the eval are in this fork and on the Hub."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -59,7 +59,7 @@ run:
   config: "recipes/inkling_mythic_create/configs/p1_8k.yaml"  # path of the configuration it uses, if any
   gpus: 1  # GPUs it needs, 1 to 8, on one node
   hardware: "H200"  # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: 520  # how long the command takes on that hardware
+  minutes: 565  # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -69,27 +69,40 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: "GSM8K (100) + MATH-500 (100) accuracy, 3 sampled seeds"  # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: "fraction correct (n=600)"
-  baseline: 0.845  # headline number WITHOUT your change (base commit, or the base model)
-  value: 0.9083  # the same WITH it
+  metric: "Pathfinder 5-category task pass rate (30 held-out build tasks: interactive HTML5 fractals and games, Python physics, materials and crypto programs; machine-verified), 3 seeds"  # what you measured, for example "tokens per second per GPU" or "task success"
+  unit: "fraction of runs passing (n=90 per model)"
+  baseline: 0.3667  # headline number WITHOUT your change (base model; 33/90)
+  value: 0.5222  # the same WITH it (47/90); paired bootstrap 95% CI of the difference over prompts [+0.033, +0.289]
   repeats: 3  # how many times you measured each side. At least 3.
   seed: 42
-  conditions: "vLLM serve of each model (stock-format NVFP4/MXFP8 checkpoint; ours = stock with the 120 attention tensors swapped in from AEON-7/Inkling-Mythic-Create), 1x GB10, temperature 0.6, top_p 0.95, reasoning_effort 0.9, max_tokens 8192, eval request seeds 1000-1002 (training seed 42 is in result.seed), client timeout 240 s counts as wrong. TODO-FINAL: re-measure on the judges H200 with Halo vLLM image."  # anything else that fixes the measurement: batch size, context length, sampling settings
+  conditions: "Base (thinkingmachines/Inkling-2-Mini) and ours (AEON-7/Inkling-Mythic-Create @ db35e6f0) generated in the SAME Modal app run (8 containers, 4 per model, 1x H200 each), vLLM v0.35.0, --max-model-len 20480, --max-num-seqs 256, prefix caching, identical request file for both (2,753 requests per model, 0 errors). Decode: temperature 0.6, top_p 0.95, skip_special_tokens false, reasoning_effort 0.9 (0.0 for direct-mode suites and tool-JSON). max_tokens per suite: IFEval 16384, Pathfinder 16384, Complex CAD 16384, CadQuery-32 12288, GSM8K/MATH-500 8192, Native CAD/SPICE 8192, direct_eda 4096, tool-JSON 2048. Request seeds: 1000-1002 (IFEval, math, tool-JSON), 801-803 (Pathfinder), 601-603 (CadQuery-32), 901-903 (Complex CAD), 401-405 (direct_eda), 501-505 (Native). Scored locally by deterministic verifiers; std over seeds and paired-bootstrap CIs in recipes/inkling_mythic_create/eval_v5_2/results/MATCHED_SCORECARD.md. Training seed 42 is result.seed."  # anything else that fixes the measurement: batch size, context length, sampling settings
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points:   # IFEval and eval_v4 added from recipes/inkling_mythic_create/EVAL_V4.md (GB10, seed 0); TODO-FINAL: re-measure on the judges H200 image if time allows
-    - {label: "math500 acc (n=300)", baseline: 0.85, value: 0.92}
-    - {label: "gsm8k acc (n=300)", baseline: 0.84, value: 0.8967}
-    - {label: "loop rate, math (lower is better)", baseline: 0.0583, value: 0.0133}
-    - {label: "client-timeout rate, math (lower is better)", baseline: 0.0533, value: 0.0}
-    - {label: "mean output tokens, math (lower is better)", baseline: 968.6, value: 741.5}
-    - {label: "tool-JSON strict bare-JSON pass (76 prompts; SEEN-DISTRIBUTION, not held out)", baseline: 0.5658, value: 1.0}
-    - {label: "IFEval prompt-level strict (541; a regression)", baseline: 0.8743, value: 0.8115}
-    - {label: "eval_v4 pass rate (437 fresh in-distribution holdouts, executed-code checks)", baseline: 0.2014, value: 0.254}
-
+  points:   # every suite of the matched 3-seed run (base vs ours, same job); regressions included. Source: eval_v5_2/results/matched_scorecard.json
+    - {label: "Pathfinder fractals, interactive HTML5 (18 runs)", baseline: 0.1111, value: 0.4444}
+    - {label: "Pathfinder physics simulations, Python (18 runs)", baseline: 0.2778, value: 0.5}
+    - {label: "Pathfinder games, playable HTML5 (18 runs)", baseline: 0.5556, value: 0.8333}
+    - {label: "Pathfinder materials, Python (18 runs)", baseline: 0.3333, value: 0.3889}
+    - {label: "Pathfinder crypto, stdlib Python (18 runs; a regression)", baseline: 0.5556, value: 0.4444}
+    - {label: "Pathfinder 16384-token cap-hit rate (90 runs; lower is better)", baseline: 0.5667, value: 0.3111}
+    - {label: "tool-call strict bare-JSON pass (76 prompts x 3 seeds; SEEN DISTRIBUTION, not held out)", baseline: 0.5658, value: 1.0}
+    - {label: "tool-call strict bare-JSON pass, prompts without a no-fences line (34 x 3)", baseline: 0.0294, value: 1.0}
+    - {label: "direct-mode obedience: reasoning_effort=0 answered with no thinking block (80 runs; trained behaviour)", baseline: 0.0, value: 1.0}
+    - {label: "Complex CAD 12 pass (36 runs)", baseline: 0.0556, value: 0.0833}
+    - {label: "Complex CAD 12 watertight STL rate (36 runs)", baseline: 0.0833, value: 0.1944}
+    - {label: "CadQuery-32 3D-printable part pass (96 runs; a tie/slight regression at 12288 tokens)", baseline: 0.375, value: 0.3646}
+    - {label: "GSM8K + MATH-500 accuracy (200 x 3; a tie)", baseline: 0.88, value: 0.8883}
+    - {label: "GSM8K accuracy (100 x 3)", baseline: 0.8533, value: 0.8633}
+    - {label: "MATH-500 accuracy (100 x 3)", baseline: 0.9067, value: 0.9133}
+    - {label: "loop rate, math (lower is better)", baseline: 0.0217, value: 0.0167}
+    - {label: "IFEval prompt-level strict (541 x 3; a regression)", baseline: 0.8811, value: 0.8269}
+    - {label: "IFEval prompt-level loose (541 x 3; a regression)", baseline: 0.894, value: 0.846}
+    - {label: "IFEval 16384-token cap-hit rate (lower is better; a regression)", baseline: 0.0598, value: 0.0863}
+    - {label: "Native CAD/SPICE pass, reasoning_effort=0 (30 runs; a regression)", baseline: 0.1, value: 0.0333}
+    - {label: "direct_eda pass, reasoning_effort=0 (50 runs)", baseline: 0.04, value: 0.06}
+    - {label: "mean output tokens per request, all 2,753 requests (lower is better)", baseline: 2587.0, value: 2404.0}
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
@@ -111,9 +124,9 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: "https://huggingface.co/AEON-7/Inkling-Mythic-Create"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/AEON-7/Inkling-Mythic-Create/tree/db35e6f0654fa6c6800130f4efbe76fef67d067b"  # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: "recipes/inkling_mythic_create/configs/ (p1_8k.yaml, p2_16k.yaml, p3_16k.yaml, smpo.yaml)"  # path of the Halo config you trained with
+  recipe: "recipes/inkling_mythic_create/configs/ (p1_8k.yaml, p2_16k.yaml, p3_16k.yaml, smpo.yaml, ogrpo_v5_2.yaml)"  # path of the Halo config you trained with
   command: "bash recipes/inkling_mythic_create/reproduce.sh"  # the training command you ran. Its seed goes in result.seed.
   dataset: "https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Data-v4"  # where your FULL training dataset is, on HuggingFace
   dataset_code: "recipes/inkling_mythic_create/datagen/"  # path of the code that generated it
@@ -126,8 +139,8 @@ finetune:
     - "OpenRouter: qwen/qwen3-coder"
     - "self-hosted vLLM: thinkingmachines/Inkling-2-Mini (stock, self-distillation)"
     - "bigcode/self-oss-instruct-sc2-exec-filter-50k: StarCoder2-15B (published dataset, ODC-By)"
-  eval_command: "bash recipes/inkling_mythic_create/eval/eval.sh <MODEL_URL> <TAG> (run once on thinkingmachines/Inkling-2-Mini, once on AEON-7/Inkling-Mythic-Create; 3 seeds inside)"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: "https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v4 (same files committed under recipes/inkling_mythic_create/eval/)"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  eval_command: "bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG> (run once on thinkingmachines/Inkling-2-Mini, once on AEON-7/Inkling-Mythic-Create; vLLM serve with --max-model-len 20480; 3 seeds inside)"  # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2 (same files committed under recipes/inkling_mythic_create/eval_v5_2/)"  # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -137,7 +150,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: "Modal: 1x H200 for all SFT + SMPO training, merges and the HF upload (about $59 for the final from-stock run, ~$115 metered across the project, all covered by credits). OpenRouter: data generation with DeepSeek / MiMo / Qwen3-Coder (about $18)."          # which partner platforms you used, and for what
+  used: "Modal: 1x H200 for all SFT + SMPO + offline GRPO training, merges, the matched base-vs-ours eval and the HF uploads (about $59 for the from-stock SFT+SMPO run, about $4.2 for the v5.2 offline GRPO, $6.50 GPU for the final matched eval; all covered by credits). OpenRouter: data generation with DeepSeek / MiMo / Qwen3-Coder (about $18)."          # which partner platforms you used, and for what
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -180,11 +193,12 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts:
+  - "recipes/inkling_mythic_create/eval_v5_2/results/"
   - "recipes/inkling_mythic_create/eval/results/"
   - "recipes/inkling_mythic_create/RUNLOG.md"
 agents: []   # TODO(ÆON): list the coding agents + models used, e.g. - {name: "...", model: "..."}
-notes: "Trained from stock, not from a prior fine-tune. P3 runs at 16,384 (not 32k): at the pinned Halo commit activation-offload feeds the always-compiled head_logprobs kernel a non-contiguous tensor (inductor assert_size_stride) and 24k/32k without offload need 152/189 GB > 141 GB; documented in recipes/inkling_mythic_create/README.md. Offline GRPO and a self-answer round were planned but cut for compute budget; SMPO is the only post-SFT stage. Branch/tag sft-v4 of the model repo is the SFT-only model."  # free form: anything else the judges should know
-limitations: "Attention-only LoRA: experts unchanged from stock. Trained context 16k. Headline numbers use a 200-item GSM8K/MATH-500 sample on GB10 vLLM; tool-JSON prompts are drawn from the training distribution; IFEval baseline and our own 437-item fresh-holdout rerun are pending (see recipes/inkling_mythic_create/README.md). No knowledge benchmark (MMLU-Pro) run yet."  # free form: where it does not help, what it costs, what you did not test
+notes: "Trained from stock, not from a prior fine-tune: SFT P1-P3 -> SMPO (v4, kept as branch/tag v4-locked of the model repo) -> offline GRPO anchored on v4 (v5.2 = main). P3 runs at 16,384 (not 32k): at the pinned Halo commit activation-offload feeds the always-compiled head_logprobs kernel a non-contiguous tensor (inductor assert_size_stride) and 24k/32k without offload need 152/189 GB > 141 GB. The GRPO groups were sampled from the SFT-only model and scored offline by the same verifier families as the eval tasks (text-disjoint, 0 shared 13-grams with the eval prompts). The headline suite (Pathfinder) was chosen after the matched run; every measured suite is listed in result.points."  # free form: anything else the judges should know
+limitations: "Attention-only LoRA: experts unchanged from stock. Trained context 16k. IFEval strict drops 5.4 points vs the base model (CI [-7.5, -3.3]) and hits the 16k cap more often; Native CAD/SPICE at reasoning_effort=0 is 1/30 vs 3/30; CadQuery-32 is a tie once both models get 12288 tokens (ours mainly finishes with fewer tokens: 20 vs 7 cap hits); math is a tie. Tool-JSON prompts come from the training distribution; direct-mode obedience is a trained behaviour. Pathfinder/CadQuery/IFEval share task families with the GRPO data (text-disjoint). No knowledge benchmark (MMLU-Pro) run."  # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

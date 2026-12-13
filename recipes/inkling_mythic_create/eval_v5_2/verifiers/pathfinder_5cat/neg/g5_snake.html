@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111;display:flex;justify-content:center;align-items:center;height:100vh}canvas{background:#000}</style></head><body><canvas id="c" width="800" height="600"></canvas><script>
+const cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=800,H=600,keys={};
+addEventListener("keydown",e=>{keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();onKey&&onKey(e.code)});addEventListener("keyup",e=>keys[e.code]=false);
+let last=performance.now();function frame(t){const dt=Math.min(0.05,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(frame)}
+const CS=20,COLS=40,ROWS=30;let snake,dir,food,score,alive,acc=0,queued=null;
+const DV={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]},OPP={up:"down",down:"up",left:"right",right:"left"};
+function rf(){do{food=[Math.floor(Math.random()*COLS),Math.floor(Math.random()*ROWS)]}while(snake.some(s=>s[0]===food[0]&&s[1]===food[1]))}
+function reset(){snake=[[10,15],[9,15],[8,15]];dir="right";score=0;alive=true;queued=null;rf()}reset();
+let onKey=k=>{const m={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",KeyW:"up",KeyS:"down",KeyA:"left",KeyD:"right"}[k];if(m)queued=m;if(k==="KeyR")reset()};
+function update(dt){if(!alive)return;acc+=dt;if(acc<0.1)return;acc=0;if(queued){dir=queued;queued=null}const h=[snake[0][0]+DV[dir][0],snake[0][1]+DV[dir][1]];
+if(h[0]<0||h[1]<0||h[0]>=COLS||h[1]>=ROWS||snake.some(s=>s[0]===h[0]&&s[1]===h[1])){alive=false;return}snake.unshift(h);if(h[0]===food[0]&&h[1]===food[1]){score++;rf()}else snake.pop()}
+function draw(){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.fillStyle="#f33";ctx.fillRect(food[0]*CS,food[1]*CS,CS-1,CS-1);ctx.fillStyle=alive?"#3f3":"#777";for(const s of snake)ctx.fillRect(s[0]*CS,s[1]*CS,CS-1,CS-1);
+ctx.fillStyle="#fff";ctx.font="16px monospace";ctx.fillText(`score ${score}`+(alive?"":"  GAME OVER - R"),10,H-10)}
+window.game={getState:()=>({snake:snake.map(s=>s.slice()),dir,food:food.slice(),score,alive,cols:COLS,rows:ROWS}),reset,placeFood:(x,y)=>{food=[x,y]}};
+requestAnimationFrame(frame);</script></body></html>

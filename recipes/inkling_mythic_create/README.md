@@ -2,7 +2,7 @@
 
 Post-training of `thinkingmachines/Inkling-2-Mini` with Halo, from stock, on one H200.
 Model: https://huggingface.co/AEON-7/Inkling-Mythic-Create · Data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Data-v4 ·
-Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v4 · Writeup: `WRITEUP_URL_TBD`
+Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2 (v4: -Eval-v4) · Writeup: `WRITEUP_URL_TBD`
 
 ## Pins (everything the judges need to retrain)
 | item | value |
@@ -20,15 +20,16 @@ Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v4 
    experts frozen, packing, completions-only loss, lr 5e-5 cosine, 1 epoch = 440 steps (ga 16, window 8192). Merge.
 2. **P2 SFT** (2,464 rows 8k-16k + replay): lr 2.5e-5, window 16384, 92 steps. Merge.
 3. **P3 SFT** (645 long-form rows): lr 1.5e-5, window 16384, 72 steps. Merge => `merged/if_final_v4` (published as branch/tag `sft-v4`).
-4. **SMPO** (reference-free preference stage, 2,556 pairs: bare-JSON vs fenced JSON, concise vs loop/padded/truncated, verified vs failed math/physics/sim, retain): beta 1.0, margin 0.2->0.4, `chosen_sft_ratio` 1.0, lr 2e-5, 313 steps => `merged/if_final_v4_smpo` (published as `main`).
+4. **SMPO** (reference-free preference stage, 2,556 pairs: bare-JSON vs fenced JSON, concise vs loop/padded/truncated, verified vs failed math/physics/sim, retain): beta 1.0, margin 0.2->0.4, `chosen_sft_ratio` 1.0, lr 2e-5, 313 steps => `merged/if_final_v4_smpo` (v4; now branch/tag `v4-locked`).
 Per-stage losses (train / eval): P1 0.419->0.369 / 0.354->0.321; P2 0.185->0.164 / 0.2027->0.2024; P3 0.173->0.183 / 0.2102->0.2110. SMPO held-out pair accuracy 0.48 -> 0.58.
 
 ## Why P3 is 16k and not 32k (documented deviation)
 At the pinned commit Halo always compiles the tiled `head_logprobs` kernel. With activation offloading it receives a non-contiguous activation and inductor fails `assert_size_stride`
 (evidence: `smoke_evidence/smoke2.log.txt`). Without offloading, 32k needs ~189 GB and 24k ~152 GB, both above the H200's 141 GB. P3 therefore trains the long-form rows in 16,384-token windows (packing splits the few longer rows). `configs/` holds only the as-run files.
 
-## Not run (compute budget)
-Offline GRPO with a length penalty and a self-answer rejection-sampling round were designed but cut: the project had a hard Modal credit stop. SMPO is the only post-SFT stage.
+## v5.2: offline GRPO anchored on v4 (current `main`)
+5. **Offline GRPO** on 279 verifier-scored groups (1,116 sequences; dataset config `grpo_optB_rep8`), policy init and reference = the v4 merge, `kl_beta` 0.08, lr 5e-6 cosine, 279 steps (~0.7 h) => `merged/if_final_v5_2` (published as `main`, commit `db35e6f0`). v4 stays available as branch/tag `v4-locked`. Config: `configs/ogrpo_v5_2.yaml`; full pipeline and hashes: [`REPRODUCE.md`](REPRODUCE.md).
+A self-answer rejection-sampling round was designed but not run.
 
 ## Data
 See the dataset card. Generators: DeepSeek (V4.1 Flash, chat-v3.1), Xiaomi MiMo-V2.6-Flash, Qwen3-Coder (all MIT/Apache weights), stock Inkling-2-Mini, and the published StarCoder2-written `bigcode/self-oss-instruct-sc2-exec-filter-50k`. No OpenAI, Anthropic, Google, xAI or Meta output.
@@ -36,7 +37,9 @@ Generation and mixing code: `datagen/` (`mix_v4/build_mix_v4.py` is the determin
 Decontamination (13-gram, number-masked skeleton, exact 5-shingle Jaccard >= 0.70, canonical SMILES) vs 1,138 held-out items: 0 collisions; MMLU-Pro and IFEval: 0 collisions.
 
 ## Evaluation
-`eval/` holds the harness; the ONE command is `bash recipes/inkling_mythic_create/eval/eval.sh <MODEL_URL> <TAG>` against a vLLM serve of the model (see header of `eval.sh`).
+**v5.2 (current):** `eval_v5_2/` is the ONE eval command: `bash recipes/inkling_mythic_create/eval_v5_2/eval.sh <MODEL_URL> <TAG>` (serve with `--max-model-len 20480`). Base and ours were generated in the same Modal job, 3 seeds per suite; results, per-seed std and CIs: [`eval_v5_2/results/MATCHED_SCORECARD.md`](eval_v5_2/results/MATCHED_SCORECARD.md). The section below documents the earlier v4 measurement.
+
+**v4 (earlier):** `eval/` holds the harness; the ONE command is `bash recipes/inkling_mythic_create/eval/eval.sh <MODEL_URL> <TAG>` against a vLLM serve of the model (see header of `eval.sh`).
 Suites: GSM8K/MATH-500 sample (200 items, 3 seeds), tool-call JSON (76 prompts), IFEval (541), and 437 fresh domain holdouts (`eval_v4`, needs the executor packages in `docs/EVAL_ENV.md`).
 Raw outputs of the measured runs are in `eval/results/`.
 

@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111;display:flex;justify-content:center;align-items:center;height:100vh}canvas{background:#000}</style></head><body><canvas id="c" width="800" height="600"></canvas><script>
+const cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=800,H=600,keys={};
+addEventListener("keydown",e=>{keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();onKey&&onKey(e.code)});addEventListener("keyup",e=>keys[e.code]=false);
+let last=performance.now();function frame(t){const dt=Math.min(0.05,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(frame)}
+let P,B,bricks,score,lives,stuck;
+function reset(){P={x:W/2-50,y:H-30,w:100};bricks=[];for(let r=0;r<5;r++)for(let c=0;c<10;c++)bricks.push({x:20+c*76,y:60+r*26,w:70,h:20,alive:true,r});score=0;lives=3;serve()}
+function serve(){stuck=true;B={x:P.x+P.w/2,y:P.y-8,vx:0,vy:0}}reset();
+let onKey=k=>{if(k==="Space"&&stuck){stuck=false;B.vx=180;B.vy=-320}};
+function update(dt){if(keys.ArrowLeft)P.x-=420*dt;if(keys.ArrowRight)P.x+=420*dt;P.x=Math.max(0,Math.min(W-P.w,P.x));
+if(stuck){B.x=P.x+P.w/2;B.y=P.y-8;return}B.x+=B.vx*dt;B.y+=B.vy*dt;
+if(B.x<6){B.x=6;B.vx=Math.abs(B.vx)}if(B.x>W-6){B.x=W-6;B.vx=-Math.abs(B.vx)}if(B.y<6){B.y=6;B.vy=Math.abs(B.vy)}
+if(B.vy>0&&B.y+6>=P.y&&B.y<P.y+12&&B.x>=P.x&&B.x<=P.x+P.w){B.vy=-Math.abs(B.vy);B.vx=(B.x-(P.x+P.w/2))*6}
+for(const b of bricks)if(b.alive&&B.x>b.x-6&&B.x<b.x+b.w+6&&B.y>b.y-6&&B.y<b.y+b.h+6){b.alive=false;score+=10*(5-b.r);B.vy=-B.vy;break}
+if(B.y>H+10){lives--;if(lives<=0)reset();else serve()}if(!bricks.some(b=>b.alive))reset()}
+function draw(){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);const cols=["#f44","#fa4","#ff4","#4f4","#4af"];for(const b of bricks)if(b.alive){ctx.fillStyle=cols[b.r];ctx.fillRect(b.x,b.y,b.w,b.h)}
+ctx.fillStyle="#fff";ctx.fillRect(P.x,P.y,P.w,10);ctx.beginPath();ctx.arc(B.x,B.y,6,0,7);ctx.fill();ctx.font="16px monospace";ctx.fillText(`score ${score} lives ${lives}`,10,20)}
+window.game={getState:()=>({paddle:{...P},ball:{...B},bricks:bricks.filter(b=>b.alive).length,score,lives,width:W,height:H}),reset,setBall:(x,y,vx,vy)=>{stuck=false;B={x,y,vx,vy}}};
+requestAnimationFrame(frame);</script></body></html>

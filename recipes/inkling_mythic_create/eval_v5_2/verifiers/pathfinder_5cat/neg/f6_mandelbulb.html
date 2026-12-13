@@ -1,0 +1,32 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Mandelbulb</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style></head>
+<body><canvas id="c"></canvas><script>
+const cv=document.getElementById('c');const gl=cv.getContext('webgl');
+let W,H,dirty=true,power=8,dist=3.2,yaw=0.6,pitch=0.35,tgt=[0,0,0];const fov=0.9;
+function resize(){W=cv.width=Math.floor(innerWidth*0.6);H=cv.height=Math.floor(innerHeight*0.6);gl.viewport(0,0,W,H);dirty=true}
+const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0,1);}';
+const fs=`precision highp float;uniform vec2 res;uniform vec3 ro,fw,rt,up;uniform float pw,fov;
+float de(vec3 p){vec3 z=p;float dr=1.0,r=0.0;for(int i=0;i<12;i++){r=length(z);if(r>2.0)break;float th=acos(clamp(z.z/r,-1.0,1.0))*pw,ph=atan(z.y,z.x)*pw;dr=pow(r,pw-1.0)*pw*dr+1.0;z=pow(r,pw)*vec3(sin(th)*cos(ph),sin(th)*sin(ph),cos(th))+p;}return 0.5*log(r)*r/dr;}
+void main(){vec2 uv=(gl_FragCoord.xy-0.5*res)/res.y;vec3 rd=normalize(fw+uv.x*rt*tan(fov*0.5)*2.0+uv.y*up*tan(fov*0.5)*2.0);
+float t=0.0;int hit=0;float d;for(int i=0;i<160;i++){d=de(ro+rd*t);if(d<0.0005*t){hit=1;break;}t+=d;if(t>20.0)break;}
+if(hit==0){gl_FragColor=vec4(0.02,0.02,0.08+0.1*uv.y,1);return;}vec3 p=ro+rd*t;vec2 e=vec2(0.0005,0);
+vec3 n=normalize(vec3(de(p+e.xyy)-de(p-e.xyy),de(p+e.yxy)-de(p-e.yxy),de(p+e.yyx)-de(p-e.yyx)));
+float l=max(dot(n,normalize(vec3(0.6,0.7,0.4))),0.0);vec3 col=0.5+0.5*cos(6.28*(length(p)*1.5+vec3(0.0,0.33,0.67)));gl_FragColor=vec4(col*(0.25+0.75*l),1)}`;
+function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));return o}
+const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+const U=n=>gl.getUniformLocation(pr,n);addEventListener('resize',resize);resize();
+function norm(v){const l=Math.hypot(...v);return v.map(x=>x/l)}function cross(a,b){return[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]}
+function render(){const ro=[tgt[0]+dist*Math.cos(pitch)*Math.cos(yaw),tgt[1]+dist*Math.cos(pitch)*Math.sin(yaw),tgt[2]+dist*Math.sin(pitch)];
+const fw=norm(tgt.map((x,i)=>x-ro[i]));const rt=norm(cross(fw,[0,0,1]));const up=cross(rt,fw);
+gl.uniform2f(U('res'),W,H);gl.uniform3fv(U('ro'),ro);gl.uniform3fv(U('fw'),fw);gl.uniform3fv(U('rt'),rt);gl.uniform3fv(U('up'),up);gl.uniform1f(U('pw'),power);gl.uniform1f(U('fov'),fov);gl.drawArrays(gl.TRIANGLES,0,3)}
+const width=()=>2*dist*Math.tan(fov/2);
+function zoomAt(px,py,f){dist/=f;dirty=true}
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,e.deltaY<0?1.2:1/1.2)},{passive:false});
+let drag=null;cv.addEventListener('mousedown',e=>drag=[e.offsetX,e.offsetY]);addEventListener('mouseup',()=>drag=null);
+cv.addEventListener('mousemove',e=>{if(!drag)return;yaw-=(e.offsetX-drag[0])*0.01;pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.offsetY-drag[1])*0.01));drag=[e.offsetX,e.offsetY];dirty=true});
+function inside(x,y,z,mi=20){let vx=0,vy=0,vz=0;for(let i=0;i<mi;i++){const r=Math.hypot(vx,vy,vz);let nx=0,ny=0,nz=0;if(r>0){const th=Math.acos(vz/r)*power,ph=Math.atan2(vy,vx)*power,rn=Math.pow(r,power);nx=rn*Math.sin(th)*Math.cos(ph);ny=rn*Math.sin(th)*Math.sin(ph);nz=rn*Math.cos(th)}vx=nx+x;vy=ny+y;vz=nz+z;if(Math.hypot(vx,vy,vz)>2)return false}return true}
+function loop(){if(dirty){dirty=false;render()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+window.app={zoomAt,getView:()=>({cx:tgt[0],cy:tgt[1],width:width()}),inside,setPower:p=>{power=p;dirty=true}};
+</script></body></html>

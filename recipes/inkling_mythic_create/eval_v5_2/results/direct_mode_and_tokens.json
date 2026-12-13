@@ -1,0 +1,54 @@
+{
+ "stock": {
+  "n": 80,
+  "obey": 0,
+  "caps": 67,
+  "mean_ctoks": 5064.2,
+  "per_seed_index": {
+   "1": 0,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 0
+  },
+  "tooljson_effort0_n": 228,
+  "tooljson_effort0_obey": 0,
+  "mean_ctoks_by_bench": {
+   "ifeval": 2263.4,
+   "math": 803.3,
+   "tooljson": 338.2,
+   "cad32": 7283.7,
+   "pathfinder": 13797.8,
+   "native": 6832.6,
+   "direct_eda": 4003.1,
+   "cad_complex": 15092.9
+  },
+  "total_ctoks": 7122109
+ },
+ "v5_2": {
+  "n": 80,
+  "obey": 80,
+  "caps": 5,
+  "mean_ctoks": 1174.7,
+  "per_seed_index": {
+   "1": 16,
+   "2": 16,
+   "3": 16,
+   "4": 16,
+   "5": 16
+  },
+  "tooljson_effort0_n": 228,
+  "tooljson_effort0_obey": 228,
+  "mean_ctoks_by_bench": {
+   "ifeval": 2501.8,
+   "math": 752.5,
+   "cad32": 5524.1,
+   "cad_complex": 11004.7,
+   "tooljson": 127.7,
+   "native": 782.9,
+   "direct_eda": 1409.8,
+   "pathfinder": 11742.6
+  },
+  "total_ctoks": 6618298
+ }
+}

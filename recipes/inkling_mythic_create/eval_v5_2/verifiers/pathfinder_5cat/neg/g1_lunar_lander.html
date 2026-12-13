@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111;display:flex;justify-content:center;align-items:center;height:100vh}canvas{background:#000}</style></head><body><canvas id="c" width="800" height="600"></canvas><script>
+const cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=800,H=600,keys={};
+addEventListener("keydown",e=>{keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();onKey&&onKey(e.code)});addEventListener("keyup",e=>keys[e.code]=false);
+let last=performance.now();function frame(t){const dt=Math.min(0.05,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(frame)}
+const G=0,pad={x1:520,x2:620,y:540};let L,stars=[];for(let i=0;i<80;i++)stars.push([Math.random()*W,Math.random()*pad.y]);
+function reset(){L={x:150,y:80,vx:30,vy:0,angle:0,fuel:100,status:"flying"}}reset();
+function ground(x){return x>=pad.x1&&x<=pad.x2?pad.y:560-30*Math.sin(x/60)}
+let onKey=k=>{if(k==="KeyR")reset()};
+function update(dt){if(L.status!=="flying")return;if(keys.ArrowLeft)L.angle-=2*dt;if(keys.ArrowRight)L.angle+=2*dt;
+let ax=0,ay=G;if(keys.ArrowUp&&L.fuel>0){ax+=110*Math.sin(L.angle);ay-=110*Math.cos(L.angle);L.fuel=Math.max(0,L.fuel-15*dt)}
+L.vx+=ax*dt;L.vy+=ay*dt;L.x+=L.vx*dt;L.y+=L.vy*dt;L.x=(L.x+W)%W;
+if(L.y+12>=ground(L.x)){L.y=ground(L.x)-12;const ok=L.x>=pad.x1&&L.x<=pad.x2&&Math.abs(L.vy)<60&&Math.abs(L.vx)<20&&Math.abs(L.angle)<0.26;L.status=ok?"landed":"crashed";L.vx=L.vy=0}}
+function draw(){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.fillStyle="#888";for(const s of stars)ctx.fillRect(s[0],s[1],1,1);
+ctx.strokeStyle="#ccc";ctx.beginPath();for(let x=0;x<=W;x+=4)ctx.lineTo(x,ground(x));ctx.stroke();ctx.fillStyle="#4f4";ctx.fillRect(pad.x1,pad.y,pad.x2-pad.x1,4);
+ctx.save();ctx.translate(L.x,L.y);ctx.rotate(L.angle);ctx.strokeStyle="#fff";ctx.strokeRect(-10,-12,20,20);if(keys.ArrowUp&&L.fuel>0&&L.status==="flying"){ctx.fillStyle="#f80";ctx.fillRect(-4,8,8,10+Math.random()*8)}ctx.restore();
+ctx.fillStyle="#fff";ctx.font="16px monospace";ctx.fillText(`fuel ${L.fuel.toFixed(0)}  vy ${L.vy.toFixed(0)}  ${L.status}`,10,20)}
+window.game={getState:()=>({...L,pad}),reset,place:(x,y,vx,vy,a)=>{L.x=x;L.y=y;L.vx=vx;L.vy=vy;L.angle=a;L.status="flying"}};
+requestAnimationFrame(frame);</script></body></html>

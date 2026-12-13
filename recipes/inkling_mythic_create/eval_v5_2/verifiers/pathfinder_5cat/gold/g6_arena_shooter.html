@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#111;display:flex;justify-content:center;align-items:center;height:100vh}canvas{background:#000}</style></head><body><canvas id="c" width="800" height="600"></canvas><script>
+const cv=document.getElementById("c"),ctx=cv.getContext("2d"),W=800,H=600,keys={};
+addEventListener("keydown",e=>{keys[e.code]=true;if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();onKey&&onKey(e.code)});addEventListener("keyup",e=>keys[e.code]=false);
+let last=performance.now();function frame(t){const dt=Math.min(0.05,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(frame)}
+let P,en,bul,score,lives,over,inv,spawnT,cd=0;
+function reset(){P={x:W/2,y:H-60};en=[];bul=[];score=0;lives=3;over=false;inv=0;spawnT=1}reset();
+let onKey=k=>{if(k==="KeyR"&&over)reset();if(k==="Space"&&!over)bul.push({x:P.x,y:P.y-14})};
+function spawnEnemy(x,y){en.push({x,y,v:60+Math.random()*60})}
+function update(dt){if(over)return;const sp=260;if(keys.ArrowLeft||keys.KeyA)P.x-=sp*dt;if(keys.ArrowRight||keys.KeyD)P.x+=sp*dt;if(keys.ArrowUp||keys.KeyW)P.y-=sp*dt;if(keys.ArrowDown||keys.KeyS)P.y+=sp*dt;
+P.x=Math.max(12,Math.min(W-12,P.x));P.y=Math.max(12,Math.min(H-12,P.y));inv-=dt;spawnT-=dt;if(spawnT<=0){spawnT=1.2;spawnEnemy(30+Math.random()*(W-60),-10)}
+for(const b of bul)b.y-=500*dt;bul=bul.filter(b=>b.y>-10);for(const e of en)e.y+=e.v*dt;en=en.filter(e=>e.y<H+20);
+for(let i=en.length-1;i>=0;i--){const e=en[i];const j=bul.findIndex(b=>Math.hypot(b.x-e.x,b.y-e.y)<16);if(j>=0){bul.splice(j,1);en.splice(i,1);score+=10;continue}
+if(inv<=0&&Math.hypot(P.x-e.x,P.y-e.y)<24){en.splice(i,1);lives--;inv=0.8;if(lives<=0)over=true}}}
+function draw(){ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);ctx.fillStyle=inv>0?"#8af":"#4cf";ctx.beginPath();ctx.moveTo(P.x,P.y-14);ctx.lineTo(P.x+12,P.y+12);ctx.lineTo(P.x-12,P.y+12);ctx.fill();
+ctx.fillStyle="#f55";for(const e of en)ctx.fillRect(e.x-12,e.y-12,24,24);ctx.fillStyle="#ff0";for(const b of bul)ctx.fillRect(b.x-2,b.y-6,4,10);
+ctx.fillStyle="#fff";ctx.font="16px monospace";ctx.fillText(`score ${score} lives ${lives}`+(over?"  GAME OVER - press R":""),10,20)}
+window.game={getState:()=>({player:{...P},enemies:en.map(e=>({x:e.x,y:e.y})),bullets:bul.map(b=>({...b})),score,lives,gameOver:over,width:W,height:H}),reset,spawnEnemy};
+requestAnimationFrame(frame);</script></body></html>

@@ -1,0 +1,54 @@
+{
+ "prompts_v5": {
+  "rows": 650,
+  "shared_8grams_body": 0,
+  "shared_13grams_body": 0,
+  "shared_8grams_incl_format_line": 0,
+  "shared_13grams_incl_format_line": 0,
+  "examples_body": []
+ },
+ "grpo_v5_train": {
+  "rows": 299,
+  "shared_8grams_body": 0,
+  "shared_13grams_body": 0,
+  "shared_8grams_incl_format_line": 0,
+  "shared_13grams_incl_format_line": 0,
+  "examples_body": []
+ },
+ "cadquarry_1k": {
+  "rows": 1000,
+  "shared_8grams_body": 0,
+  "shared_13grams_body": 0,
+  "shared_8grams_incl_format_line": 0,
+  "shared_13grams_incl_format_line": 0,
+  "examples_body": []
+ },
+ "cad32_prompts": {
+  "rows": 32,
+  "shared_8grams_body": 12,
+  "shared_13grams_body": 0,
+  "shared_8grams_incl_format_line": 41,
+  "shared_13grams_incl_format_line": 24,
+  "examples_body": [
+   "30 to 30 y 0 to 5 z",
+   "30 y 0 to 5 z 0 to",
+   "a right triangle in the yz plane with",
+   "across the flats with two flats parallel to",
+   "flats with two flats parallel to the x"
+  ]
+ },
+ "data_v4": {
+  "rows": 64676,
+  "shared_8grams_body": 6,
+  "shared_13grams_body": 0,
+  "shared_8grams_incl_format_line": 6,
+  "shared_13grams_incl_format_line": 0,
+  "examples_body": [
+   "1 mm x 45 degree chamfer on the",
+   "a 1 mm x 45 degree chamfer on",
+   "a 14 mm diameter counterbore 5 mm deep",
+   "circle at 45 135 225 and 315 degrees",
+   "mm diameter cylinder from z 0 to z"
+  ]
+ }
+}

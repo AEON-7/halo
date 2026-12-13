@@ -1,0 +1,7 @@
+{
+ "rows_scanned": 64676,
+ "prompts": 6,
+ "shared_8grams": 0,
+ "shared_13grams": 0,
+ "scope": "all message text + chosen/rejected/prompt fields in Data-v4 phase1/phase2/phase3/smpo_pairs"
+}

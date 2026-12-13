@@ -1,0 +1,32 @@
+{
+ "all": {
+  "n": 76,
+  "strict_json_pass": 0.5658,
+  "fence_rate": 0.0,
+  "parse_ok_after_unfence": 0.5658,
+  "trunc_rate": 0.0,
+  "no_final_rate": 0.0,
+  "think_gate_rate": 1.0,
+  "mean_ctoks": 343.9
+ },
+ "with_no_fence_instruction": {
+  "n": 42,
+  "strict_json_pass": 1.0,
+  "fence_rate": 0.0,
+  "parse_ok_after_unfence": 1.0,
+  "trunc_rate": 0.0,
+  "no_final_rate": 0.0,
+  "think_gate_rate": 1.0,
+  "mean_ctoks": 326.6
+ },
+ "plain_no_instruction": {
+  "n": 34,
+  "strict_json_pass": 0.0294,
+  "fence_rate": 0.0,
+  "parse_ok_after_unfence": 0.0294,
+  "trunc_rate": 0.0,
+  "no_final_rate": 0.0,
+  "think_gate_rate": 1.0,
+  "mean_ctoks": 365.2
+ }
+}

@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Mandelbrot</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#ui{position:fixed;top:8px;left:8px;color:#fff;font:13px sans-serif}</style></head>
+<body><canvas id="c"></canvas><div id="ui"><button id="autozoom" onclick="auto=!auto">auto-zoom</button></div><script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,img;
+const view={cx:-0.5,cy:0,width:3.5};let maxIter=300,dirty=true;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;img=ctx.createImageData(W,H);dirty=true}
+addEventListener('resize',resize);resize();
+function toW(px,py){const s=view.width/W;return [view.cx+(px-W/2)*s,view.cy-(py-H/2)*s]}
+function zoomAt(px,py,f){const [x,y]=toW(px,py);view.width/=f;const s=view.width/W;view.cx=x-(px-W/2)*s;view.cy=y+(py-H/2)*s;dirty=true}
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,e.deltaY<0?1.25:0.8)},{passive:false});
+let drag=null;cv.addEventListener('mousedown',e=>drag=[e.offsetX,e.offsetY]);addEventListener('mouseup',()=>drag=null);
+cv.addEventListener('mousemove',e=>{if(!drag)return;const s=view.width/W;view.cx-=(e.offsetX-drag[0])*s;view.cy+=(e.offsetY-drag[1])*s;drag=[e.offsetX,e.offsetY];dirty=true});
+function pal(t){if(t<0)return[0,0,0];const a=6.2832*t;return[127+127*Math.sin(a),127+127*Math.sin(a+2.1),127+127*Math.sin(a+4.2)]}
+
+let auto=false;const target=[-0.743643887037151,0.13182590420533];let last=0;
+function escapeTime(cr,ci,mi){let x=0,y=0;for(let n=1;n<=mi;n++){const t=x*x-y*y+cr;y=2*x*y+ci;x=t;if(x*x+y*y>4)return n}return mi}
+function colorAt(x,y){let zx=0,zy=0,n=0;for(;n<maxIter;n++){const t=zx*zx-zy*zy+x;zy=2*zx*zy+y;zx=t;if(zx*zx+zy*zy>256)break}if(n>=maxIter)return[0,0,0];const sm=n+1-Math.log2(Math.log(Math.hypot(zx,zy)));return pal(sm/40)}
+function tick(t){if(auto&&t-last>50){last=t;view.cx+=(target[0]-view.cx)*0.1;view.cy+=(target[1]-view.cy)*0.1;view.width*=0.97;maxIter=Math.min(2000,300+Math.floor(40*Math.log2(3.5/view.width)));dirty=true}}
+function render(){const d=img.data,s=view.width/W;for(let py=0;py<H;py++){const y=view.cy-(py-H/2)*s;for(let px=0;px<W;px++){const x=view.cx+(px-W/2)*s;const c=colorAt(x,y);const k=4*(py*W+px);d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}}ctx.putImageData(img,0,0)}
+function loop(t){tick(t);if(dirty){dirty=false;render()}requestAnimationFrame(loop)}
+window.app={zoomAt,getView:()=>({cx:view.cx,cy:view.cy,width:view.width}),escapeTime,setAutoZoom:v=>{auto=!!v}};requestAnimationFrame(loop);
+</script></body></html>

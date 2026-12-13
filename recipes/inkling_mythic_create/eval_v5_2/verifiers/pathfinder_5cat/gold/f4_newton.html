@@ -1,0 +1,24 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>Newton basins</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block;width:100vw;height:100vh}#ui{position:fixed;top:8px;left:8px;color:#fff;font:13px sans-serif}</style></head>
+<body><canvas id="c"></canvas><div id="ui"></div><script>
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W,H,img;
+const view={cx:0,cy:0,width:4};let maxIter=60,dirty=true;
+function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;img=ctx.createImageData(W,H);dirty=true}
+addEventListener('resize',resize);resize();
+function toW(px,py){const s=view.width/W;return [view.cx+(px-W/2)*s,view.cy-(py-H/2)*s]}
+function zoomAt(px,py,f){const [x,y]=toW(px,py);view.width/=f;const s=view.width/W;view.cx=x-(px-W/2)*s;view.cy=y+(py-H/2)*s;dirty=true}
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.offsetX,e.offsetY,e.deltaY<0?1.25:0.8)},{passive:false});
+let drag=null;cv.addEventListener('mousedown',e=>drag=[e.offsetX,e.offsetY]);addEventListener('mouseup',()=>drag=null);
+cv.addEventListener('mousemove',e=>{if(!drag)return;const s=view.width/W;view.cx-=(e.offsetX-drag[0])*s;view.cy+=(e.offsetY-drag[1])*s;drag=[e.offsetX,e.offsetY];dirty=true});
+function pal(t){if(t<0)return[0,0,0];const a=6.2832*t;return[127+127*Math.sin(a),127+127*Math.sin(a+2.1),127+127*Math.sin(a+4.2)]}
+
+let deg=3;
+function rootIndex(x,y){for(let i=0;i<100;i++){let pr=1,pi=0;for(let k=0;k<deg-1;k++){const t=pr*x-pi*y;pi=pr*y+pi*x;pr=t}
+const fr=pr*x-pi*y-1,fi=pr*y+pi*x;const dr=deg*pr,di=deg*pi;const den=dr*dr+di*di;if(den<1e-30)return -1;x-=(fr*dr+fi*di)/den;y-=(fi*dr-fr*di)/den;
+for(let k=0;k<deg;k++){const a=2*Math.PI*k/deg;if(Math.hypot(x-Math.cos(a),y-Math.sin(a))<1e-6)return k}}return -1}
+function colorAt(x,y){const k=rootIndex(x,y);if(k<0)return[0,0,0];const c=pal(k/deg);return c}
+function tick(){}
+function render(){const d=img.data,s=view.width/W;for(let py=0;py<H;py++){const y=view.cy-(py-H/2)*s;for(let px=0;px<W;px++){const x=view.cx+(px-W/2)*s;const c=colorAt(x,y);const k=4*(py*W+px);d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255}}ctx.putImageData(img,0,0)}
+function loop(t){tick(t);if(dirty){dirty=false;render()}requestAnimationFrame(loop)}
+window.app={zoomAt,getView:()=>({cx:view.cx,cy:view.cy,width:view.width}),rootIndex,setDegree:d=>{deg=d;dirty=true},getDegree:()=>deg};requestAnimationFrame(loop);
+</script></body></html>

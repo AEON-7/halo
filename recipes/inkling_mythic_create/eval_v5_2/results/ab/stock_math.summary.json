@@ -1,0 +1,84 @@
+{
+ "tag": "stock_math",
+ "url_host": "127.0.0.1",
+ "max_tokens": 8192,
+ "samples": 3,
+ "temperature": 0.6,
+ "reasoning_effort": 0.9,
+ "errors_timeouts": 0,
+ "all": {
+  "n": 600,
+  "acc": 0.88,
+  "loop_rate": 0.0217,
+  "trunc_rate": 0.0217,
+  "timeout_rate": 0.0,
+  "no_final_rate": 0.0217,
+  "mean_ctoks": 803.3
+ },
+ "gsm8k": {
+  "n": 300,
+  "acc": 0.8533,
+  "loop_rate": 0.0067,
+  "trunc_rate": 0.0067,
+  "timeout_rate": 0.0,
+  "no_final_rate": 0.0067,
+  "mean_ctoks": 514.6
+ },
+ "math500": {
+  "n": 300,
+  "acc": 0.9067,
+  "loop_rate": 0.0367,
+  "trunc_rate": 0.0367,
+  "timeout_rate": 0.0,
+  "no_final_rate": 0.0367,
+  "mean_ctoks": 1092.1
+ },
+ "math500_by_level": {
+  "1": {
+   "n": 60,
+   "acc": 0.9833,
+   "loop_rate": 0.0,
+   "trunc_rate": 0.0,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0,
+   "mean_ctoks": 496.4
+  },
+  "2": {
+   "n": 60,
+   "acc": 0.95,
+   "loop_rate": 0.0,
+   "trunc_rate": 0.0,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0,
+   "mean_ctoks": 382.7
+  },
+  "3": {
+   "n": 60,
+   "acc": 0.9833,
+   "loop_rate": 0.0167,
+   "trunc_rate": 0.0167,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0167,
+   "mean_ctoks": 1009.1
+  },
+  "4": {
+   "n": 60,
+   "acc": 0.9,
+   "loop_rate": 0.0667,
+   "trunc_rate": 0.0667,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.0667,
+   "mean_ctoks": 1532.0
+  },
+  "5": {
+   "n": 60,
+   "acc": 0.7167,
+   "loop_rate": 0.1,
+   "trunc_rate": 0.1,
+   "timeout_rate": 0.0,
+   "no_final_rate": 0.1,
+   "mean_ctoks": 2040.4
+  }
+ },
+ "wall_s": 1
+}

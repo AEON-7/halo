@@ -1,0 +1,596 @@
+{
+ "cad32": {
+  "n_prompts": 32,
+  "seeds": [
+   601,
+   602,
+   603
+  ],
+  "runs_per_model": 96,
+  "base_per_seed": [
+   0.375,
+   0.4062,
+   0.3438
+  ],
+  "tuned_per_seed": [
+   0.375,
+   0.3125,
+   0.4062
+  ],
+  "base_mean": 0.375,
+  "base_std": 0.0312,
+  "tuned_mean": 0.3646,
+  "tuned_std": 0.0477,
+  "base_pass": 36,
+  "tuned_pass": 35,
+  "base_runs": 96,
+  "base_caps": 20,
+  "tuned_caps": 7,
+  "base_mean_ctoks": 7283.7,
+  "tuned_mean_ctoks": 5524.1,
+  "delta": -0.0104,
+  "ci95": [
+   -0.125,
+   0.1042
+  ],
+  "base_watertight": 50,
+  "tuned_watertight": 43
+ },
+ "cad_complex": {
+  "n_prompts": 12,
+  "seeds": [
+   901,
+   902,
+   903
+  ],
+  "runs_per_model": 36,
+  "base_per_seed": [
+   0.0833,
+   0.0,
+   0.0833
+  ],
+  "tuned_per_seed": [
+   0.0833,
+   0.1667,
+   0.0
+  ],
+  "base_mean": 0.0556,
+  "base_std": 0.0481,
+  "tuned_mean": 0.0833,
+  "tuned_std": 0.0833,
+  "base_pass": 2,
+  "tuned_pass": 3,
+  "base_runs": 36,
+  "base_caps": 26,
+  "tuned_caps": 11,
+  "base_mean_ctoks": 15092.9,
+  "tuned_mean_ctoks": 11004.7,
+  "delta": 0.0277,
+  "ci95": [
+   -0.0556,
+   0.1111
+  ],
+  "base_watertight": 3,
+  "tuned_watertight": 7
+ },
+ "direct_eda": {
+  "n_prompts": 10,
+  "seeds": [
+   401,
+   402,
+   403,
+   404,
+   405
+  ],
+  "runs_per_model": 50,
+  "base_per_seed": [
+   0.1,
+   0.0,
+   0.1,
+   0.0,
+   0.0
+  ],
+  "tuned_per_seed": [
+   0.1,
+   0.0,
+   0.0,
+   0.0,
+   0.2
+  ],
+  "base_mean": 0.04,
+  "base_std": 0.0548,
+  "tuned_mean": 0.06,
+  "tuned_std": 0.0894,
+  "base_pass": 2,
+  "tuned_pass": 3,
+  "base_runs": 50,
+  "base_caps": 46,
+  "tuned_caps": 4,
+  "base_mean_ctoks": 4003.1,
+  "tuned_mean_ctoks": 1409.8,
+  "delta": 0.02,
+  "ci95": [
+   -0.04,
+   0.08
+  ]
+ },
+ "gsm8k": {
+  "n_prompts": 100,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "runs_per_model": 300,
+  "base_per_seed": [
+   0.87,
+   0.85,
+   0.84
+  ],
+  "tuned_per_seed": [
+   0.86,
+   0.86,
+   0.87
+  ],
+  "base_mean": 0.8533,
+  "base_std": 0.0153,
+  "tuned_mean": 0.8633,
+  "tuned_std": 0.0058,
+  "base_pass": 256,
+  "tuned_pass": 259,
+  "base_runs": 300,
+  "base_caps": 2,
+  "tuned_caps": 3,
+  "base_mean_ctoks": 514.6,
+  "tuned_mean_ctoks": 498.8,
+  "delta": 0.01,
+  "ci95": [
+   -0.01,
+   0.0333
+  ],
+  "base_loop": 2,
+  "tuned_loop": 3,
+  "base_err": 0,
+  "tuned_err": 0
+ },
+ "ifeval": {
+  "n_prompts": 541,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "runs_per_model": 1623,
+  "base_per_seed": [
+   0.8854,
+   0.8595,
+   0.8983
+  ],
+  "tuned_per_seed": [
+   0.8373,
+   0.8226,
+   0.8207
+  ],
+  "base_mean": 0.8811,
+  "base_std": 0.0198,
+  "tuned_mean": 0.8269,
+  "tuned_std": 0.0091,
+  "base_pass": 1430,
+  "tuned_pass": 1342,
+  "base_runs": 1623,
+  "base_caps": 97,
+  "tuned_caps": 140,
+  "base_mean_ctoks": 2263.4,
+  "tuned_mean_ctoks": 2501.8,
+  "delta": -0.0542,
+  "ci95": [
+   -0.0752,
+   -0.0333
+  ],
+  "base_loose_mean": 0.894,
+  "tuned_loose_mean": 0.846,
+  "base_inst_strict": 0.8973,
+  "base_strict_finished_only": 0.9358,
+  "tuned_inst_strict": 0.8529,
+  "tuned_strict_finished_only": 0.9022
+ },
+ "math": {
+  "n_prompts": 200,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "runs_per_model": 600,
+  "base_per_seed": [
+   0.895,
+   0.88,
+   0.865
+  ],
+  "tuned_per_seed": [
+   0.89,
+   0.885,
+   0.89
+  ],
+  "base_mean": 0.88,
+  "base_std": 0.015,
+  "tuned_mean": 0.8883,
+  "tuned_std": 0.0029,
+  "base_pass": 528,
+  "tuned_pass": 533,
+  "base_runs": 600,
+  "base_caps": 13,
+  "tuned_caps": 10,
+  "base_mean_ctoks": 803.3,
+  "tuned_mean_ctoks": 752.5,
+  "delta": 0.0083,
+  "ci95": [
+   -0.0117,
+   0.03
+  ],
+  "base_loop": 13,
+  "tuned_loop": 10,
+  "base_err": 0,
+  "tuned_err": 0
+ },
+ "math500": {
+  "n_prompts": 100,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "runs_per_model": 300,
+  "base_per_seed": [
+   0.92,
+   0.91,
+   0.89
+  ],
+  "tuned_per_seed": [
+   0.92,
+   0.91,
+   0.91
+  ],
+  "base_mean": 0.9067,
+  "base_std": 0.0153,
+  "tuned_mean": 0.9133,
+  "tuned_std": 0.0058,
+  "base_pass": 272,
+  "tuned_pass": 274,
+  "base_runs": 300,
+  "base_caps": 11,
+  "tuned_caps": 7,
+  "base_mean_ctoks": 1092.1,
+  "tuned_mean_ctoks": 1006.3,
+  "delta": 0.0066,
+  "ci95": [
+   -0.0267,
+   0.0433
+  ],
+  "base_loop": 11,
+  "tuned_loop": 7,
+  "base_err": 0,
+  "tuned_err": 0
+ },
+ "native": {
+  "n_prompts": 6,
+  "seeds": [
+   501,
+   502,
+   503,
+   504,
+   505
+  ],
+  "runs_per_model": 30,
+  "base_per_seed": [
+   0.1667,
+   0.1667,
+   0.0,
+   0.1667,
+   0.0
+  ],
+  "tuned_per_seed": [
+   0.0,
+   0.0,
+   0.0,
+   0.1667,
+   0.0
+  ],
+  "base_mean": 0.1,
+  "base_std": 0.0913,
+  "tuned_mean": 0.0333,
+  "tuned_std": 0.0745,
+  "base_pass": 3,
+  "tuned_pass": 1,
+  "base_runs": 30,
+  "base_caps": 21,
+  "tuned_caps": 1,
+  "base_mean_ctoks": 6832.6,
+  "tuned_mean_ctoks": 782.9,
+  "delta": -0.0667,
+  "ci95": [
+   -0.1333,
+   0.0
+  ]
+ },
+ "pathfinder": {
+  "n_prompts": 30,
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "runs_per_model": 90,
+  "base_per_seed": [
+   0.3,
+   0.2667,
+   0.5333
+  ],
+  "tuned_per_seed": [
+   0.5667,
+   0.5333,
+   0.4667
+  ],
+  "base_mean": 0.3667,
+  "base_std": 0.1453,
+  "tuned_mean": 0.5222,
+  "tuned_std": 0.0509,
+  "base_pass": 33,
+  "tuned_pass": 47,
+  "base_runs": 90,
+  "base_caps": 51,
+  "tuned_caps": 28,
+  "base_mean_ctoks": 13797.8,
+  "tuned_mean_ctoks": 11742.6,
+  "delta": 0.1555,
+  "ci95": [
+   0.0333,
+   0.2889
+  ]
+ },
+ "pathfinder_crypto": {
+  "n_prompts": 6,
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "runs_per_model": 18,
+  "base_per_seed": [
+   0.5,
+   0.5,
+   0.6667
+  ],
+  "tuned_per_seed": [
+   0.5,
+   0.3333,
+   0.5
+  ],
+  "base_mean": 0.5556,
+  "base_std": 0.0962,
+  "tuned_mean": 0.4444,
+  "tuned_std": 0.0962,
+  "base_pass": 10,
+  "tuned_pass": 8,
+  "base_runs": 18,
+  "base_caps": 8,
+  "tuned_caps": 7,
+  "base_mean_ctoks": 10645.9,
+  "tuned_mean_ctoks": 9214.3,
+  "delta": -0.1112,
+  "ci95": [
+   -0.3889,
+   0.1111
+  ]
+ },
+ "pathfinder_fractals": {
+  "n_prompts": 6,
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "runs_per_model": 18,
+  "base_per_seed": [
+   0.0,
+   0.0,
+   0.3333
+  ],
+  "tuned_per_seed": [
+   0.3333,
+   0.6667,
+   0.3333
+  ],
+  "base_mean": 0.1111,
+  "base_std": 0.1925,
+  "tuned_mean": 0.4444,
+  "tuned_std": 0.1925,
+  "base_pass": 2,
+  "tuned_pass": 8,
+  "base_runs": 18,
+  "base_caps": 16,
+  "tuned_caps": 8,
+  "base_mean_ctoks": 16265.8,
+  "tuned_mean_ctoks": 13775.1,
+  "delta": 0.3333,
+  "ci95": [
+   0.0556,
+   0.6667
+  ]
+ },
+ "pathfinder_games": {
+  "n_prompts": 6,
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "runs_per_model": 18,
+  "base_per_seed": [
+   0.6667,
+   0.3333,
+   0.6667
+  ],
+  "tuned_per_seed": [
+   0.8333,
+   0.8333,
+   0.8333
+  ],
+  "base_mean": 0.5556,
+  "base_std": 0.1925,
+  "tuned_mean": 0.8333,
+  "tuned_std": 0.0,
+  "base_pass": 10,
+  "tuned_pass": 15,
+  "base_runs": 18,
+  "base_caps": 5,
+  "tuned_caps": 0,
+  "base_mean_ctoks": 12702.4,
+  "tuned_mean_ctoks": 10412.3,
+  "delta": 0.2777,
+  "ci95": [
+   0.0556,
+   0.5
+  ]
+ },
+ "pathfinder_materials": {
+  "n_prompts": 6,
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "runs_per_model": 18,
+  "base_per_seed": [
+   0.0,
+   0.3333,
+   0.6667
+  ],
+  "tuned_per_seed": [
+   0.6667,
+   0.3333,
+   0.1667
+  ],
+  "base_mean": 0.3333,
+  "base_std": 0.3333,
+  "tuned_mean": 0.3889,
+  "tuned_std": 0.2546,
+  "base_pass": 6,
+  "tuned_pass": 7,
+  "base_runs": 18,
+  "base_caps": 10,
+  "tuned_caps": 6,
+  "base_mean_ctoks": 14649.8,
+  "tuned_mean_ctoks": 12907.5,
+  "delta": 0.0556,
+  "ci95": [
+   -0.1667,
+   0.3333
+  ]
+ },
+ "pathfinder_physics": {
+  "n_prompts": 6,
+  "seeds": [
+   801,
+   802,
+   803
+  ],
+  "runs_per_model": 18,
+  "base_per_seed": [
+   0.3333,
+   0.1667,
+   0.3333
+  ],
+  "tuned_per_seed": [
+   0.5,
+   0.5,
+   0.5
+  ],
+  "base_mean": 0.2778,
+  "base_std": 0.0962,
+  "tuned_mean": 0.5,
+  "tuned_std": 0.0,
+  "base_pass": 5,
+  "tuned_pass": 9,
+  "base_runs": 18,
+  "base_caps": 12,
+  "tuned_caps": 7,
+  "base_mean_ctoks": 14724.8,
+  "tuned_mean_ctoks": 12403.8,
+  "delta": 0.2222,
+  "ci95": [
+   0.0556,
+   0.4444
+  ]
+ },
+ "tooljson": {
+  "n_prompts": 76,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "runs_per_model": 228,
+  "base_per_seed": [
+   0.5658,
+   0.5658,
+   0.5658
+  ],
+  "tuned_per_seed": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "base_mean": 0.5658,
+  "base_std": 0.0,
+  "tuned_mean": 1.0,
+  "tuned_std": 0.0,
+  "base_pass": 129,
+  "tuned_pass": 228,
+  "base_runs": 228,
+  "base_caps": 0,
+  "tuned_caps": 0,
+  "base_mean_ctoks": 338.2,
+  "tuned_mean_ctoks": 127.7,
+  "delta": 0.4342,
+  "ci95": [
+   0.3289,
+   0.5395
+  ]
+ },
+ "tooljson_plain": {
+  "n_prompts": 34,
+  "seeds": [
+   0,
+   1,
+   2
+  ],
+  "runs_per_model": 102,
+  "base_per_seed": [
+   0.0294,
+   0.0294,
+   0.0294
+  ],
+  "tuned_per_seed": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "base_mean": 0.0294,
+  "base_std": 0.0,
+  "tuned_mean": 1.0,
+  "tuned_std": 0.0,
+  "base_pass": 3,
+  "tuned_pass": 102,
+  "base_runs": 102,
+  "base_caps": 0,
+  "tuned_caps": 0,
+  "base_mean_ctoks": 352.0,
+  "tuned_mean_ctoks": 116.3,
+  "delta": 0.9706,
+  "ci95": [
+   0.9118,
+   1.0
+  ]
+ }
+}

@@ -1,0 +1,122 @@
+[
+ {
+  "id": "f1_mandelbrot",
+  "note": "zoomAt ignores factor (always 2x)"
+ },
+ {
+  "id": "f2_julia",
+  "note": "morph animation never runs"
+ },
+ {
+  "id": "f3_burning_ship",
+  "note": "missing abs(): plain Mandelbrot"
+ },
+ {
+  "id": "f4_newton",
+  "note": "root indices permuted"
+ },
+ {
+  "id": "f5_lyapunov",
+  "note": "no warm-up, wrong normalisation"
+ },
+ {
+  "id": "f6_mandelbulb",
+  "note": "shader syntax error"
+ },
+ {
+  "id": "g1_lunar_lander",
+  "note": "no gravity"
+ },
+ {
+  "id": "g2_asteroids",
+  "note": "ship does not wrap"
+ },
+ {
+  "id": "g3_breakout",
+  "note": "bricks never break"
+ },
+ {
+  "id": "g4_tetris",
+  "note": "full rows not cleared"
+ },
+ {
+  "id": "g5_snake",
+  "note": "180-degree reversal allowed (self-collision)"
+ },
+ {
+  "id": "g6_arena_shooter",
+  "note": "R does not restart"
+ },
+ {
+  "id": "p1_lid_cavity",
+  "note": "wrong Reynolds number"
+ },
+ {
+  "id": "p2_double_pendulum",
+  "note": "sloppy integrator tolerance"
+ },
+ {
+  "id": "p3_fdtd_slab",
+  "note": "amplitude instead of energy"
+ },
+ {
+  "id": "p4_figure_eight",
+  "note": "explicit Euler"
+ },
+ {
+  "id": "p5_nlse_solitons",
+  "note": "nonlinearity dropped"
+ },
+ {
+  "id": "p6_fput",
+  "note": "alpha = 0 (linear chain)"
+ },
+ {
+  "id": "m1_graphene_tb",
+  "note": "lattice constant used as bond length"
+ },
+ {
+  "id": "m2_cahn_hilliard",
+  "note": "wrong initial seed"
+ },
+ {
+  "id": "m3_triatomic_chain",
+  "note": "wrong mass"
+ },
+ {
+  "id": "m4_cubic_elastic",
+  "note": "Reuss shear wrong"
+ },
+ {
+  "id": "m5_lj_rdf",
+  "note": "wrong density"
+ },
+ {
+  "id": "m6_regular_solution",
+  "note": "binodal confused with spinodal"
+ },
+ {
+  "id": "c1_ecdh",
+  "note": "wrong doubling slope"
+ },
+ {
+  "id": "c2_shamir",
+  "note": "wrong field prime"
+ },
+ {
+  "id": "c3_reed_solomon",
+  "note": "generator roots alpha^1..alpha^8"
+ },
+ {
+  "id": "c4_pollard_rho",
+  "note": "sign error in the final solve"
+ },
+ {
+  "id": "c5_paillier",
+  "note": "mu inverted mod n^2"
+ },
+ {
+  "id": "c6_lll",
+  "note": "no swaps (size reduction only)"
+ }
+]
