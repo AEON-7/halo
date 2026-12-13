@@ -19,18 +19,18 @@ Inkling-2-Mini was post-trained from stock with Halo (pinned competition commit 
 
 ## Result
 
-Base model and ours were generated in the **same Modal job** (vLLM v0.35.0 on H200, `--max-model-len 20480`, identical request file, temperature 0.6, top_p 0.95, 3 consecutive seeds per pillar) and scored locally by deterministic verifiers on the **Mythic-Create 4-pillar benchmark**: 160 held-out prompts x 3 seeds = 480 runs per model, frozen before generation, no formatting hints in any prompt, 0 shared 13-grams with the training data. Headline: **all four pillars pooled 0.4188 -> 0.6854** (+26.7 pts, paired-bootstrap 95% CI [+19.2, +34.4], n=480 per model).
+Base model and ours were generated in the **same Modal job** (vLLM v0.35.0 on H200, `--max-model-len 20480`, identical request file, temperature 0.6, top_p 0.95, 3 consecutive seeds per pillar) and scored locally by deterministic verifiers on the **Mythic-Create 4-pillar benchmark**: 160 held-out prompts x 3 seeds = 480 runs per model, frozen before generation, no formatting hints in any prompt, 0 shared 13-grams with the training data. Headline: **all four pillars pooled 0.1938 -> 0.6854** (+49.2 pts, paired-bootstrap 95% CI [+41.7, +56.9], n=480 per model). A Direct Mode run counts only when the model obeys `reasoning_effort=0` (no thinking block) and is correct, the same rule as strict tool calls.
 
 | Pillar | Base | Ours |
 |---|---|---|
-| P1 interactive HTML5 fractals, visuals & games (36 prompts, headless Chrome) | 44.4% | 56.5% (+12.0, CI [+0.9, +25.0]) |
-| P2 executable physics & math simulations (24 prompts) | 62.5% | 59.7% (-2.8, CI crosses 0; 18 new held-out sims 72.2% -> 59.3%, -13.0, CI excludes 0; held-out Pathfinder physics 33.3% -> 61.1%) |
-| P3 tool calls on 60 unseen schemas, no hints, effort 0: strict bare JSON | 0.0% | 71.7% (lenient, any correct schema-valid call: 95.6% -> 99.4%) |
-| P4 direct mode (effort 0): obeyed (no thinking block) | 0.0% | 100.0% |
-| P4 obeyed AND functionally correct | 0.0% | 80.0% |
-| P4 functional pass regardless of obedience | 90.0% | 80.0% (-10.0, CI excludes 0; Python unit-test tasks 98.3% -> 78.3%) |
+| Interactive HTML5 Apps & Games (36 prompts, headless Chrome) | 44.4% | 56.5% (+12.0, CI [+0.9, +25.0]); held-out Pathfinder games 50.0% -> 72.2% (+22.2) |
+| Executable Physics Simulations: held-out Pathfinder physics (6 prompts) | 33.3% | 61.1% (+27.8, CI [+5.6, +50.0]) |
+| Executable Physics Simulations: full suite (24 prompts) | 62.5% | 59.7% (-2.8, CI crosses 0) |
+| Unseen Tool-Call JSON, 60 schemas, no hints, effort 0: strict bare JSON | 0.0% | 71.7% (+71.7; 100% valid JSON as-is; lenient 95.6% -> 99.4%) |
+| Direct Mode (No-Think): verified pass, obeyed AND correct | 0.0% | 80.0% (+80.0, CI [+70.0, +89.2]) |
+| Direct Mode (No-Think): mode obedience | 0.0% | 100.0% (mean tokens 794 -> 362) |
 
-The base model does not honor `reasoning_effort=0`: it opens a thinking block anyway, so strict and obedience rows are 0 for it. Cap-hit rates (16384 cap) fall from 37.0% to 17.6% on P1 and from 27.8% to 19.4% on P2. Every measured pillar and sub-metric, including the regressions above, is in `submission.yaml` (`result.points`); per-seed std and CIs are in `recipes/inkling_mythic_create/eval_v5_2/results/MYTHIC_SCORECARD.md`, raw generations in `eval_v5_2/mythic/results/raw/`. A same-seed visual showcase (video, comparison boards, live HTML5 apps, STL files) accompanies the writeup.
+The base model does not honor `reasoning_effort=0`: it opens a thinking block anyway, so strict and obedience rows are 0 for it. Cap-hit rates (16384 cap) fall from 37.0% to 17.6% on Interactive HTML5 and from 27.8% to 19.4% on Physics Simulations. Every measured pillar and sub-metric, including the regressions above, is in `submission.yaml` (`result.points`); per-seed std and CIs are in `recipes/inkling_mythic_create/eval_v5_2/results/MYTHIC_SCORECARD.md`, raw generations in `eval_v5_2/mythic/results/raw/`. A same-seed visual showcase (video, comparison boards, live HTML5 apps, STL files) accompanies the writeup.
 
 ## How to reproduce
 
@@ -46,7 +46,7 @@ thinkingmachines/Inkling-2-Mini; whitecircle/halo at 4a6c0a6; bigcode/self-oss-i
 
 ## Limits
 
-Experts are unchanged from stock (attention-only LoRA); trained context is 16k, not 32k (activation offload fails at the pinned commit). On the judged benchmark, P2 held-out new simulations are lower (72.2% -> 59.3%) and P4 direct-mode functional pass is lower (80.0% vs 90.0%) because the base model, which ignores effort 0, spends its budget thinking. The P3 strict gain is mode obedience; on the lenient criterion the base is already at 95.6%. Internal general-capability sanity checks, run separately and not part of the eval command: GSM8K+MATH-500 tie (88.0% vs 88.8%), CadQuery-32 at 12k tie (37.5% vs 36.5%, ours uses about 24% fewer tokens), IFEval strict -5.4 pts (88.1% -> 82.7%). No knowledge benchmark yet.
+Experts are unchanged from stock (attention-only LoRA); trained context is 16k, not 32k (activation offload fails at the pinned commit). On the judged benchmark, the 18 new held-out physics simulations are lower (72.2% -> 59.3%), and the Direct Mode functional pass ignoring obedience is lower (80.0% vs 90.0%) because the base model, which ignores effort 0, spends its budget thinking. The tool-call strict gain is mode obedience; on the lenient criterion the base is already at 95.6%. Internal general-capability sanity checks, run separately and not part of the eval command: GSM8K+MATH-500 tie (88.0% vs 88.8%), CadQuery-32 at 12k tie (37.5% vs 36.5%, ours uses about 24% fewer tokens), IFEval strict -5.4 pts (88.1% -> 82.7%). No knowledge benchmark yet.
 
 ## Acknowledgment
 

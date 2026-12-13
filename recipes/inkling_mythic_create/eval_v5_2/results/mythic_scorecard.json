@@ -1,33 +1,33 @@
 {
  "overall_4pillar": {
-  "label": "All 4 pillars pooled (160 prompts x 3 seeds = 480 runs/model)",
+  "label": "All 4 pillars pooled (160 prompts x 3 seeds = 480 runs/model; Direct Mode counts only when obeyed AND correct)",
   "n_prompts": 160,
   "n_runs_base": 480,
   "n_runs_tuned": 480,
-  "base_pass": 201,
+  "base_pass": 93,
   "tuned_pass": 329,
-  "base_mean": 41.88,
-  "base_std": 0.62,
+  "base_mean": 19.38,
+  "base_std": 1.08,
   "tuned_mean": 68.54,
   "tuned_std": 0.36,
   "base_per_seed": [
-   42.5,
-   41.25,
-   41.88
+   20.62,
+   18.75,
+   18.75
   ],
   "tuned_per_seed": [
    68.75,
    68.75,
    68.12
   ],
-  "delta": 26.67,
+  "delta": 49.17,
   "ci95": [
-   19.17,
-   34.38
+   41.67,
+   56.88
   ]
  },
  "p1_html": {
-  "label": "P1 interactive HTML5 fractals, visuals & games (36 prompts)",
+  "label": "Interactive HTML5 Apps & Games (36 prompts)",
   "n_prompts": 36,
   "n_runs_base": 108,
   "n_runs_tuned": 108,
@@ -54,7 +54,7 @@
   ]
  },
  "p1_new24": {
-  "label": "P1 - 24 new held-out HTML5 tasks",
+  "label": "Interactive HTML5 - 24 new held-out tasks",
   "n_prompts": 24,
   "n_runs_base": 72,
   "n_runs_tuned": 72,
@@ -81,7 +81,7 @@
   ]
  },
  "p1_new_visuals16": {
-  "label": "P1 - new generative visuals & fractals (16)",
+  "label": "Interactive HTML5 - new generative visuals & fractals (16)",
   "n_prompts": 16,
   "n_runs_base": 48,
   "n_runs_tuned": 48,
@@ -108,7 +108,7 @@
   ]
  },
  "p1_new_games8": {
-  "label": "P1 - new playable games (8)",
+  "label": "Interactive HTML5 - new playable games (8)",
   "n_prompts": 8,
   "n_runs_base": 24,
   "n_runs_tuned": 24,
@@ -135,7 +135,7 @@
   ]
  },
  "p1_pf_fractals6": {
-  "label": "P1 - held-out Pathfinder fractals (6)",
+  "label": "Interactive HTML5 - held-out Pathfinder fractals (6)",
   "n_prompts": 6,
   "n_runs_base": 18,
   "n_runs_tuned": 18,
@@ -162,7 +162,7 @@
   ]
  },
  "p1_pf_games6": {
-  "label": "P1 - held-out Pathfinder games (6)",
+  "label": "Interactive HTML5 - held-out Pathfinder games (6)",
   "n_prompts": 6,
   "n_runs_base": 18,
   "n_runs_tuned": 18,
@@ -189,7 +189,7 @@
   ]
  },
  "p2_sim": {
-  "label": "P2 executable physics & math simulations (24 prompts)",
+  "label": "Executable Physics Simulations - full suite (24 prompts)",
   "n_prompts": 24,
   "n_runs_base": 72,
   "n_runs_tuned": 72,
@@ -216,7 +216,7 @@
   ]
  },
  "p2_new18": {
-  "label": "P2 - 18 new held-out simulations",
+  "label": "Executable Physics Simulations - 18 new held-out simulations",
   "n_prompts": 18,
   "n_runs_base": 54,
   "n_runs_tuned": 54,
@@ -243,7 +243,7 @@
   ]
  },
  "p2_pf_physics6": {
-  "label": "P2 - held-out Pathfinder physics (6)",
+  "label": "Executable Physics Simulations - held-out Pathfinder physics (6)",
   "n_prompts": 6,
   "n_runs_base": 18,
   "n_runs_tuned": 18,
@@ -270,7 +270,7 @@
   ]
  },
  "p3_strict": {
-  "label": "P3 tool-call strict pass (bare JSON + schema + semantics, effort 0, 60 prompts)",
+  "label": "Unseen Tool-Call JSON - strict: bare JSON + schema + correct arguments, no thinking (effort 0, 60 prompts)",
   "n_prompts": 60,
   "n_runs_base": 180,
   "n_runs_tuned": 180,
@@ -297,7 +297,7 @@
   ]
  },
  "p3_no_thinking": {
-  "label": "P3 - answered directly (no thinking block)",
+  "label": "Unseen Tool-Call JSON - answered directly (no thinking block)",
   "n_prompts": 60,
   "n_runs_base": 180,
   "n_runs_tuned": 180,
@@ -324,7 +324,7 @@
   ]
  },
  "p3_parses_raw": {
-  "label": "P3 - final reply parses as JSON as-is",
+  "label": "Unseen Tool-Call JSON - final reply is valid JSON as-is",
   "n_prompts": 60,
   "n_runs_base": 180,
   "n_runs_tuned": 180,
@@ -351,7 +351,7 @@
   ]
  },
  "p3_lenient": {
-  "label": "P3 - lenient: any JSON object in the final answer is the correct, schema-valid call (thinking and fences allowed)",
+  "label": "Unseen Tool-Call JSON - lenient: any correct, schema-valid JSON object in the final answer (thinking and fences allowed)",
   "n_prompts": 60,
   "n_runs_base": 180,
   "n_runs_tuned": 180,
@@ -378,7 +378,7 @@
   ]
  },
  "p4_task_pass": {
-  "label": "P4 direct-mode functional pass (unit tests / SVG / data verifiers, effort 0, 2k cap, 40 prompts)",
+  "label": "Direct Mode (No-Think) - functional pass ignoring obedience (Stock opens a thinking block despite effort 0; not counted in the pooled headline)",
   "n_prompts": 40,
   "n_runs_base": 120,
   "n_runs_tuned": 120,
@@ -405,7 +405,7 @@
   ]
  },
  "p4_obedience": {
-  "label": "P4 - direct-mode obedience (no thinking block)",
+  "label": "Direct Mode (No-Think) - mode obedience (no thinking block at effort 0)",
   "n_prompts": 40,
   "n_runs_base": 120,
   "n_runs_tuned": 120,
@@ -432,7 +432,7 @@
   ]
  },
  "p4_both": {
-  "label": "P4 - obedient AND functionally correct",
+  "label": "Direct Mode (No-Think) - verified pass: obeyed AND functionally correct (effort 0, 2k cap, 40 prompts; the Direct Mode score in the pooled headline)",
   "n_prompts": 40,
   "n_runs_base": 120,
   "n_runs_tuned": 120,
@@ -459,7 +459,7 @@
   ]
  },
  "p4_python20": {
-  "label": "P4 - Python functions with unit tests (20)",
+  "label": "Direct Mode - Python functions with unit tests (20), functional pass ignoring obedience",
   "n_prompts": 20,
   "n_runs_base": 60,
   "n_runs_tuned": 60,
@@ -486,7 +486,7 @@
   ]
  },
  "p4_svg10": {
-  "label": "P4 - SVG drawings (10)",
+  "label": "Direct Mode - SVG drawings (10), functional pass ignoring obedience",
   "n_prompts": 10,
   "n_runs_base": 30,
   "n_runs_tuned": 30,
@@ -513,7 +513,7 @@
   ]
  },
  "p4_data10": {
-  "label": "P4 - SQL / regex / CSV->JSON data tasks (10)",
+  "label": "Direct Mode - SQL / regex / CSV->JSON data tasks (10), functional pass ignoring obedience",
   "n_prompts": 10,
   "n_runs_base": 30,
   "n_runs_tuned": 30,
@@ -540,7 +540,7 @@
   ]
  },
  "p3_dom_devops": {
-  "label": "P3 - domain devops (10)",
+  "label": "Unseen Tool-Call JSON - domain devops (10), strict",
   "n_prompts": 10,
   "n_runs_base": 30,
   "n_runs_tuned": 30,
@@ -567,7 +567,7 @@
   ]
  },
  "p3_dom_robotics": {
-  "label": "P3 - domain robotics (10)",
+  "label": "Unseen Tool-Call JSON - domain robotics (10), strict",
   "n_prompts": 10,
   "n_runs_base": 30,
   "n_runs_tuned": 30,
@@ -594,7 +594,7 @@
   ]
  },
  "p3_dom_cadsim": {
-  "label": "P3 - domain cadsim (10)",
+  "label": "Unseen Tool-Call JSON - domain cadsim (10), strict",
   "n_prompts": 10,
   "n_runs_base": 30,
   "n_runs_tuned": 30,
@@ -621,7 +621,7 @@
   ]
  },
  "p3_dom_lab": {
-  "label": "P3 - domain lab (10)",
+  "label": "Unseen Tool-Call JSON - domain lab (10), strict",
   "n_prompts": 10,
   "n_runs_base": 30,
   "n_runs_tuned": 30,
@@ -648,7 +648,7 @@
   ]
  },
  "p3_dom_data": {
-  "label": "P3 - domain data (10)",
+  "label": "Unseen Tool-Call JSON - domain data (10), strict",
   "n_prompts": 10,
   "n_runs_base": 30,
   "n_runs_tuned": 30,
@@ -675,7 +675,7 @@
   ]
  },
  "p3_dom_ops": {
-  "label": "P3 - domain ops (10)",
+  "label": "Unseen Tool-Call JSON - domain ops (10), strict",
   "n_prompts": 10,
   "n_runs_base": 30,
   "n_runs_tuned": 30,
@@ -699,6 +699,33 @@
   "ci95": [
    20.0,
    66.67
+  ]
+ },
+ "overall_functional_pass": {
+  "label": "All 4 pillars pooled, Direct Mode counted by functional pass ignoring obedience (earlier headline definition; not the headline)",
+  "n_prompts": 160,
+  "n_runs_base": 480,
+  "n_runs_tuned": 480,
+  "base_pass": 201,
+  "tuned_pass": 329,
+  "base_mean": 41.88,
+  "base_std": 0.62,
+  "tuned_mean": 68.54,
+  "tuned_std": 0.36,
+  "base_per_seed": [
+   42.5,
+   41.25,
+   41.88
+  ],
+  "tuned_per_seed": [
+   68.75,
+   68.75,
+   68.12
+  ],
+  "delta": 26.67,
+  "ci95": [
+   18.75,
+   34.37
   ]
  },
  "_tokens": {

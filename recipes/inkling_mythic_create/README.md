@@ -2,7 +2,7 @@
 
 Post-training of `thinkingmachines/Inkling-2-Mini` with Halo, from stock, on one H200.
 Model: https://huggingface.co/AEON-7/Inkling-Mythic-Create · Data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Data-v4 ·
-Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2 (v4: -Eval-v4) · Writeup (public HF Space): `https://huggingface.co/spaces/AEON-7/inkling-mythic-create-halo` · Code: branch `submission-v5_2` of the public fork (https://github.com/AEON-7/halo/tree/submission-v5_2)
+Eval data: https://huggingface.co/datasets/AEON-7/Inkling-Mythic-Create-Eval-v5_2 · Writeup (public HF Space): `https://huggingface.co/spaces/AEON-7/inkling-mythic-create-halo` · Code: branch `submission-v5_2` of the public fork (https://github.com/AEON-7/halo/tree/submission-v5_2)
 
 ## Pins (everything the judges need to retrain)
 | item | value |
